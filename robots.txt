@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://habbid999.github.io/djed-engenharia/sitemap.xml
