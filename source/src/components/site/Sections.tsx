@@ -68,7 +68,7 @@ export function ServiceGrid({ exclude }: { exclude?: ServiceSlug }) {
           return (
             <div key={s.path} className="group relative flex flex-col bg-background transition hover:bg-card">
               <button type="button" onClick={() => setOpen(s)} className="flex flex-1 flex-col p-7 text-left" aria-haspopup="dialog">
-                <div className="mb-5 h-28 border border-border bg-white p-2 opacity-90 transition group-hover:opacity-100 [&>svg]:h-full [&>svg]:w-full"><Diagram /></div>
+                <div className="mb-5 overflow-hidden border border-navy/20 transition group-hover:border-amber"><Diagram /></div>
                 <span className="font-display text-sm font-extrabold text-amber">{String(SERVICES.indexOf(s) + 1).padStart(2, "0")}</span>
                 <h3 className="mt-2 font-display text-xl font-extrabold text-navy">{s.short}</h3>
                 <p className="mt-2 flex-1 text-muted-foreground">{s.summary}</p>

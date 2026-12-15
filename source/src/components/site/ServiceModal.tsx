@@ -30,9 +30,9 @@ export function ServiceModal({ service, onClose }: { service: Service; onClose: 
           <button onClick={onClose} aria-label="Fechar" className="-mr-2 p-2 text-sky hover:text-white"><X className="h-6 w-6" /></button>
         </div>
         <div className="space-y-8 px-6 py-6">
-          <figure className="border border-border bg-white p-4">
+          <figure>
             <Diagram />
-            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Esquema ilustrativo</figcaption>
+            <figcaption className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">Esquema técnico ilustrativo — sem escala</figcaption>
           </figure>
           <div className="grid gap-8 md:grid-cols-2">
             <div>
