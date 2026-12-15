@@ -149,11 +149,13 @@ export const WHEN: Record<ServiceSlug, string[]> = {
 
 // Fotos do Unsplash (licença gratuita, uso comercial permitido), carregadas direto do CDN.
 const U = (id: string, w = 1400) => `https://images.unsplash.com/${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`;
+// Fotos editadas e hospedadas no próprio site (public/img).
+const local = (name: string, w = 1600) => `${import.meta.env.BASE_URL}img/${name}-${w <= 800 ? 800 : w <= 1600 ? 1600 : 2400}.jpg`;
 export const PHOTOS: Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }> = {
   "/pmoc": { src: (w) => U("photo-1792799881226-e841c0f9c125", w), alt: "Técnico fazendo manutenção em unidade de ar-condicionado", credit: "Joel Muniz" },
   "/laudo-nr-13": { src: (w) => U("photo-1787939060968-2a385b670fa1", w), alt: "Compressor de ar industrial com manômetro", credit: "Bambang Prasetyo" },
   "/laudo-nr-12": { src: (w) => U("photo-1637296001304-4a098990b084", w), alt: "Máquina industrial em galpão", credit: "Jonathan Cooper" },
   "/icamento-nr-11": { src: (w) => U("photo-1751054554594-85de2fe63e6b", w), alt: "Guindaste içando painel de concreto em obra", credit: "John Kakuk" },
-  "/responsavel-tecnico": { src: (w) => U("photo-1748348389780-3eb3ce44ac65", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions" },
+  "/responsavel-tecnico": { src: (w) => local("responsavel-tecnico", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions (editada)" },
   "/projetos-art": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
 };
