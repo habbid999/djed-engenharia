@@ -1,103 +1,90 @@
-import { Link } from "@tanstack/react-router";
-import { ClipboardCheck, FileSignature, MessageCircle, Building2, Wrench, Landmark } from "lucide-react";
-import { Cities, Eyebrow, FinalCta, Sectors, ServiceGrid, TechPattern, WaButton } from "@/components/site/Sections";
+import { ArrowRight, Check } from "lucide-react";
+import { Cities, Container, FinalCta, Sectors, ServiceGrid } from "@/components/site/Sections";
+import { HeroSlider } from "@/components/site/HeroSlider";
+import { Title } from "@/components/site/Title";
+import { DIAGRAMS } from "@/components/site/Diagrams";
+import { GUIDES } from "@/components/site/Guide";
 import { usePageHead } from "@/lib/head";
-import { GuideCards } from "@/components/site/Guide";
+import { btn } from "@/lib/ui";
+import { waLink } from "@/lib/site";
 
+const base = import.meta.env.BASE_URL;
 const steps = [
-  { icon: MessageCircle, t: "Você chama no WhatsApp", d: "Conte a necessidade da sua empresa e receba as primeiras orientações." },
-  { icon: ClipboardCheck, t: "Visita técnica ou levantamento", d: "Vamos até o local ou levantamos os dados necessários do equipamento ou instalação." },
-  { icon: FileSignature, t: "Entrega com ART", d: "Você recebe o laudo, plano ou projeto assinado, com ART registrada no CREA." },
+  { t: "Contato", d: "Você conta a necessidade pelo WhatsApp ou formulário e recebe a proposta." },
+  { t: "Levantamento", d: "Visita técnica ou envio dos dados do equipamento, instalação ou edificação." },
+  { t: "Entrega com ART", d: "Laudo, plano ou projeto assinado, com ART registrada no CREA." },
 ];
 
 export function Home() {
   usePageHead("/", "Ricap Engenharia | Laudos, PMOC, ART e responsável técnico",
     "Engenharia para empresas: responsável técnico no CREA, PMOC, laudos NR-13, NR-12 e NR-11 e projetos com ART.");
+  const Rt = DIAGRAMS["/responsavel-tecnico"];
   return (
     <>
-      <section className="relative overflow-hidden bg-navy pb-24 pt-36 text-sky md:pb-32 md:pt-44">
-        <TechPattern />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Eyebrow light>Ricap Engenharia</Eyebrow>
-          <h1 className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] text-white md:text-6xl">
-            Engenharia para empresas: laudos, PMOC, ART e responsável técnico
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg">
-            A Ricap cuida da parte de engenharia da sua empresa — assume a responsabilidade técnica no CREA, elabora o PMOC do ar-condicionado, emite laudos de NR-13, NR-12 e NR-11 e faz projetos com ART, para você atender fiscalização, clientes e licitações sem manter um engenheiro no quadro.
-          </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <WaButton />
-            <a href="#servicos" className="inline-flex items-center justify-center border border-sky/40 px-6 py-3.5 font-semibold text-white hover:bg-white/5">Ver serviços</a>
-          </div>
-        </div>
-      </section>
+      <HeroSlider />
 
-      <section id="servicos" className="scroll-mt-16 py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Serviços</Eyebrow>
-          <h2 className="mb-10 font-display text-3xl font-extrabold text-navy md:text-4xl">O que a Ricap faz pela sua empresa</h2>
+      <section id="servicos" className="scroll-mt-20 py-20 md:py-28">
+        <Container>
           <ServiceGrid />
-        </div>
+          <p className="mt-8 max-w-2xl text-muted-foreground">Toque em um serviço para ver quando ele é exigido, o que você recebe e o esquema técnico.</p>
+        </Container>
       </section>
 
       <Sectors />
 
-      <section id="como-funciona" className="scroll-mt-16 py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Processo</Eyebrow>
-          <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Como funciona</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+      <section className="py-20 md:py-28">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className="overflow-hidden rounded-md"><Rt /></div>
+          <div>
+            <Title light="Engenharia" bold="parceira." />
+            <p className="mt-5 text-lg text-muted-foreground">Para empresas de climatização e manutenção: a Ricap assume a RT e a parte de engenharia dos seus contratos, de forma pontual ou contínua, inclusive em contratos públicos e licitações. Sua equipe fica focada na execução.</p>
+            <ul className="mt-8 divide-y divide-navy/10 border-y border-navy/10">
+              {["RT no CREA da sua empresa", "PMOC, ARTs e laudos dos seus contratos", "Documentação para contratos públicos e licitações"].map((x) => (
+                <li key={x} className="flex gap-3 py-3.5 text-navy"><Check className="mt-0.5 h-5 w-5 shrink-0 text-amber" strokeWidth={2.5} />{x}</li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href={waLink("Olá! Tenho uma empresa de climatização/manutenção e quero a Ricap como engenharia parceira.")} target="_blank" rel="noopener noreferrer" className={btn.primary}>Quero uma engenharia parceira</a>
+              <a href={`${base}responsavel-tecnico`} className={btn.outline}>Sobre RT</a>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section id="como-funciona" className="scroll-mt-20 bg-navy py-20 text-white md:py-28">
+        <Container>
+          <Title light="Como" bold="funciona" onDark />
+          <ol className="mt-14 grid gap-12 md:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.t} className="border-t-2 border-navy pt-6">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-5xl font-extrabold text-amber">{i + 1}</span>
-                  <s.icon className="h-8 w-8 text-steel" strokeWidth={1.5} />
-                </div>
-                <h3 className="mt-4 font-display text-xl font-extrabold text-navy">{s.t}</h3>
-                <p className="mt-2 text-muted-foreground">{s.d}</p>
+              <li key={s.t} className="border-t border-white/20 pt-6">
+                <span className="font-display text-6xl font-extralight text-sky">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-4 font-display text-2xl font-extrabold">{s.t}</p>
+                <p className="mt-2 text-white/70">{s.d}</p>
               </li>
             ))}
           </ol>
-        </div>
+        </Container>
       </section>
 
-      <section className="border-t border-border bg-card py-20">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-          <div>
-            <Eyebrow>Engenharia parceira</Eyebrow>
-            <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Para empresas de climatização e manutenção</h2>
-            <p className="mt-5 text-lg text-muted-foreground">
-              A Ricap atua como engenharia parceira, assumindo a RT e a parte de engenharia dos seus contratos — PMOC, ARTs e laudos —, de forma pontual ou contínua, para a sua equipe ficar focada na execução. Inclusive em contratos públicos e licitações.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <WaButton message="Olá! Tenho uma empresa de climatização/manutenção e quero a Ricap como engenharia parceira.">Quero uma engenharia parceira</WaButton>
-              <Link to="/responsavel-tecnico" className="inline-flex items-center px-2 py-3.5 font-semibold text-steel hover:underline">Sobre responsável técnico →</Link>
-            </div>
-          </div>
-          <ul className="grid gap-px border border-border bg-border">
-            {[
-              { i: Building2, t: "RT no CREA da sua empresa" },
-              { i: Wrench, t: "PMOC, ARTs e laudos dos seus contratos" },
-              { i: Landmark, t: "Documentação para contratos públicos e licitações" },
-            ].map((x) => (
-              <li key={x.t} className="flex items-center gap-4 bg-background p-6">
-                <x.i className="h-7 w-7 shrink-0 text-steel" strokeWidth={1.5} />
-                <span className="font-semibold text-navy">{x.t}</span>
-              </li>
+      <section className="py-20 md:py-28">
+        <Container>
+          <Title light="Guias" bold="gratuitos" />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {GUIDES.map((g) => (
+              <a key={g.path} href={`${base}${g.path.slice(1)}`} className="group flex min-h-[260px] flex-col justify-between rounded-md bg-[#EDEBE6] p-8 transition hover:bg-[#E4E1DA] md:p-10">
+                <span className="text-sm text-steel">Checklist · PDF</span>
+                <div>
+                  <p className="font-display text-3xl font-light leading-tight text-navy">{g.title}</p>
+                  <p className="mt-3 text-muted-foreground">{g.summary}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 font-semibold text-navy">Ler e baixar <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                </div>
+              </a>
             ))}
-          </ul>
-        </div>
+          </div>
+        </Container>
       </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Guias gratuitos</Eyebrow>
-          <h2 className="mb-10 font-display text-3xl font-extrabold text-navy md:text-4xl">Confira a situação da sua empresa</h2>
-          <GuideCards />
-        </div>
-      </section>
-
-      <Cities />
+      <div className="bg-[#EDEBE6]"><Cities /></div>
       <FinalCta />
     </>
   );

@@ -1,110 +1,111 @@
-import { CheckCircle2, FileCheck2, ShieldCheck } from "lucide-react";
-import { SERVICE_EXTRA } from "@/lib/content";
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SERVICES, type ServiceSlug } from "@/lib/site";
+import { SERVICE_EXTRA, WHEN } from "@/lib/content";
 import { usePageHead } from "@/lib/head";
-import { Cities, Eyebrow, FinalCta, ServiceGrid, TechPattern, WaButton } from "./Sections";
+import { btn } from "@/lib/ui";
+import { DIAGRAMS } from "./Diagrams";
+import { ServicePhoto } from "./Photo";
+import { Cities, Container, FinalCta, ServiceGrid, WaButton } from "./Sections";
+import { Title } from "./Title";
+import { Link } from "@tanstack/react-router";
 
 export interface ServicePageProps {
-  path: ServiceSlug; metaTitle: string; metaDescription: string;
+  path: ServiceSlug; metaTitle?: string; metaDescription?: string;
   intro: ReactNode; items: string[]; faq: { q: string; a: string }[];
 }
 
 export function ServicePage({ path, metaTitle, metaDescription, intro, items, faq }: ServicePageProps) {
-  usePageHead(path, metaTitle, metaDescription);
   const s = SERVICES.find((x) => x.path === path)!;
+  usePageHead(path, metaTitle ?? s.title, metaDescription ?? s.summary);
   const msg = `Olá! Quero um orçamento de ${s.waName}.`;
   const extra = SERVICE_EXTRA[path];
+  const D = DIAGRAMS[path];
+  const base = import.meta.env.BASE_URL;
+  const [head, ...rest] = s.title.split(":");
   return (
     <>
-      <section className="relative overflow-hidden bg-navy pb-20 pt-36 text-sky">
-        <TechPattern />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Eyebrow light>Serviço</Eyebrow>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight text-white md:text-5xl">{s.title}</h1>
-          <div className="mt-6 max-w-2xl space-y-4 text-lg">{intro}</div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <WaButton message={msg} />
-            <a href={`${import.meta.env.BASE_URL}orcamento?servico=${encodeURIComponent(s.short)}`} className="inline-flex items-center justify-center border border-sky/40 px-6 py-3.5 font-semibold text-white hover:bg-white/5">Pedir orçamento por formulário</a>
+      <section className="relative mt-[72px] h-[62vh] min-h-[440px] overflow-hidden bg-navy">
+        <ServicePhoto path={path} w={2000} eager className="h-full w-full" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/50 to-transparent" />
+        <Container className="absolute inset-x-0 bottom-12 md:bottom-16">
+          <nav aria-label="Trilha" className="text-sm text-white/70"><Link to="/" className="hover:text-white">Início</Link> <span className="mx-1.5">/</span> Serviços</nav>
+          <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-white md:text-6xl">
+            <span className="font-extrabold">{head}</span>{rest.length > 0 && <span className="font-light">:{rest.join(":")}</span>}
+          </h1>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <WaButton message={msg} variant="light" />
+            <a href={`${base}orcamento?servico=${encodeURIComponent(s.short)}`} className={btn.outlineLight}>Orçamento por formulário</a>
           </div>
-        </div>
+        </Container>
       </section>
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Escopo</Eyebrow>
-          <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">O que fazemos</h2>
-          <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((it) => (
-              <div key={it} className="flex gap-4 bg-background p-6">
-                <CheckCircle2 className="h-6 w-6 shrink-0 text-steel" strokeWidth={1.5} />
-                <p className="font-medium text-navy">{it}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section className="border-t border-border bg-card py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
+
+      <section className="py-20 md:py-24">
+        <Container className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+          <div className="space-y-5 text-xl font-light leading-relaxed text-navy">{intro}</div>
           <div>
-            <Eyebrow>Por que fazer</Eyebrow>
-            <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Benefícios para a sua empresa</h2>
-            <ul className="mt-8 space-y-4">
-              {extra.benefits.map((b) => (
-                <li key={b} className="flex gap-3"><ShieldCheck className="h-6 w-6 shrink-0 text-amber" strokeWidth={1.5} /><span className="text-lg text-navy">{b}</span></li>
-              ))}
+            <h2 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">exigido</span></h2>
+            <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">{WHEN[path].map((w) => <li key={w} className="py-3.5 text-navy/85">{w}</li>)}</ul>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-[#EDEBE6] py-20 md:py-24">
+        <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Title light="O que" bold="fazemos" />
+            <ul className="mt-8 divide-y divide-navy/15 border-y border-navy/15">
+              {items.map((it) => <li key={it} className="flex gap-3 py-4 text-lg text-navy"><Check className="mt-1 h-5 w-5 shrink-0 text-amber" strokeWidth={2.5} />{it}</li>)}
             </ul>
           </div>
-          <div className="border border-border bg-background p-8">
-            <Eyebrow>Entrega</Eyebrow>
-            <h2 className="font-display text-2xl font-extrabold text-navy">O que você recebe</h2>
-            <ul className="mt-6 space-y-3">
-              {extra.deliverables.map((d) => (
-                <li key={d} className="flex gap-3"><FileCheck2 className="h-5 w-5 shrink-0 text-steel" strokeWidth={1.5} /><span className="text-navy">{d}</span></li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Processo</Eyebrow>
-          <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Como é feito</h2>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {extra.steps.map((st, i) => (
-              <li key={st.t} className="border-t-2 border-navy pt-5">
-                <span className="font-display text-4xl font-extrabold text-amber">{i + 1}</span>
-                <h3 className="mt-3 font-display text-lg font-extrabold text-navy">{st.t}</h3>
-                <p className="mt-2 text-muted-foreground">{st.d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="border-t border-border bg-card py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-[1fr_2fr]">
           <div>
-            <Eyebrow>Dúvidas</Eyebrow>
-            <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Perguntas frequentes</h2>
+            <Title light="O que você" bold="recebe" />
+            <ul className="mt-8 divide-y divide-navy/15 border-y border-navy/15">
+              {extra.deliverables.map((d) => <li key={d} className="py-4 text-lg text-navy">{d}</li>)}
+            </ul>
+            <p className="mt-10 font-display text-xl text-navy"><span className="font-light">Por que</span> <span className="font-extrabold">fazer</span></p>
+            <ul className="mt-4 space-y-2 text-navy/80">{extra.benefits.map((b) => <li key={b}>— {b}</li>)}</ul>
           </div>
-          <Accordion type="single" collapsible className="border-t border-border">
+        </Container>
+      </section>
+
+      <section className="py-20 md:py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <figure>
+            <div className="overflow-hidden rounded-md"><D /></div>
+            <figcaption className="mt-2 text-xs text-muted-foreground">Esquema técnico ilustrativo, sem escala.</figcaption>
+          </figure>
+          <div>
+            <Title light="Como é" bold="feito" />
+            <ol className="mt-8 space-y-6">
+              {extra.steps.map((st, i) => (
+                <li key={st.t} className="grid grid-cols-[56px_1fr] gap-2 border-t border-navy/10 pt-5">
+                  <span className="font-display text-3xl font-extralight text-steel">{String(i + 1).padStart(2, "0")}</span>
+                  <div><p className="font-semibold text-navy">{st.t}</p><p className="mt-1 text-muted-foreground">{st.d}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-navy py-20 text-white md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <Title light="Perguntas" bold="frequentes" onDark />
+          <Accordion type="single" collapsible className="border-t border-white/20">
             {faq.map((f, i) => (
-              <AccordionItem key={f.q} value={`q${i}`}>
-                <AccordionTrigger className="text-left text-base font-semibold text-navy">{f.q}</AccordionTrigger>
-                <AccordionContent forceMount className="text-base text-muted-foreground">{f.a}</AccordionContent>
+              <AccordionItem key={f.q} value={`q${i}`} className="border-white/20">
+                <AccordionTrigger className="py-5 text-left text-lg font-semibold text-white hover:no-underline [&>svg]:text-white">{f.q}</AccordionTrigger>
+                <AccordionContent className="text-base text-white/75">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </div>
+        </Container>
       </section>
-      <Cities />
-      <section className="py-20">
-        <div className="mx-auto max-w-6xl px-5">
-          <Eyebrow>Veja também</Eyebrow>
-          <h2 className="mb-10 font-display text-3xl font-extrabold text-navy md:text-4xl">Outros serviços</h2>
-          <ServiceGrid exclude={path} />
-        </div>
-      </section>
+
+      <section className="py-20 md:py-24"><Container><ServiceGrid exclude={path} light="Outros" bold="serviços" /></Container></section>
+      <div className="bg-[#EDEBE6]"><Cities /></div>
       <FinalCta message={msg} />
     </>
   );

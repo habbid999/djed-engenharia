@@ -14,6 +14,9 @@ time.sleep(1)
 try:
   with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page()
+    ph=open('/home/claude/ph.jpg','rb').read()
+    pg.route('**/images.unsplash.com/**', lambda r: r.fulfill(status=200, content_type='image/jpeg', body=ph))
+    pg.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(status=200, content_type='text/css', body=''))
     for r in routes:
         url=f"http://localhost:4789{base.rstrip('/')}{r}" if r!="/" else f"http://localhost:4789{base}"
         pg.goto(url, wait_until="networkidle"); pg.wait_for_selector("h1")

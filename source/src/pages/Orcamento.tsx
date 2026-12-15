@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, ClipboardList, MessageCircle, Paperclip, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { Eyebrow, TechPattern } from "@/components/site/Sections";
+import { PageHero } from "@/components/site/Sections";
 import { SERVICES, waLink } from "@/lib/site";
 import { usePageHead } from "@/lib/head";
 
 const FORM_ENDPOINT = "https://formsubmit.co/eng.guilhermedelucena@outlook.com";
 const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const label = "mb-2 block text-xs font-semibold uppercase tracking-wider text-steel";
-const input = "h-11 w-full border border-border bg-white px-3 text-navy outline-none focus:border-steel";
+const input = "h-12 w-full rounded-md border border-navy/20 bg-white px-3.5 text-navy outline-none focus:border-steel";
 
 export function Orcamento() {
   usePageHead("/orcamento", "Solicitar orçamento | Ricap Engenharia", "Peça um orçamento de PMOC, laudos NR-13, NR-12, NR-11, responsável técnico ou projetos com ART. Resposta rápida.");
@@ -39,22 +39,17 @@ export function Orcamento() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy pb-16 pt-36 text-sky">
-        <TechPattern />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Eyebrow light>Orçamento</Eyebrow>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight text-white md:text-5xl">Solicite um orçamento</h1>
-          <p className="mt-6 max-w-2xl text-lg">Conte o que a sua empresa precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
-        </div>
-      </section>
-      <section className="py-16">
+      <PageHero crumb="Orçamento" light="Solicite um" bold="orçamento">
+        <p>Conte o que a sua empresa precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
+      </PageHero>
+      <section className="pb-20">
         <div className="mx-auto max-w-3xl px-5">
           {enviado ? (
-            <div className="border border-border bg-white p-10 text-center" role="status">
+            <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
               <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Pedido recebido!</h2>
               <p className="mt-2 text-muted-foreground">Respondemos pelo WhatsApp ou e-mail informado. Se for urgente, chame direto no WhatsApp.</p>
-              <a href={waLink("Olá! Acabei de enviar um pedido de orçamento pelo site.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 bg-amber px-6 py-3 font-semibold text-navy"><MessageCircle className="h-5 w-5" /> Falar no WhatsApp</a>
+              <a href={waLink("Olá! Acabei de enviar um pedido de orçamento pelo site.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 font-semibold text-white"><MessageCircle className="h-5 w-5" /> Falar no WhatsApp</a>
             </div>
           ) : (
             <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-8">
@@ -89,11 +84,11 @@ export function Orcamento() {
                 </div>
                 <div>
                   <label htmlFor="o-desc" className={label}>Descreva a necessidade *</label>
-                  <textarea id="o-desc" name="descricao" rows={5} placeholder="Ex.: 3 compressores de 200 L em uma oficina; PMOC para clínica com 12 splits; RT para empresa de climatização…" className="w-full border border-border bg-white p-3 text-navy outline-none focus:border-steel" />{msg("descricao")}
+                  <textarea id="o-desc" name="descricao" rows={5} placeholder="Ex.: 3 compressores de 200 L em uma oficina; PMOC para clínica com 12 splits; RT para empresa de climatização…" className="w-full rounded-md border border-navy/20 bg-white p-3.5 text-navy outline-none focus:border-steel" />{msg("descricao")}
                 </div>
                 <div>
                   <span className={label}>Anexo (opcional)</span>
-                  <label htmlFor="o-arq" className="flex cursor-pointer items-center gap-2 border border-dashed border-border bg-white px-3 py-4 text-sm text-muted-foreground hover:border-steel">
+                  <label htmlFor="o-arq" className="flex cursor-pointer items-center gap-2 border rounded-md border-2 border-dashed border-navy/20 bg-white px-4 py-5 text-sm text-muted-foreground hover:border-steel">
                     <Paperclip className="h-4 w-4" /> {arquivo || "Lista de equipamentos, fotos, planta ou edital (até 5 MB)"}
                   </label>
                   <input id="o-arq" name="anexo" type="file" className="sr-only" onChange={(e) => setArquivo(e.target.files?.[0]?.name ?? "")} />
@@ -104,7 +99,7 @@ export function Orcamento() {
                   <input type="checkbox" name="aceite" value="sim" className="mt-1" />
                   <span>Autorizo o uso destes dados para responder ao meu pedido, conforme a <Link to="/privacidade" className="underline">Política de Privacidade</Link>.</span>
                 </label>{msg("aceite")}
-                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 bg-amber px-6 py-4 font-semibold text-navy transition hover:brightness-110"><Send className="h-5 w-5" /> Enviar pedido</button>
+                <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> Enviar pedido</button>
               </div>
             </form>
           )}

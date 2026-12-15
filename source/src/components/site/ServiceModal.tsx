@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, ClipboardList, FileCheck2, X } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { SERVICE_EXTRA, WHEN } from "@/lib/content";
 import type { Service } from "@/lib/site";
+import { btn } from "@/lib/ui";
 import { DIAGRAMS } from "./Diagrams";
+import { ServicePhoto } from "./Photo";
 import { WaButton } from "./Sections";
 
 export function ServiceModal({ service, onClose }: { service: Service; onClose: () => void }) {
@@ -18,48 +20,50 @@ export function ServiceModal({ service, onClose }: { service: Service; onClose: 
   }, [onClose]);
   const base = import.meta.env.BASE_URL;
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-navy/70 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-navy/60 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
       <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="svc-modal-title"
-        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto bg-background shadow-2xl outline-none animate-in fade-in slide-in-from-bottom-4 duration-200"
+        className="relative max-h-[94vh] w-full max-w-4xl overflow-y-auto rounded-t-xl bg-white outline-none sm:rounded-xl animate-in fade-in slide-in-from-bottom-6 duration-300"
         onClick={(e) => e.stopPropagation()}>
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-navy px-6 py-5 text-white">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber">Serviço</p>
-            <h2 id="svc-modal-title" className="mt-1 font-display text-2xl font-extrabold leading-tight">{service.title}</h2>
-          </div>
-          <button onClick={onClose} aria-label="Fechar" className="-mr-2 p-2 text-sky hover:text-white"><X className="h-6 w-6" /></button>
+        <div className="relative">
+          <ServicePhoto path={service.path} w={1600} eager className="h-56 w-full sm:h-80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/30 to-transparent" />
+          <button onClick={onClose} aria-label="Fechar" className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy hover:bg-amber"><X className="h-5 w-5" /></button>
+          <h2 id="svc-modal-title" className="absolute inset-x-6 bottom-6 font-display text-3xl leading-tight text-white sm:inset-x-10 sm:text-4xl">
+            <span className="font-extrabold">{service.title}</span>
+          </h2>
         </div>
-        <div className="space-y-8 px-6 py-6">
-          <figure>
-            <Diagram />
-            <figcaption className="mt-2 text-xs uppercase tracking-wider text-muted-foreground">Esquema técnico ilustrativo — sem escala</figcaption>
-          </figure>
-          <div className="grid gap-8 md:grid-cols-2">
+        <div className="space-y-12 px-6 py-8 sm:px-10 sm:py-10">
+          <div className="grid gap-10 md:grid-cols-2">
             <div>
-              <h3 className="flex items-center gap-2 font-display text-lg font-extrabold text-navy"><ClipboardList className="h-5 w-5 text-amber" /> Quando é exigido</h3>
-              <ul className="mt-3 space-y-2">{WHEN[service.path].map((w) => <li key={w} className="flex gap-2 text-navy"><span className="mt-2 h-1.5 w-1.5 shrink-0 bg-amber" />{w}</li>)}</ul>
+              <h3 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">exigido</span></h3>
+              <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">{WHEN[service.path].map((w) => <li key={w} className="py-3 text-navy/85">{w}</li>)}</ul>
             </div>
             <div>
-              <h3 className="flex items-center gap-2 font-display text-lg font-extrabold text-navy"><FileCheck2 className="h-5 w-5 text-amber" /> O que você recebe</h3>
-              <ul className="mt-3 space-y-2">{extra.deliverables.map((d) => <li key={d} className="flex gap-2 text-navy"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-steel" />{d}</li>)}</ul>
+              <h3 className="font-display text-xl text-navy"><span className="font-light">O que você</span> <span className="font-extrabold">recebe</span></h3>
+              <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">{extra.deliverables.map((d) => <li key={d} className="flex gap-3 py-3 text-navy/85"><Check className="mt-0.5 h-4 w-4 shrink-0 text-amber" strokeWidth={3} />{d}</li>)}</ul>
             </div>
           </div>
+          <figure>
+            <h3 className="mb-4 font-display text-xl text-navy"><span className="font-light">Esquema</span> <span className="font-extrabold">técnico</span></h3>
+            <div className="overflow-hidden rounded-md"><Diagram /></div>
+            <figcaption className="mt-2 text-xs text-muted-foreground">Ilustrativo, sem escala.</figcaption>
+          </figure>
           <div>
-            <h3 className="font-display text-lg font-extrabold text-navy">Como é feito</h3>
-            <ol className="mt-4 grid gap-3 sm:grid-cols-4">
+            <h3 className="font-display text-xl text-navy"><span className="font-light">Como é</span> <span className="font-extrabold">feito</span></h3>
+            <ol className="mt-6 grid gap-6 sm:grid-cols-4">
               {extra.steps.map((st, i) => (
-                <li key={st.t} className="relative border-t-2 border-navy bg-card p-3">
-                  <span className="font-display text-2xl font-extrabold text-amber">{i + 1}</span>
-                  <p className="mt-1 font-semibold text-navy">{st.t}</p>
+                <li key={st.t}>
+                  <span className="font-display text-3xl font-light text-steel">{String(i + 1).padStart(2, "0")}</span>
+                  <p className="mt-2 font-semibold text-navy">{st.t}</p>
                   <p className="mt-1 text-sm text-muted-foreground">{st.d}</p>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="flex flex-col gap-3 border-t border-navy/10 pt-8 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton message={`Olá! Quero um orçamento de ${service.waName}.`} />
-            <a href={`${base}orcamento?servico=${encodeURIComponent(service.short)}`} className="inline-flex items-center justify-center border border-navy px-6 py-3.5 font-semibold text-navy hover:bg-card">Orçamento por formulário</a>
-            <Link to={service.path} onClick={onClose} className="inline-flex items-center gap-2 px-2 py-3 font-semibold text-steel hover:underline">Página completa <ArrowRight className="h-4 w-4" /></Link>
+            <a href={`${base}orcamento?servico=${encodeURIComponent(service.short)}`} className={btn.outline}>Orçamento por formulário</a>
+            <Link to={service.path} onClick={onClose} className="inline-flex items-center gap-2 px-2 py-3 font-semibold text-navy underline-offset-4 hover:underline">Página completa <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </div>

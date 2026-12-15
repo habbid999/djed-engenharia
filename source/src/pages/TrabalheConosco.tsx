@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Briefcase, CheckCircle2, MapPin, Paperclip, Send, Users } from "lucide-react";
-import { Eyebrow, TechPattern } from "@/components/site/Sections";
+import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 
 // Formulário enviado por FormSubmit (formsubmit.co): chega por e-mail com o currículo em anexo.
@@ -26,12 +26,12 @@ const AREAS = [
 const MAX_MB = 5;
 
 const label = "mb-2 block text-xs font-semibold uppercase tracking-wider text-steel";
-const input = "h-11 w-full border border-border bg-white px-3 text-navy outline-none focus:border-steel";
+const input = "h-12 w-full rounded-md border border-navy/20 bg-white px-3.5 text-navy outline-none focus:border-steel";
 
 function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-      className={`border px-3 py-1.5 text-sm transition ${on ? "border-navy bg-navy text-white" : "border-border bg-white text-navy hover:border-steel"}`}>
+      className={`rounded-full border-2 px-4 py-2 text-sm transition ${on ? "border-navy bg-navy text-white" : "border-navy/15 bg-white text-navy hover:border-navy"}`}>
       {children}
     </button>
   );
@@ -72,21 +72,16 @@ export function TrabalheConosco() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-navy pb-16 pt-36 text-sky">
-        <TechPattern />
-        <div className="relative mx-auto max-w-6xl px-5">
-          <Eyebrow light>Trabalhe com a gente</Eyebrow>
-          <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-tight text-white md:text-5xl">Faça parte da rede de engenharia da Ricap</h1>
-          <p className="mt-6 max-w-2xl text-lg">
+      <PageHero crumb="Trabalhe com a gente" light="Faça parte da" bold="rede Ricap">
+        <p>
             Atendemos empresas em vários estados e estamos sempre conhecendo engenheiros, técnicos e projetistas para visitas, inspeções e projetos, de forma pontual ou contínua. Diga onde você pode atuar e envie seu currículo.
           </p>
-        </div>
-      </section>
+      </PageHero>
 
-      <section className="py-16">
+      <section className="pb-20">
         <div className="mx-auto max-w-3xl px-5">
           {enviado ? (
-            <div className="border border-border bg-white p-10 text-center" role="status">
+            <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
               <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Currículo recebido!</h2>
               <p className="mt-2 text-muted-foreground">Obrigado. Quando surgir uma demanda na sua região e área, entramos em contato pelo WhatsApp ou e-mail.</p>
@@ -150,7 +145,7 @@ export function TrabalheConosco() {
                 <legend className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold text-navy"><Paperclip className="h-5 w-5 text-amber" /> Currículo e resumo</legend>
                 <div>
                   <span className={label}>Currículo *</span>
-                  <label htmlFor="t-cv" className={`flex cursor-pointer items-center justify-between gap-3 border px-3 py-4 text-sm ${cv ? "border-steel bg-white text-navy" : "border-dashed border-border bg-white text-muted-foreground hover:border-steel"}`}>
+                  <label htmlFor="t-cv" className={`flex cursor-pointer items-center justify-between gap-3 border px-3 py-4 text-sm ${cv ? "rounded-md border-steel bg-white text-navy" : "rounded-md border-dashed border-navy/20 bg-white text-muted-foreground hover:border-navy"}`}>
                     <span className="flex min-w-0 items-center gap-2"><Paperclip className="h-4 w-4 shrink-0" /><span className="truncate">{cv ? cv.name : `Anexar currículo em PDF, DOC ou DOCX (até ${MAX_MB} MB)`}</span></span>
                     {cv && <span className="shrink-0 text-xs text-steel">Trocar</span>}
                   </label>
@@ -159,7 +154,7 @@ export function TrabalheConosco() {
                 </div>
                 <div>
                   <label htmlFor="t-resumo" className={label}>Resumo profissional *</label>
-                  <textarea id="t-resumo" name="resumo" rows={5} placeholder="Formação, registro no CREA (se tiver), principais experiências e o tipo de trabalho que procura." className="w-full border border-border bg-white p-3 text-navy outline-none focus:border-steel" aria-invalid={!!erros.resumo} />
+                  <textarea id="t-resumo" name="resumo" rows={5} placeholder="Formação, registro no CREA (se tiver), principais experiências e o tipo de trabalho que procura." className="w-full rounded-md border border-navy/20 bg-white p-3.5 text-navy outline-none focus:border-steel" aria-invalid={!!erros.resumo} />
                   {msg("resumo")}
                 </div>
               </fieldset>
@@ -170,7 +165,7 @@ export function TrabalheConosco() {
                   <span>Autorizo a Ricap Engenharia a guardar meus dados e currículo por até 12 meses para oportunidades de trabalho (LGPD). Posso pedir a exclusão a qualquer momento pelo WhatsApp. Veja a <a href={`${import.meta.env.BASE_URL}privacidade/`} className="underline">Política de Privacidade</a>.</span>
                 </label>
                 {msg("aceite")}
-                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 bg-amber px-6 py-4 font-semibold text-navy transition hover:brightness-110">
+                <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel">
                   <Send className="h-5 w-5" /> Enviar currículo
                 </button>
               </div>

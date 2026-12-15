@@ -129,15 +129,13 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
   },
 };
 
-export const SECTORS = [
-  { t: "Indústria", d: "Compressores, caldeiras, máquinas e pontes rolantes." },
-  { t: "Saúde", d: "Clínicas, hospitais e laboratórios: PMOC e autoclaves." },
-  { t: "Comércio e varejo", d: "Lojas, supermercados e shoppings." },
-  { t: "Condomínios e escritórios", d: "Climatização e PMOC de áreas comuns." },
-  { t: "Food service", d: "Restaurantes, padarias e cozinhas industriais." },
-  { t: "Construção e locação", d: "Munck, guindastes, plataformas e estruturas." },
-  { t: "Oficinas e serviços", d: "Compressores, elevadores automotivos e máquinas." },
-  { t: "Empresas de climatização", d: "RT, ARTs e PMOC dos seus contratos." },
+export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
+  { t: "Indústria", d: "Compressores, caldeiras, máquinas, pontes rolantes e estruturas. Documentação para fiscalização, seguradora e auditorias de clientes.", services: ["/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/projetos-art"] },
+  { t: "Saúde", d: "Clínicas, hospitais e laboratórios: ar-condicionado com PMOC em dia e autoclaves dentro da NR-13.", services: ["/pmoc", "/laudo-nr-13"] },
+  { t: "Comércio e escritórios", d: "Lojas, supermercados, shoppings, escritórios e condomínios com climatização e projetos aprovados.", services: ["/pmoc", "/projetos-art"] },
+  { t: "Food service", d: "Restaurantes, padarias e cozinhas industriais: exaustão, gás, máquinas e climatização.", services: ["/laudo-nr-12", "/projetos-art", "/pmoc"] },
+  { t: "Construção e locação", d: "Munck, guindastes, plataformas e estruturas metálicas liberados para operar.", services: ["/icamento-nr-11", "/projetos-art"] },
+  { t: "Empresas de climatização", d: "RT no CREA, PMOC e ARTs dos seus contratos, inclusive licitações, para a sua equipe focar na execução.", services: ["/responsavel-tecnico", "/pmoc"] },
 ];
 
 export const WHEN: Record<ServiceSlug, string[]> = {
@@ -147,4 +145,15 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/icamento-nr-11": ["Munck, guindaste, ponte rolante, talha, plataforma ou empilhadeira", "Obra ou indústria exigindo laudo antes de liberar o equipamento", "Operação de içamento crítica que precisa de plano de rigging"],
   "/responsavel-tecnico": ["Empresa que executa serviços técnicos e precisa de registro no CREA", "Troca de RT ou notificação por falta de responsável", "Participação em licitações que exigem RT e atestados"],
   "/projetos-art": ["Aprovação no Corpo de Bombeiros ou na prefeitura", "Estrutura, cobertura, mezanino, gás ou GNV sem ART", "Máquina ou dispositivo sob medida que precisa de cálculo"],
+};
+
+// Fotos do Unsplash (licença gratuita, uso comercial permitido), carregadas direto do CDN.
+const U = (id: string, w = 1400) => `https://images.unsplash.com/${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`;
+export const PHOTOS: Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }> = {
+  "/pmoc": { src: (w) => U("photo-1792799881226-e841c0f9c125", w), alt: "Técnico fazendo manutenção em unidade de ar-condicionado", credit: "Joel Muniz" },
+  "/laudo-nr-13": { src: (w) => U("photo-1787939060968-2a385b670fa1", w), alt: "Compressor de ar industrial com manômetro", credit: "Bambang Prasetyo" },
+  "/laudo-nr-12": { src: (w) => U("photo-1637296001304-4a098990b084", w), alt: "Máquina industrial em galpão", credit: "Jonathan Cooper" },
+  "/icamento-nr-11": { src: (w) => U("photo-1751054554594-85de2fe63e6b", w), alt: "Guindaste içando painel de concreto em obra", credit: "John Kakuk" },
+  "/responsavel-tecnico": { src: (w) => U("photo-1748348389780-3eb3ce44ac65", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions" },
+  "/projetos-art": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
 };

@@ -1,16 +1,11 @@
-import { Eyebrow } from "@/components/site/Sections";
+import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 
 export function Privacidade() {
   usePageHead("/privacidade", "Política de Privacidade | Ricap Engenharia", "Como a Ricap Engenharia coleta, usa e protege os dados enviados pelo site, conforme a LGPD.");
   return (
     <>
-      <section className="bg-navy pb-12 pt-36 text-sky">
-        <div className="mx-auto max-w-3xl px-5">
-          <Eyebrow light>LGPD</Eyebrow>
-          <h1 className="font-display text-4xl font-extrabold text-white md:text-5xl">Política de Privacidade</h1>
-        </div>
-      </section>
+      <PageHero crumb="Privacidade" light="Política de" bold="Privacidade" />
       <article className="guide mx-auto max-w-3xl px-5 py-14 text-lg text-navy">
         <p>Esta política explica como a Ricap Engenharia trata os dados pessoais enviados por este site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
         <h2>Quais dados coletamos</h2>

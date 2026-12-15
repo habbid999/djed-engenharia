@@ -1,45 +1,66 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
-import { useState } from "react";
-import { Logo } from "./Logo";
-import { SERVICES } from "@/lib/site";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { LogoMark, Logo } from "./Logo";
+import { SERVICES, waLink } from "@/lib/site";
+
+const base = import.meta.env.BASE_URL;
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [svc, setSvc] = useState(false);
-  const close = () => { setOpen(false); setSvc(false); };
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, [open]);
+  const close = () => setOpen(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Link to="/" aria-label="Ricap Engenharia — início" onClick={close}><Logo /></Link>
-        <nav className="hidden items-center gap-8 text-sm font-medium text-navy md:flex" aria-label="Principal">
-          <div className="group relative">
-            <button className="flex items-center gap-1 py-5 hover:text-steel" aria-haspopup="true">Serviços <ChevronDown className="h-4 w-4" /></button>
-            <div className="invisible absolute left-0 top-full w-72 border border-border bg-background opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              {SERVICES.map((s) => (<Link key={s.path} to={s.path} className="block border-b border-border px-4 py-3 last:border-0 hover:bg-muted hover:text-steel">{s.short}</Link>))}
-            </div>
-          </div>
-          <a href={`${import.meta.env.BASE_URL}#como-funciona`} className="hover:text-steel">Como funciona</a>
-          <a href="#onde-atendemos" className="hover:text-steel">Onde atendemos</a>
-          <Link to="/trabalhe-conosco" className="hover:text-steel">Trabalhe com a gente</Link>
-          <Link to="/orcamento" className="bg-amber px-5 py-2.5 font-semibold text-navy hover:brightness-110">Orçamento</Link>
-        </nav>
-        <button className="p-2 text-navy md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-      {open && (
-        <nav className="border-t border-border bg-background px-5 pb-6 text-navy md:hidden" aria-label="Menu móvel">
-          <button className="flex w-full items-center justify-between py-4 font-semibold" onClick={() => setSvc(!svc)} aria-expanded={svc}>
-            Serviços <ChevronDown className={`h-4 w-4 transition ${svc ? "rotate-180" : ""}`} />
+    <>
+      <header className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(14,34,54,0.08)]" : ""}`}>
+        <div className="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-10">
+          <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-sm font-semibold text-navy" aria-label="Abrir menu" aria-expanded={open}>
+            <Menu className="h-6 w-6" strokeWidth={1.75} /> <span className="hidden sm:inline">Menu</span>
           </button>
-          {svc && SERVICES.map((s) => (<Link key={s.path} to={s.path} onClick={close} className="block border-l-2 border-amber py-2 pl-4 text-sm">{s.short}</Link>))}
-          <a href={`${import.meta.env.BASE_URL}#como-funciona`} onClick={close} className="block border-t border-border py-4 font-semibold">Como funciona</a>
-          <a href="#onde-atendemos" onClick={close} className="block border-t border-border py-4 font-semibold">Onde atendemos</a>
-          <Link to="/trabalhe-conosco" onClick={close} className="block border-t border-border py-4 font-semibold">Trabalhe com a gente</Link>
-          <Link to="/orcamento" onClick={close} className="mt-2 block bg-amber py-3 text-center font-semibold text-navy">Solicitar orçamento</Link>
+          <Link to="/" aria-label="Ricap Engenharia — início" className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-navy">
+            <LogoMark className="h-11 w-11" />
+          </Link>
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px bg-navy/15 md:block" style={{ left: "180px", right: "180px" }} />
+          <a href={`${base}orcamento`} className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-steel">Orçamento</a>
+        </div>
+      </header>
+
+      <div className={`fixed inset-0 z-[70] transition ${open ? "visible" : "invisible"}`} aria-hidden={!open}>
+        <div className={`absolute inset-0 bg-navy/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={close} />
+        <nav aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-full max-w-[440px] flex-col overflow-y-auto bg-white px-8 pb-10 pt-6 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+          <div className="flex items-center justify-between">
+            <Logo />
+            <button onClick={close} aria-label="Fechar menu" className="rounded-full p-2 text-navy hover:bg-card"><X className="h-6 w-6" /></button>
+          </div>
+          <p className="mt-10 text-sm text-muted-foreground">Serviços</p>
+          <ul className="mt-3">
+            {SERVICES.map((s) => (
+              <li key={s.path}>
+                <Link to={s.path} onClick={close} className="group flex items-center justify-between border-b border-border py-3.5 font-display text-xl font-light text-navy hover:font-semibold">
+                  {s.short}<ArrowRight className="h-5 w-5 opacity-0 transition group-hover:opacity-100" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-8 space-y-3 text-lg text-navy">
+            <li><a href={`${base}orcamento`} onClick={close} className="font-semibold hover:underline">Solicitar orçamento</a></li>
+            <li><a href={`${base}guias`} onClick={close} className="hover:underline">Guias gratuitos</a></li>
+            <li><a href={`${base}#cobertura`} onClick={close} className="hover:underline">Onde atendemos</a></li>
+            <li><a href={`${base}trabalhe-conosco`} onClick={close} className="hover:underline">Trabalhe com a gente</a></li>
+          </ul>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-auto pt-10 text-sm text-steel hover:underline">Falar no WhatsApp →</a>
         </nav>
-      )}
-    </header>
+      </div>
+    </>
   );
 }
