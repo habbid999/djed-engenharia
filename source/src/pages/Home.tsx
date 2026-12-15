@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { ClipboardCheck, FileSignature, MessageCircle, Building2, Wrench, Landmark } from "lucide-react";
-import { Cities, Eyebrow, FinalCta, ServiceGrid, TechPattern, WaButton } from "@/components/site/Sections";
+import { Cities, Eyebrow, FinalCta, Sectors, ServiceGrid, TechPattern, WaButton } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
+import { GuideCards } from "@/components/site/Guide";
 
 const steps = [
   { icon: MessageCircle, t: "Você chama no WhatsApp", d: "Conte a necessidade da sua empresa e receba as primeiras orientações." },
@@ -39,7 +40,9 @@ export function Home() {
         </div>
       </section>
 
-      <section id="como-funciona" className="scroll-mt-16 border-t border-border bg-card py-20">
+      <Sectors />
+
+      <section id="como-funciona" className="scroll-mt-16 py-20">
         <div className="mx-auto max-w-6xl px-5">
           <Eyebrow>Processo</Eyebrow>
           <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Como funciona</h2>
@@ -58,7 +61,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="border-t border-border bg-card py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
           <div>
             <Eyebrow>Engenharia parceira</Eyebrow>
@@ -83,6 +86,14 @@ export function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <Eyebrow>Guias gratuitos</Eyebrow>
+          <h2 className="mb-10 font-display text-3xl font-extrabold text-navy md:text-4xl">Confira a situação da sua empresa</h2>
+          <GuideCards />
         </div>
       </section>
 

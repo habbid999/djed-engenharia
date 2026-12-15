@@ -22,7 +22,12 @@ export function Footer() {
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-sky hover:text-white">
             <MessageCircle className="h-5 w-5" /> WhatsApp {WHATSAPP_DISPLAY}
           </a>
-          <p className="mt-4"><Link to="/trabalhe-conosco" className="text-sky hover:text-white">Trabalhe com a gente</Link></p>
+          <ul className="mt-4 space-y-2 text-sky">
+            <li><Link to="/orcamento" className="hover:text-white">Solicitar orçamento</Link></li>
+            <li><Link to="/guias" className="hover:text-white">Guias gratuitos</Link></li>
+            <li><Link to="/trabalhe-conosco" className="hover:text-white">Trabalhe com a gente</Link></li>
+            <li><Link to="/privacidade" className="hover:text-white">Política de Privacidade</Link></li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-sm text-sky">© Ricap Engenharia</div>

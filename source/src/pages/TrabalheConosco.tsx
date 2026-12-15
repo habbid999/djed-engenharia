@@ -167,7 +167,7 @@ export function TrabalheConosco() {
               <div className="space-y-4">
                 <label className="flex cursor-pointer items-start gap-2 text-sm text-muted-foreground">
                   <input type="checkbox" name="aceite" value="sim" className="mt-1" />
-                  <span>Autorizo a Ricap Engenharia a guardar meus dados e currículo por até 12 meses para oportunidades de trabalho (LGPD). Posso pedir a exclusão a qualquer momento pelo WhatsApp.</span>
+                  <span>Autorizo a Ricap Engenharia a guardar meus dados e currículo por até 12 meses para oportunidades de trabalho (LGPD). Posso pedir a exclusão a qualquer momento pelo WhatsApp. Veja a <a href={`${import.meta.env.BASE_URL}privacidade/`} className="underline">Política de Privacidade</a>.</span>
                 </label>
                 {msg("aceite")}
                 <button type="submit" className="inline-flex w-full items-center justify-center gap-2 bg-amber px-6 py-4 font-semibold text-navy transition hover:brightness-110">

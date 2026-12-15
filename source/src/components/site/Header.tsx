@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Logo } from "./Logo";
-import { SERVICES, waLink } from "@/lib/site";
+import { SERVICES } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export function Header() {
           <a href={`${import.meta.env.BASE_URL}#como-funciona`} className="hover:text-steel">Como funciona</a>
           <a href="#onde-atendemos" className="hover:text-steel">Onde atendemos</a>
           <Link to="/trabalhe-conosco" className="hover:text-steel">Trabalhe com a gente</Link>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="bg-amber px-5 py-2.5 font-semibold text-navy hover:brightness-110">Orçamento</a>
+          <Link to="/orcamento" className="bg-amber px-5 py-2.5 font-semibold text-navy hover:brightness-110">Orçamento</Link>
         </nav>
         <button className="p-2 text-navy md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -37,7 +37,7 @@ export function Header() {
           <a href={`${import.meta.env.BASE_URL}#como-funciona`} onClick={close} className="block border-t border-border py-4 font-semibold">Como funciona</a>
           <a href="#onde-atendemos" onClick={close} className="block border-t border-border py-4 font-semibold">Onde atendemos</a>
           <Link to="/trabalhe-conosco" onClick={close} className="block border-t border-border py-4 font-semibold">Trabalhe com a gente</Link>
-          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-2 block bg-amber py-3 text-center font-semibold text-navy">Solicitar orçamento</a>
+          <Link to="/orcamento" onClick={close} className="mt-2 block bg-amber py-3 text-center font-semibold text-navy">Solicitar orçamento</Link>
         </nav>
       )}
     </header>

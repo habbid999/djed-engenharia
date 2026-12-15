@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { CITIES, SERVICES, waLink, type ServiceSlug } from "@/lib/site";
+import { SECTORS } from "@/lib/content";
 
 export function WaButton({ message, children = "Solicitar orçamento no WhatsApp" }: { message?: string; children?: ReactNode }) {
   return (
@@ -77,6 +78,25 @@ export function FinalCta({ message }: { message?: string }) {
           <p className="mt-2 text-white/80">Conte a sua necessidade no WhatsApp e receba um orçamento.</p>
         </div>
         <WaButton message={message} />
+      </div>
+    </section>
+  );
+}
+
+export function Sectors() {
+  return (
+    <section id="setores" className="scroll-mt-16 border-t border-border bg-card py-20">
+      <div className="mx-auto max-w-6xl px-5">
+        <Eyebrow>Setores</Eyebrow>
+        <h2 className="font-display text-3xl font-extrabold text-navy md:text-4xl">Quem atendemos</h2>
+        <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {SECTORS.map((x) => (
+            <div key={x.t} className="bg-background p-6">
+              <h3 className="font-display text-lg font-extrabold text-navy">{x.t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{x.d}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
