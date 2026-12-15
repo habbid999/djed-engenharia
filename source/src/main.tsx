@@ -5,6 +5,7 @@ import "./styles.css";
 import { Header } from "@/components/site/Header";
 import { Footer, WhatsAppFloat } from "@/components/site/Footer";
 import { Home } from "@/pages/Home";
+import { TrabalheConosco } from "@/pages/TrabalheConosco";
 import { Pmoc, Nr13, Nr12, Nr11, Rt, Projetos } from "@/pages/services";
 
 function NotFound() {
@@ -26,7 +27,7 @@ const rootRoute = createRootRoute({
 const r = (path: string, component: () => JSX.Element) => createRoute({ getParentRoute: () => rootRoute, path, component });
 const routeTree = rootRoute.addChildren([
   r("/", Home), r("/pmoc", Pmoc), r("/laudo-nr-13", Nr13), r("/laudo-nr-12", Nr12),
-  r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos),
+  r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos), r("/trabalhe-conosco", TrabalheConosco),
 ]);
 const basepath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 const router = createRouter({ routeTree, basepath, scrollRestoration: true, trailingSlash: "preserve" });

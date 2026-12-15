@@ -21,6 +21,7 @@ export function Header() {
           </div>
           <a href={`${import.meta.env.BASE_URL}#como-funciona`} className="hover:text-steel">Como funciona</a>
           <a href="#onde-atendemos" className="hover:text-steel">Onde atendemos</a>
+          <Link to="/trabalhe-conosco" className="hover:text-steel">Trabalhe com a gente</Link>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="bg-amber px-5 py-2.5 font-semibold text-navy hover:brightness-110">Orçamento</a>
         </nav>
         <button className="p-2 text-navy md:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open}>
@@ -35,6 +36,7 @@ export function Header() {
           {svc && SERVICES.map((s) => (<Link key={s.path} to={s.path} onClick={close} className="block border-l-2 border-amber py-2 pl-4 text-sm">{s.short}</Link>))}
           <a href={`${import.meta.env.BASE_URL}#como-funciona`} onClick={close} className="block border-t border-border py-4 font-semibold">Como funciona</a>
           <a href="#onde-atendemos" onClick={close} className="block border-t border-border py-4 font-semibold">Onde atendemos</a>
+          <Link to="/trabalhe-conosco" onClick={close} className="block border-t border-border py-4 font-semibold">Trabalhe com a gente</Link>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-2 block bg-amber py-3 text-center font-semibold text-navy">Solicitar orçamento</a>
         </nav>
       )}
