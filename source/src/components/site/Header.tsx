@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { LogoMark, Logo } from "./Logo";
+import { LogoMark, Logo, Wordmark } from "./Logo";
 import { SERVICES, waLink } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
@@ -24,20 +24,23 @@ export function Header() {
     <>
       <header className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(14,34,54,0.08)]" : ""}`}>
         <div className="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 md:px-10">
-          <button onClick={() => setOpen(true)} className="flex items-center gap-2 text-sm font-semibold text-navy" aria-label="Abrir menu" aria-expanded={open}>
-            <Menu className="h-6 w-6" strokeWidth={1.75} /> <span className="hidden sm:inline">Menu</span>
-          </button>
+          <Link to="/" aria-label="Ricap Engenharia" className="relative z-10 bg-white pr-4 text-navy"><Wordmark className="text-[1.65rem]" /></Link>
           <Link to="/" aria-label="Ricap Engenharia — início" className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-navy">
             <LogoMark className="h-11 w-11" />
           </Link>
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px bg-navy/15 md:block" style={{ left: "180px", right: "180px" }} />
-          <a href={`${base}orcamento`} className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-steel">Orçamento</a>
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px bg-navy/15 md:block" style={{ left: "150px", right: "260px" }} />
+          <div className="relative z-10 flex items-center gap-2 bg-white pl-4 sm:gap-4">
+            <button onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full px-2 text-sm font-semibold text-navy hover:bg-card sm:px-3" aria-label="Abrir menu" aria-expanded={open}>
+              <Menu className="h-6 w-6" strokeWidth={1.75} /> <span className="hidden sm:inline">Menu</span>
+            </button>
+            <a href={`${base}orcamento`} className="hidden rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-steel sm:inline-flex">Orçamento</a>
+          </div>
         </div>
       </header>
 
       <div className={`fixed inset-0 z-[70] transition ${open ? "visible" : "invisible"}`} aria-hidden={!open}>
         <div className={`absolute inset-0 bg-navy/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} onClick={close} />
-        <nav aria-label="Menu" className={`absolute inset-y-0 left-0 flex w-full max-w-[440px] flex-col overflow-y-auto bg-white px-8 pb-10 pt-6 transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
+        <nav aria-label="Menu" className={`absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col overflow-y-auto bg-white px-8 pb-10 pt-6 transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex items-center justify-between">
             <Logo />
             <button onClick={close} aria-label="Fechar menu" className="rounded-full p-2 text-navy hover:bg-card"><X className="h-6 w-6" /></button>

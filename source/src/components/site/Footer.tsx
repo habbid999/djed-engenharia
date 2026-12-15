@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LogoMark } from "./Logo";
+import { LogoMark, Wordmark } from "./Logo";
 import { SERVICES, WHATSAPP_DISPLAY, waLink } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
@@ -8,14 +8,15 @@ export function Footer() {
   return (
     <footer className="bg-[#EDEBE6] text-navy">
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="relative flex justify-center py-10">
+        <div className="relative flex items-center justify-between py-10">
           <div className="absolute inset-x-0 top-1/2 h-px bg-navy/15" />
-          <span className="relative bg-[#EDEBE6] px-4"><LogoMark className="h-10 w-10" /></span>
+          <span className="relative bg-[#EDEBE6] pr-4"><Wordmark className="text-3xl" /></span>
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#EDEBE6] px-4"><LogoMark className="h-10 w-10" /></span>
+          <span />
         </div>
         <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="font-display text-2xl"><span className="font-light">Ricap</span> <span className="font-extrabold">Engenharia</span></p>
-            <p className="mt-3 max-w-xs text-sm text-muted-foreground">Engenharia com responsabilidade técnica para empresas de todo o Brasil.</p>
+            <p className="max-w-xs font-display text-xl font-light leading-snug">Engenharia com responsabilidade técnica para <span className="font-extrabold">empresas de todo o Brasil.</span></p>
           </div>
           <div>
             <h2 className="text-sm font-semibold">Serviços</h2>

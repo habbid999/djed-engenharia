@@ -19,3 +19,7 @@ export function Logo({ variant = "dark" }: { variant?: "dark" | "light" }) {
     </span>
   );
 }
+
+export function Wordmark({ className = "text-2xl" }: { className?: string }) {
+  return <span className={`font-display font-extrabold leading-none tracking-normal ${className}`}>RICAP</span>;
+}
