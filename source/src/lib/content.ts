@@ -139,3 +139,12 @@ export const SECTORS = [
   { t: "Oficinas e serviços", d: "Compressores, elevadores automotivos e máquinas." },
   { t: "Empresas de climatização", d: "RT, ARTs e PMOC dos seus contratos." },
 ];
+
+export const WHEN: Record<ServiceSlug, string[]> = {
+  "/pmoc": ["Edifício de uso público ou coletivo com ar-condicionado", "Exigência da vigilância sanitária ou de contrato", "Empresa de climatização que precisa oferecer PMOC ao cliente"],
+  "/laudo-nr-13": ["Empresa com compressor, autoclave, caldeira ou vaso de pressão", "Inspeção periódica vencendo ou equipamento sem prontuário", "Notificação da fiscalização do trabalho ou exigência da seguradora"],
+  "/laudo-nr-12": ["Máquinas operadas por funcionários", "Fiscalização, auditoria de cliente ou compra de máquina usada", "Adequação após acidente ou quase acidente"],
+  "/icamento-nr-11": ["Munck, guindaste, ponte rolante, talha, plataforma ou empilhadeira", "Obra ou indústria exigindo laudo antes de liberar o equipamento", "Operação de içamento crítica que precisa de plano de rigging"],
+  "/responsavel-tecnico": ["Empresa que executa serviços técnicos e precisa de registro no CREA", "Troca de RT ou notificação por falta de responsável", "Participação em licitações que exigem RT e atestados"],
+  "/projetos-art": ["Aprovação no Corpo de Bombeiros ou na prefeitura", "Estrutura, cobertura, mezanino, gás ou GNV sem ART", "Máquina ou dispositivo sob medida que precisa de cálculo"],
+};

@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { MapPin, Maximize2, MessageCircle } from "lucide-react";
+import { useCallback, useState } from "react";
 import type { ReactNode } from "react";
-import { CITIES, SERVICES, waLink, type ServiceSlug } from "@/lib/site";
+import { CITIES, SERVICES, waLink, type Service, type ServiceSlug } from "@/lib/site";
+import { DIAGRAMS } from "./Diagrams";
+import { ServiceModal } from "./ServiceModal";
 import { SECTORS } from "@/lib/content";
 
 export function WaButton({ message, children = "Solicitar orçamento no WhatsApp" }: { message?: string; children?: ReactNode }) {
@@ -55,17 +58,29 @@ export function Cities() {
 
 export function ServiceGrid({ exclude }: { exclude?: ServiceSlug }) {
   const list = SERVICES.filter((s) => s.path !== exclude);
+  const [open, setOpen] = useState<Service | null>(null);
+  const close = useCallback(() => setOpen(null), []);
   return (
-    <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-      {list.map((s) => (
-        <Link key={s.path} to={s.path} className="group flex flex-col bg-background p-7 transition hover:bg-card">
-          <span className="font-display text-sm font-extrabold text-amber">{String(SERVICES.indexOf(s) + 1).padStart(2, "0")}</span>
-          <h3 className="mt-3 font-display text-xl font-extrabold text-navy">{s.short}</h3>
-          <p className="mt-2 flex-1 text-muted-foreground">{s.summary}</p>
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-steel">Saiba mais <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
-        </Link>
-      ))}
-    </div>
+    <>
+      <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((s) => {
+          const Diagram = DIAGRAMS[s.path];
+          return (
+            <div key={s.path} className="group relative flex flex-col bg-background transition hover:bg-card">
+              <button type="button" onClick={() => setOpen(s)} className="flex flex-1 flex-col p-7 text-left" aria-haspopup="dialog">
+                <div className="mb-5 h-28 border border-border bg-white p-2 opacity-90 transition group-hover:opacity-100 [&>svg]:h-full [&>svg]:w-full"><Diagram /></div>
+                <span className="font-display text-sm font-extrabold text-amber">{String(SERVICES.indexOf(s) + 1).padStart(2, "0")}</span>
+                <h3 className="mt-2 font-display text-xl font-extrabold text-navy">{s.short}</h3>
+                <p className="mt-2 flex-1 text-muted-foreground">{s.summary}</p>
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-steel">Ver como funciona <Maximize2 className="h-4 w-4" /></span>
+              </button>
+              <Link to={s.path} className="sr-only">{s.title}</Link>
+            </div>
+          );
+        })}
+      </div>
+      {open && <ServiceModal service={open} onClose={close} />}
+    </>
   );
 }
 
