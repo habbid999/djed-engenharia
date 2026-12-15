@@ -6,7 +6,7 @@ export function Privacidade() {
   return (
     <>
       <PageHero crumb="Privacidade" light="Política de" bold="Privacidade" />
-      <article className="guide mx-auto max-w-3xl px-5 py-14 text-lg text-navy">
+      <article className="guide mx-auto max-w-[90rem] px-5 pb-20 text-lg text-navy md:px-10 [&>*]:max-w-3xl">
         <p>Esta política explica como a Ricap Engenharia trata os dados pessoais enviados por este site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
         <h2>Quais dados coletamos</h2>
         <ul>

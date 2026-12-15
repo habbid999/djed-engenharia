@@ -43,7 +43,7 @@ export function Orcamento() {
         <p>Conte o que a sua empresa precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
       </PageHero>
       <section className="pb-20">
-        <div className="mx-auto max-w-3xl px-5">
+        <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
           {enviado ? (
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />

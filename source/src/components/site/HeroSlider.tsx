@@ -21,12 +21,12 @@ export function HeroSlider() {
   }, [i, paused]);
   const go = (d: number) => setI((x) => (x + d + SLIDES.length) % SLIDES.length);
   return (
-    <section className="relative mt-[72px] h-[78vh] min-h-[520px] overflow-hidden bg-navy" aria-roledescription="carrossel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="relative mt-[4.5rem] h-[78vh] min-h-[520px] overflow-hidden bg-navy" aria-roledescription="carrossel" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       {SLIDES.map((s, k) => (
         <div key={s.bold} aria-hidden={k !== i} className={`absolute inset-0 transition-opacity duration-1000 ${k === i ? "opacity-100" : "pointer-events-none opacity-0"}`}>
           <ServicePhoto path={s.photo} w={2000} eager={k === 0} className={`h-full w-full transition-transform duration-[8000ms] ${k === i ? "scale-105" : "scale-100"}`} />
           <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/45 to-transparent" />
-          <div className="absolute inset-x-0 bottom-24 mx-auto max-w-[1440px] px-5 md:bottom-28 md:px-10">
+          <div className="absolute inset-x-0 bottom-24 mx-auto max-w-[90rem] px-5 md:bottom-28 md:px-10">
             {k === 0 ? (
               <h1 className="max-w-3xl font-display text-5xl leading-[1.02] tracking-tight text-white md:text-7xl"><span className="font-light">{s.light}</span> <span className="font-extrabold">{s.bold}</span></h1>
             ) : (
@@ -40,7 +40,7 @@ export function HeroSlider() {
           </div>
         </div>
       ))}
-      <div className="absolute inset-x-0 bottom-8 mx-auto flex max-w-[1440px] items-center justify-between px-5 md:px-10">
+      <div className="absolute inset-x-0 bottom-8 mx-auto flex max-w-[90rem] items-center justify-between px-5 md:px-10">
         <div className="flex gap-2">
           {SLIDES.map((s, k) => (
             <button key={s.bold} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} className="group flex items-center py-2">

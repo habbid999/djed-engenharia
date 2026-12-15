@@ -79,7 +79,7 @@ export function TrabalheConosco() {
       </PageHero>
 
       <section className="pb-20">
-        <div className="mx-auto max-w-3xl px-5">
+        <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
           {enviado ? (
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />

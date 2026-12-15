@@ -26,7 +26,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
   const [head, ...rest] = s.title.split(":");
   return (
     <>
-      <section className="relative mt-[72px] h-[62vh] min-h-[440px] overflow-hidden bg-navy">
+      <section className="relative mt-[4.5rem] h-[62vh] min-h-[440px] overflow-hidden bg-navy">
         <ServicePhoto path={path} w={2000} eager className="h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/50 to-transparent" />
         <Container className="absolute inset-x-0 bottom-12 md:bottom-16">

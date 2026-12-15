@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL;
 export function Footer() {
   return (
     <footer className="bg-[#EDEBE6] text-navy">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+      <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <div className="relative flex items-center justify-between py-10">
           <div className="absolute inset-x-0 top-1/2 h-px bg-navy/15" />
           <span className="relative bg-[#EDEBE6] pr-4"><Wordmark className="text-3xl" /></span>

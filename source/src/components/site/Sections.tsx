@@ -25,7 +25,7 @@ export function Eyebrow({ children }: { children: ReactNode; light?: boolean }) 
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto max-w-[1440px] px-5 md:px-10 ${className}`}>{children}</div>;
+  return <div className={`mx-auto max-w-[90rem] px-5 md:px-10 ${className}`}>{children}</div>;
 }
 
 export function ServiceGrid({ exclude, light = "Serviços em", bold = "destaque" }: { exclude?: ServiceSlug; light?: string; bold?: string }) {

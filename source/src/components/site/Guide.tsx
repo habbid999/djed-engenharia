@@ -19,7 +19,7 @@ export function GuideLayout({ path, children }: { path: (typeof GUIDES)[number][
         <div className="mb-6 hidden items-center justify-between border-b border-border pb-4 print:flex"><Logo /><span className="text-sm">WhatsApp +55 84 99474-7898</span></div>
         <button type="button" onClick={() => window.print()} className={`no-print ${btn.outline}`}><Download className="h-5 w-5" /> Baixar em PDF</button>
       </PageHero>
-      <article className="guide mx-auto max-w-3xl px-5 py-14 text-lg text-navy">
+      <article className="guide mx-auto max-w-[90rem] px-5 pb-20 text-lg text-navy md:px-10 [&>*]:max-w-3xl">
         {children}
         <p className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
           Este guia é informativo e não substitui a avaliação de um profissional habilitado. Cada caso é confirmado na visita técnica. Ricap Engenharia.
