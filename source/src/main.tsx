@@ -1,0 +1,36 @@
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { Outlet, RouterProvider, createRootRoute, createRoute, createRouter, Link } from "@tanstack/react-router";
+import "./styles.css";
+import { Header } from "@/components/site/Header";
+import { Footer, WhatsAppFloat } from "@/components/site/Footer";
+import { Home } from "@/pages/Home";
+import { Pmoc, Nr13, Nr12, Nr11, Rt, Projetos } from "@/pages/services";
+
+function NotFound() {
+  return (
+    <section className="flex min-h-[70vh] items-center justify-center bg-background px-4 pt-16">
+      <div className="max-w-md text-center">
+        <h1 className="font-display text-7xl font-extrabold text-navy">404</h1>
+        <p className="mt-4 text-muted-foreground">Página não encontrada.</p>
+        <Link to="/" className="mt-6 inline-flex bg-amber px-5 py-2.5 font-semibold text-navy">Voltar ao início</Link>
+      </div>
+    </section>
+  );
+}
+
+const rootRoute = createRootRoute({
+  component: () => (<><Header /><main><Outlet /></main><Footer /><WhatsAppFloat /></>),
+  notFoundComponent: NotFound,
+});
+const r = (path: string, component: () => JSX.Element) => createRoute({ getParentRoute: () => rootRoute, path, component });
+const routeTree = rootRoute.addChildren([
+  r("/", Home), r("/pmoc", Pmoc), r("/laudo-nr-13", Nr13), r("/laudo-nr-12", Nr12),
+  r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos),
+]);
+const basepath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+const router = createRouter({ routeTree, basepath, scrollRestoration: true, trailingSlash: "preserve" });
+declare module "@tanstack/react-router" { interface Register { router: typeof router } }
+
+const el = document.getElementById("root")!;
+createRoot(el).render(<StrictMode><RouterProvider router={router} /></StrictMode>);
