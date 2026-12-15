@@ -25,14 +25,14 @@ export function Orcamento() {
   }, []);
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const fd = new FormData(e.currentTarget); const er: Record<string, string> = {};
-    if (String(fd.get("nome") || "").trim().length < 3) er.nome = "Informe seu nome";
-    if (String(fd.get("whatsapp") || "").replace(/\D/g, "").length < 10) er.whatsapp = "Celular com DDD";
-    if (!/^\S+@\S+\.\S+$/.test(String(fd.get("email") || ""))) er.email = "E-mail inválido";
-    if (String(fd.get("cidade") || "").trim().length < 2) er.cidade = "Informe a cidade";
-    if (!fd.get("uf")) er.uf = "UF";
-    if (!fd.get("servico")) er.servico = "Escolha o serviço";
-    if (String(fd.get("descricao") || "").trim().length < 10) er.descricao = "Descreva rapidamente a necessidade";
-    if (!fd.get("aceite")) er.aceite = "É preciso autorizar para enviar";
+    if (String(fd.get("nome") || "").trim().length < 3) er["nome"] = "Informe seu nome";
+    if (String(fd.get("whatsapp") || "").replace(/\D/g, "").length < 10) er["whatsapp"] = "Celular com DDD";
+    if (!/^\S+@\S+\.\S+$/.test(String(fd.get("email") || ""))) er["email"] = "E-mail inválido";
+    if (String(fd.get("cidade") || "").trim().length < 2) er["cidade"] = "Informe a cidade";
+    if (!fd.get("uf")) er["uf"] = "UF";
+    if (!fd.get("servico")) er["servico"] = "Escolha o serviço";
+    if (String(fd.get("descricao") || "").trim().length < 10) er["descricao"] = "Descreva rapidamente a necessidade";
+    if (!fd.get("aceite")) er["aceite"] = "É preciso autorizar para enviar";
     if (Object.keys(er).length) { e.preventDefault(); setErros(er); }
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);

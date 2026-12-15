@@ -66,7 +66,7 @@ export function ServiceGrid({ exclude, light = "Serviços em", bold = "destaque"
 
 export function Sectors() {
   const [i, setI] = useState(0);
-  const sec = SECTORS[i];
+  const sec = SECTORS[i]!;
   return (
     <section id="setores" className="scroll-mt-20 bg-[#EDEBE6] py-20 md:py-28">
       <Container>

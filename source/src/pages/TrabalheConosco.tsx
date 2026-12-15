@@ -57,14 +57,14 @@ export function TrabalheConosco() {
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const fd = new FormData(e.currentTarget);
     const er: Record<string, string> = {};
-    if (String(fd.get("nome") || "").trim().split(/\s+/).length < 2) er.nome = "Informe nome e sobrenome";
-    if (!/^\S+@\S+\.\S+$/.test(String(fd.get("email") || ""))) er.email = "E-mail inválido";
-    if (String(fd.get("whatsapp") || "").replace(/\D/g, "").length < 10) er.whatsapp = "Celular com DDD";
-    if (!cidades.length && !String(fd.get("outras_cidades") || "").trim()) er.cidades = "Marque ao menos uma cidade ou escreva onde pode atuar";
-    if (!areas.length) er.areas = "Escolha ao menos uma área";
-    if (!cv) er.cv = "Anexe seu currículo";
-    if (String(fd.get("resumo") || "").trim().length < 20) er.resumo = "Conte um pouco mais (mínimo 20 caracteres)";
-    if (!fd.get("aceite")) er.aceite = "É preciso autorizar para enviar";
+    if (String(fd.get("nome") || "").trim().split(/\s+/).length < 2) er["nome"] = "Informe nome e sobrenome";
+    if (!/^\S+@\S+\.\S+$/.test(String(fd.get("email") || ""))) er["email"] = "E-mail inválido";
+    if (String(fd.get("whatsapp") || "").replace(/\D/g, "").length < 10) er["whatsapp"] = "Celular com DDD";
+    if (!cidades.length && !String(fd.get("outras_cidades") || "").trim()) er["cidades"] = "Marque ao menos uma cidade ou escreva onde pode atuar";
+    if (!areas.length) er["areas"] = "Escolha ao menos uma área";
+    if (!cv) er["cv"] = "Anexe seu currículo";
+    if (String(fd.get("resumo") || "").trim().length < 20) er["resumo"] = "Conte um pouco mais (mínimo 20 caracteres)";
+    if (!fd.get("aceite")) er["aceite"] = "É preciso autorizar para enviar";
     if (Object.values(er).some(Boolean)) { e.preventDefault(); setErros(er); }
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
@@ -99,16 +99,16 @@ export function TrabalheConosco() {
                 <legend className="mb-4 flex items-center gap-2 font-display text-xl font-extrabold text-navy"><Users className="h-5 w-5 text-amber" /> Seus dados</legend>
                 <div>
                   <label htmlFor="t-nome" className={label}>Nome completo *</label>
-                  <input id="t-nome" name="nome" autoComplete="name" className={input} aria-invalid={!!erros.nome} />{msg("nome")}
+                  <input id="t-nome" name="nome" autoComplete="name" className={input} aria-invalid={!!erros["nome"]} />{msg("nome")}
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="t-email" className={label}>E-mail *</label>
-                    <input id="t-email" name="email" type="email" autoComplete="email" className={input} aria-invalid={!!erros.email} />{msg("email")}
+                    <input id="t-email" name="email" type="email" autoComplete="email" className={input} aria-invalid={!!erros["email"]} />{msg("email")}
                   </div>
                   <div>
                     <label htmlFor="t-wa" className={label}>Celular / WhatsApp *</label>
-                    <input id="t-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(84) 99999-9999" autoComplete="tel" className={input} aria-invalid={!!erros.whatsapp} />{msg("whatsapp")}
+                    <input id="t-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(84) 99999-9999" autoComplete="tel" className={input} aria-invalid={!!erros["whatsapp"]} />{msg("whatsapp")}
                   </div>
                 </div>
               </fieldset>
@@ -154,7 +154,7 @@ export function TrabalheConosco() {
                 </div>
                 <div>
                   <label htmlFor="t-resumo" className={label}>Resumo profissional *</label>
-                  <textarea id="t-resumo" name="resumo" rows={5} placeholder="Formação, registro no CREA (se tiver), principais experiências e o tipo de trabalho que procura." className="w-full rounded-md border border-navy/20 bg-white p-3.5 text-navy outline-none focus:border-steel" aria-invalid={!!erros.resumo} />
+                  <textarea id="t-resumo" name="resumo" rows={5} placeholder="Formação, registro no CREA (se tiver), principais experiências e o tipo de trabalho que procura." className="w-full rounded-md border border-navy/20 bg-white p-3.5 text-navy outline-none focus:border-steel" aria-invalid={!!erros["resumo"]} />
                   {msg("resumo")}
                 </div>
               </fieldset>
