@@ -10,6 +10,8 @@ import { DIAGRAMS } from "./Diagrams";
 import { ServicePhoto } from "./Photo";
 import { Cities, Container, FinalCta, ServiceGrid, WaButton } from "./Sections";
 import { Title } from "./Title";
+
+const LABS = ["Unicamp", "CNPEM", "SENAI CIMATEC", "TECMETAL"];
 import { Link } from "@tanstack/react-router";
 
 export interface ServicePageProps {
@@ -98,6 +100,27 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
           </div>
         </Container>
       </section>
+
+      {area === "/pericias" && (
+        <section className="border-b border-navy/10 py-20 md:py-24">
+          <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Rede de laboratórios</p>
+              <Title light="Laboratórios de" bold="referência" />
+              <p className="mt-5 max-w-md text-lg text-muted-foreground">Ensaios e análises feitos em laboratórios de universidades, centros de pesquisa e empresas especializadas com quem trabalhamos.</p>
+            </div>
+            <ul className="grid grid-cols-2 gap-4">
+              {LABS.map((l, i) => (
+                <li key={l} className="group relative flex h-32 items-center justify-center overflow-hidden rounded-2xl border border-navy/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-amber/60 md:h-40">
+                  <span className="absolute left-4 top-3 font-mono text-[0.65rem] tracking-widest text-navy/30">0{i + 1}</span>
+                  <span className="font-display text-2xl font-extrabold tracking-tight text-navy/70 transition group-hover:text-navy md:text-3xl">{l}</span>
+                  <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-amber transition-transform duration-500 group-hover:scale-x-100" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       <section className="py-20 md:py-24">
         <Container className={showDiagram ? "grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20" : ""}>
