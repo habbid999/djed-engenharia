@@ -8,7 +8,7 @@ export function waLink(message = "Olá! Quero um orçamento com a Ricap Engenhar
 export type AreaSlug = "/pmoc" | "/laudo-nr-13" | "/laudo-nr-12" | "/icamento-nr-11" | "/responsavel-tecnico" | "/projetos-mecanicos";
 export type SubSlug =
   | "/qualidade-do-ar" | "/projeto-climatizacao-exaustao" | "/plh-nr-13" | "/linha-de-vida-nr-35"
-  | "/projetos-art" | "/projeto-maquinas-dispositivos" | "/redes-ar-comprimido-utilidades" | "/modelagem-3d-as-built" | "/pericias";
+  | "/projetos-art" | "/projeto-maquinas-dispositivos" | "/redes-ar-comprimido-utilidades" | "/modelagem-3d-as-built" | "/pericias" | "/analise-de-falhas";
 export type ServiceSlug = AreaSlug | SubSlug;
 
 export interface Service { path: ServiceSlug; short: string; title: string; summary: string; waName: string; parent?: AreaSlug; }
@@ -19,7 +19,7 @@ export const SERVICES: Service[] = [
   { path: "/laudo-nr-13", short: "Vasos de pressão NR-13", title: "Laudo NR-13: vasos de pressão, caldeiras e compressores", summary: "Inspeção, prontuário e laudo com ART.", waName: "laudo NR-13" },
   { path: "/laudo-nr-12", short: "Máquinas NR-12", title: "Laudo NR-12: segurança em máquinas", summary: "Inventário, análise de risco e laudo de conformidade ou adequação.", waName: "laudo NR-12" },
   { path: "/icamento-nr-11", short: "Içamento e altura", title: "Laudo de içamento NR-11 e plano de rigging", summary: "Munck, guindastes, pontes rolantes, rigging e linha de vida NR-35.", waName: "laudo de içamento NR-11" },
-  { path: "/responsavel-tecnico", short: "RT, licitações e perícias", title: "Responsável técnico no CREA", summary: "RT da sua empresa, apoio em licitações e perícias técnicas.", waName: "responsável técnico no CREA" },
+  { path: "/responsavel-tecnico", short: "RT, licitações e perícias", title: "Responsável técnico no CREA", summary: "RT da sua empresa, licitações, perícias e análise de falhas.", waName: "responsável técnico no CREA" },
   { path: "/projetos-mecanicos", short: "Projetos mecânicos", title: "Projetos mecânicos com ART", summary: "Máquinas, utilidades, climatização, estruturas, incêndio e 3D.", waName: "projeto mecânico" },
 ];
 
@@ -30,6 +30,7 @@ export const SUBSERVICES: Service[] = [
   { path: "/plh-nr-13", parent: "/laudo-nr-13", short: "PLH para empresas de inspeção", title: "PLH e responsável técnico para empresas de inspeção NR-13", summary: "Engenheiro PLH para empresas que já fazem inspeções, ensaios e testes com técnicos próprios.", waName: "PLH para inspeções NR-13" },
   { path: "/linha-de-vida-nr-35", parent: "/icamento-nr-11", short: "Linha de vida NR-35", title: "Linha de vida e pontos de ancoragem NR-35", summary: "Projeto, inspeção e laudo de sistemas de ancoragem para trabalho em altura.", waName: "linha de vida NR-35" },
   { path: "/pericias", parent: "/responsavel-tecnico", short: "Perícias e assistência técnica", title: "Perícias e assistência técnica em engenharia", summary: "Laudos para sinistros, seguradoras, disputas contratuais e processos.", waName: "perícia técnica" },
+  { path: "/analise-de-falhas", parent: "/responsavel-tecnico", short: "Análise de falhas", title: "Análise de falhas e caracterização de materiais", summary: "Causa raiz de quebras e trincas, com ensaios em laboratórios parceiros.", waName: "análise de falha" },
   { path: "/projeto-maquinas-dispositivos", parent: "/projetos-mecanicos", short: "Máquinas e dispositivos", title: "Projeto de máquinas e dispositivos", summary: "Máquinas especiais, dispositivos de fabricação e adequações, com memorial de cálculo.", waName: "projeto de máquina ou dispositivo" },
   { path: "/redes-ar-comprimido-utilidades", parent: "/projetos-mecanicos", short: "Ar comprimido e utilidades", title: "Projeto de redes de ar comprimido e utilidades", summary: "Ar comprimido, vapor, água industrial, hidráulica e pneumática.", waName: "projeto de rede de utilidades" },
   { path: "/projetos-art", parent: "/projetos-mecanicos", short: "Estruturas, gás e incêndio", title: "Projetos e ART: estruturas, gás e incêndio", summary: "Estruturas metálicas, GLP, GNV e sistemas de combate a incêndio.", waName: "projeto com ART" },

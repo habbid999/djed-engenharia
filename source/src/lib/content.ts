@@ -157,6 +157,11 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
     steps: [{ t: "Entendimento", d: "Contexto, documentos e perguntas a responder." }, { t: "Vistoria", d: "Inspeção do equipamento, instalação ou local." }, { t: "Análise", d: "Causas prováveis, normas e evidências." }, { t: "Laudo", d: "Laudo pericial ou parecer técnico com ART." }],
     deliverables: ["Laudo pericial ou parecer técnico", "Registro fotográfico e evidências", "Respostas aos quesitos, quando houver", "ART"],
   },
+  "/analise-de-falhas": {
+    benefits: ["Causa raiz identificada com evidências", "Evita que a mesma falha se repita", "Ensaios em laboratórios parceiros especializados", "Base técnica para garantia, seguradora ou fornecedor"],
+    steps: [{ t: "Histórico", d: "Condições de operação, manutenção e como a falha ocorreu." }, { t: "Inspeção", d: "Exame visual, fratura, desgaste e coleta de amostras." }, { t: "Ensaios", d: "Plano de ensaios executado em laboratório parceiro." }, { t: "Laudo", d: "Causa raiz, recomendações e ART." }],
+    deliverables: ["Laudo de análise de falha", "Relatórios dos ensaios de laboratório", "Causa raiz e ações recomendadas", "ART"],
+  },
   "/projeto-maquinas-dispositivos": {
     benefits: ["Máquina feita para o seu processo", "Mais produtividade e menos retrabalho", "Segurança já prevista no projeto (NR-12)", "Documentação para fabricar e manter"],
     steps: [{ t: "Requisitos", d: "Processo, produção, espaço e restrições." }, { t: "Concepção", d: "Soluções e escolha da melhor alternativa." }, { t: "Detalhamento", d: "Modelo 3D, cálculos e desenhos de fabricação." }, { t: "ART e suporte", d: "Entrega com ART e apoio na fabricação." }],
@@ -175,7 +180,7 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
 };
 
 export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
-  { t: "Indústria", d: "Compressores, caldeiras, máquinas, pontes rolantes e estruturas. Documentação para fiscalização, seguradora e auditorias de clientes.", services: ["/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/projetos-art"] },
+  { t: "Indústria", d: "Compressores, caldeiras, máquinas, pontes rolantes e estruturas. Documentação para fiscalização, seguradora e auditorias de clientes.", services: ["/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/projetos-art", "/analise-de-falhas"] },
   { t: "Saúde", d: "Clínicas, hospitais e laboratórios: ar-condicionado com PMOC em dia e autoclaves dentro da NR-13.", services: ["/pmoc", "/laudo-nr-13"] },
   { t: "Comércio e escritórios", d: "Lojas, supermercados, shoppings, escritórios e condomínios com climatização e projetos aprovados.", services: ["/pmoc", "/projetos-art"] },
   { t: "Food service", d: "Restaurantes, padarias e cozinhas industriais: exaustão, gás, máquinas e climatização.", services: ["/laudo-nr-12", "/projetos-art", "/pmoc"] },
@@ -196,6 +201,7 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/projeto-climatizacao-exaustao": ["Obra nova, reforma ou mudança de uso do ambiente", "Equipamentos que não dão conta do calor", "Cozinha profissional que precisa de exaustão"],
   "/plh-nr-13": ["Empresa de inspeção, END ou manutenção de compressores sem engenheiro no quadro", "Cliente exigindo relatório assinado por PLH e ART", "Notificação do CREA por falta de responsável técnico"],
   "/linha-de-vida-nr-35": ["Trabalho em telhados, coberturas, fachadas ou plataformas", "Exigência de contratante, seguradora ou fiscalização", "Sistema instalado sem projeto ou com inspeção vencida"],
+  "/analise-de-falhas": ["Eixo, engrenagem, solda ou estrutura que trincou ou quebrou", "Falha que se repete mesmo após trocar a peça", "Dúvida sobre o material ou o tratamento térmico do fornecedor"],
   "/pericias": ["Quebra, acidente ou sinistro com equipamento", "Disputa sobre serviço, fornecimento ou garantia", "Processo judicial que precisa de assistente técnico"],
   "/projeto-maquinas-dispositivos": ["Processo manual que precisa ser automatizado", "Dispositivo de fixação, montagem ou teste", "Máquina que precisa de adequação ou melhoria"],
   "/redes-ar-comprimido-utilidades": ["Instalação nova ou ampliação da fábrica", "Queda de pressão ou consumo alto de energia", "Rede antiga sem projeto ou documentação"],

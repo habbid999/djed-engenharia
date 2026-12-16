@@ -88,11 +88,27 @@ export function Pericias() {
       <p>Quando um equipamento quebra, um serviço dá problema ou existe uma disputa, é preciso um parecer técnico claro e bem fundamentado.</p>
       <p>A Ricap faz vistorias, analisa causas e emite laudos periciais e pareceres para empresas e pessoas físicas, atuando também como assistente técnico em processos.</p>
     </>}
-    items={["Análise de falhas e quebras de equipamentos", "Vistorias para condomínios, comércios e residências", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
+    items={["Investigação de quebras e acidentes com equipamentos", "Vistorias para condomínios, comércios e residências", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
     faq={[
       { q: "Vocês atuam como perito do juiz?", a: "Atuamos como assistente técnico de uma das partes e em perícias extrajudiciais. A nomeação de perito judicial depende do juízo." },
       { q: "Em quanto tempo sai o laudo?", a: "Depende da complexidade. Informamos o prazo depois da análise dos documentos." },
       { q: "Atendem casos fora da área mecânica?", a: "Avaliamos cada caso e, quando necessário, montamos a equipe com especialistas parceiros." },
+    ]} />;
+}
+
+export function AnaliseFalhas() {
+  return <ServicePage path="/analise-de-falhas"
+    metaTitle="Análise de falhas e caracterização de materiais | Ricap"
+    metaDescription="Análise de falhas em peças e equipamentos, com metalografia, composição química, dureza, flexão e outros ensaios em laboratórios parceiros."
+    intro={<>
+      <p>Descobrimos por que uma peça quebrou, trincou ou desgastou antes da hora.</p>
+      <p>Os ensaios são feitos em laboratórios parceiros especializados, e a Ricap conduz a investigação, interpreta os resultados e emite o laudo.</p>
+    </>}
+    items={["Análise de fratura, fadiga, desgaste e corrosão", "Metalografia e análise microestrutural", "Composição química do material", "Ensaios de dureza, tração e flexão", "Caracterização e verificação de materiais", "Avaliação de soldas e tratamentos térmicos"]}
+    faq={[
+      { q: "Vocês fazem os ensaios?", a: "Os ensaios são feitos em laboratórios parceiros especializados. A Ricap define o plano de ensaios, acompanha e interpreta os resultados." },
+      { q: "Preciso enviar a peça?", a: "Sim, na maioria dos casos. Orientamos como retirar, identificar e enviar a amostra sem perder evidências." },
+      { q: "O laudo serve para garantia ou seguradora?", a: "Sim. O laudo traz evidências, causa raiz e ART, e pode apoiar pedidos de garantia, sinistros e perícias." },
     ]} />;
 }
 
