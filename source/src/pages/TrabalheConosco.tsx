@@ -38,7 +38,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
 }
 
 export function TrabalheConosco() {
-  usePageHead("/trabalhe-conosco", "Trabalhe com a gente | Ricap Engenharia",
+  usePageHead("/trabalhe-conosco", "Trabalhe conosco | Ricap Engenharia",
     "Engenheiros, técnicos e projetistas: envie seu currículo e diga em quais cidades pode atuar presencialmente com a Ricap Engenharia.");
   const enviado = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("enviado");
   const [cidades, setCidades] = useState<string[]>([]);
@@ -72,7 +72,7 @@ export function TrabalheConosco() {
 
   return (
     <>
-      <PageHero crumb="Trabalhe com a gente" light="Faça parte da" bold="rede Ricap">
+      <PageHero crumb="Trabalhe conosco" light="Faça parte da" bold="rede Ricap">
         <p>
             Atendemos empresas em vários estados e estamos sempre conhecendo engenheiros, técnicos e projetistas para visitas, inspeções e projetos, de forma pontual ou contínua. Diga onde você pode atuar e envie seu currículo.
           </p>
@@ -88,7 +88,7 @@ export function TrabalheConosco() {
             </div>
           ) : (
             <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-10">
-              <input type="hidden" name="_subject" value="Ricap · Novo currículo (Trabalhe com a gente)" />
+              <input type="hidden" name="_subject" value="Ricap · Novo currículo (Trabalhe conosco)" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_next" value={next} />
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />

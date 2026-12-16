@@ -98,7 +98,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
               {extra.deliverables.map((d) => <li key={d} className="py-4 text-lg text-navy">{d}</li>)}
             </ul>
             <p className="mt-10 font-display text-xl text-navy"><span className="font-light">Por que</span> <span className="font-extrabold">fazer</span></p>
-            <ul className="mt-4 space-y-2 text-navy/80">{extra.benefits.map((b) => <li key={b}>— {b}</li>)}</ul>
+            <ul className="mt-4 space-y-2 text-navy/80">{extra.benefits.map((b) => <li key={b} className="flex gap-2"><Check className="mt-1 h-4 w-4 shrink-0 text-amber" />{b}</li>)}</ul>
           </div>
         </Container>
       </section>

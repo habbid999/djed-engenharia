@@ -223,7 +223,7 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/pericias": ["Quebra, acidente ou sinistro com equipamento", "Disputa sobre serviço, fornecimento ou garantia", "Processo judicial que precisa de assistente técnico"],
   "/projeto-maquinas-dispositivos": ["Processo manual que precisa ser automatizado", "Dispositivo de fixação, montagem ou teste", "Máquina que precisa de adequação ou melhoria"],
   "/redes-ar-comprimido-utilidades": ["Instalação nova ou ampliação da fábrica", "Queda de pressão ou consumo alto de energia", "Rede antiga sem projeto ou documentação"],
-  "/modelagem-3d-as-built": ["Instalação sem desenhos atualizados", "Peça de reposição sem desenho original", "Reforma ou ampliação que precisa de base precisa"],
+  "/modelagem-3d-as-built": ["Instalação sem desenhos atualizados", "Peça de reposição sem desenho original", "Reforma ou ampliação que precisa de medidas exatas"],
 };
 
 // Fotos do Unsplash (licença gratuita, uso comercial permitido), carregadas direto do CDN.

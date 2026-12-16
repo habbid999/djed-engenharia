@@ -6,7 +6,7 @@ export function Pmoc() {
     metaDescription="Elaboração de PMOC com ART conforme a Lei 13.589/2018 e responsabilidade técnica para empresas de climatização. Orçamento pelo WhatsApp."
     intro={<>
       <p>O PMOC (Plano de Manutenção, Operação e Controle) é exigido pela Lei 13.589/2018 para ar-condicionado em ambientes de uso público e coletivo: lojas, escritórios, clínicas, escolas e condomínios.</p>
-      <p>A Ricap elabora o PMOC com ART, atendendo a empresa de ar-condicionado que presta serviço ao cliente ou diretamente o edifício.</p>
+      <p>A Ricap elabora o PMOC com ART. Atendemos tanto a empresa de ar-condicionado que presta o serviço quanto o próprio edifício.</p>
     </>}
     items={["Levantamento dos equipamentos e ambientes climatizados", "Plano de manutenção com rotinas e periodicidade", "ART no CREA", "Responsabilidade técnica mensal para empresas de climatização", "Projeto e ART de exaustão de cozinhas e coifas"]}
     faq={[
@@ -63,14 +63,14 @@ export function Rt() {
     metaTitle="Responsável técnico no CREA para empresas | Ricap Engenharia"
     metaDescription="Engenheiro como responsável técnico da sua empresa no CREA, com acompanhamento mensal e ART dos serviços, sem contratar no quadro."
     intro={<>
-      <p>Empresas que executam serviços de engenharia — climatização, refrigeração, manutenção industrial, gás e serralheria — precisam de registro no CREA e de engenheiro responsável técnico.</p>
+      <p>Empresas que executam serviços de engenharia, como climatização, refrigeração, manutenção industrial, gás e serralheria, precisam de registro no CREA e de um engenheiro responsável técnico.</p>
       <p>Com a Ricap, um engenheiro habilitado assume a RT da sua empresa, com acompanhamento mensal e ART dos serviços, sem precisar contratar engenheiro no quadro.</p>
     </>}
     items={["Assunção de RT no CREA", "Apoio no registro da empresa ou troca de RT", "Visitas técnicas e acompanhamento", "ART dos serviços executados", "Resposta a notificações do CREA por falta de RT"]}
     faq={[
       { q: "Minha empresa foi notificada pelo CREA. Vocês resolvem?", a: "Sim. Assumimos a RT e orientamos a regularização." },
       { q: "Preciso contratar o engenheiro como funcionário?", a: "Não. A responsabilidade técnica pode ser feita por contrato de prestação de serviço." },
-      { q: "Vocês atendem empresas de ar-condicionado e refrigeração?", a: "Sim, é um dos nossos principais públicos." },
+      { q: "Vocês atendem empresas de ar-condicionado e refrigeração?", a: "Sim. Elas estão entre os nossos principais clientes." },
     ]} />;
 }
 

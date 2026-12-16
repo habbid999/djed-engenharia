@@ -47,7 +47,7 @@ export function PmocGuide() {
     <>
       <S t="O que diz a lei">
         <p>A <Ext href={URL.lei13589}>Lei 13.589/2018</Ext> determina que todos os edifícios de uso público e coletivo que tenham ambientes climatizados artificialmente mantenham um PMOC (Plano de Manutenção, Operação e Controle) dos sistemas de climatização. A lei também alcança ambientes climatizados de uso restrito, como áreas de processos produtivos, laboratórios e hospitais, que seguem regulamentos específicos.</p>
-        <p>O art. 3º da lei manda que os sistemas atendam aos padrões de qualidade do ar da Resolução ANVISA RE 09/2003 e das normas da ABNT. O regulamento técnico de referência é a <Ext href={URL.port3523}>Portaria MS 3.523/1998</Ext>.</p>
+        <p>O art. 3º da lei determina que os sistemas atendam aos padrões de qualidade do ar da Resolução ANVISA RE 09/2003 e das normas da ABNT. O regulamento técnico de referência é a <Ext href={URL.port3523}>Portaria MS 3.523/1998</Ext>.</p>
       </S>
       <S t="Quem é obrigado">
         <p>Na prática, isso inclui lojas, escritórios, clínicas, escolas, academias, restaurantes, hotéis, bancos e áreas comuns de condomínios com ar-condicionado.</p>
@@ -121,7 +121,7 @@ export function QualidadeArGuide() {
 export function VentilacaoGuide() {
   return (
     <>
-      <S t="Quando a ventilação e a exaustão entram na conta">
+      <S t="Quando ventilação e exaustão são necessárias">
         <p>Todo ambiente climatizado precisa de renovação de ar externo, e cozinhas profissionais precisam de exaustão para retirar calor, fumaça e gordura. A Portaria MS 3.523/1998 já exigia a renovação mínima de ar por ocupante dentro das obrigações de manutenção dos sistemas.</p>
       </S>
       <S t="Normas técnicas de referência">

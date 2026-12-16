@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="max-w-xs font-display text-2xl font-light leading-snug">Engenharia ágil e <span className="font-extrabold">sem complicação.</span></p>
-            <p className="mt-3 max-w-xs text-sm opacity-70">Hub de serviços de engenharia de projetos em mecânica, materiais e segurança do trabalho.</p>
+            <p className="mt-3 max-w-xs text-sm opacity-70">Laudos, projetos e consultoria em engenharia mecânica, materiais e segurança do trabalho, com ART.</p>
           </div>
           <div>
             <h2 className="text-sm font-semibold">Serviços</h2>
@@ -30,7 +30,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li><a href={`${base}orcamento`} className="hover:text-navy">Solicitar orçamento</a></li>
               <li><a href={`${base}guias`} className="hover:text-navy">Guias técnicos</a></li>
-              <li><a href={`${base}trabalhe-conosco`} className="hover:text-navy">Trabalhe com a gente</a></li>
+              <li><a href={`${base}trabalhe-conosco`} className="hover:text-navy">Trabalhe conosco</a></li>
               <li><a href={`${base}parceiros`} className="hover:text-navy">Nossos parceiros</a></li>
               <li><a href={`${base}privacidade`} className="hover:text-navy">Política de Privacidade</a></li>
             </ul>

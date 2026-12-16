@@ -29,7 +29,7 @@ export function Header() {
       <header className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow ${scrolled ? "shadow-[0_1px_0_rgba(14,34,54,0.08)]" : ""}`}>
         <div className="relative flex h-[4.5rem] items-center justify-between px-5 md:px-8">
           <Link to="/" aria-label="Ricap Engenharia" className="relative z-10 bg-white pr-4 text-navy"><Wordmark className="text-[1.65rem]" /></Link>
-          <Link to="/" aria-label="Ricap Engenharia — início" className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-navy">
+          <Link to="/" aria-label="Ricap Engenharia, página inicial" className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 bg-white px-4 text-navy">
             <LogoMark className="h-11 w-11" />
           </Link>
           <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px bg-navy/15 md:block" style={{ left: "8.5rem", right: "15rem" }} />

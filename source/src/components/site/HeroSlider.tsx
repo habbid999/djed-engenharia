@@ -6,7 +6,7 @@ import { ServicePhoto } from "./Photo";
 
 const base = import.meta.env.BASE_URL;
 const SLIDES: { photo: ServiceSlug; light: string; bold: string; text: string; cta: { label: string; href: string } }[] = [
-  { photo: "/responsavel-tecnico", light: "Engenharia ágil e", bold: "sem complicação.", text: "Hub de serviços de engenharia de projetos em mecânica, materiais e segurança do trabalho.", cta: { label: "Ver serviços", href: "#servicos" } },
+  { photo: "/responsavel-tecnico", light: "Engenharia ágil e", bold: "sem complicação.", text: "Laudos, projetos e consultoria em engenharia mecânica, materiais e segurança do trabalho, com ART.", cta: { label: "Ver serviços", href: "#servicos" } },
   { photo: "/pmoc", light: "Climatização", bold: "em dia.", text: "PMOC, qualidade do ar e projetos de climatização.", cta: { label: "Conheça", href: `${base}pmoc` } },
   { photo: "/icamento-nr-11", light: "Içamento", bold: "seguro.", text: "Laudos NR-11, plano de rigging e linha de vida.", cta: { label: "Conheça", href: `${base}icamento-nr-11` } },
 ];
