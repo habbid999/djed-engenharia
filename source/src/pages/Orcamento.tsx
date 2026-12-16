@@ -69,7 +69,7 @@ export function Orcamento() {
                 </div>
                 <div className="grid grid-cols-[1fr_96px] gap-4">
                   <div><label htmlFor="o-cid" className={label}>Cidade do serviço *</label><input id="o-cid" name="cidade" className={input} />{msg("cidade")}</div>
-                  <div><label htmlFor="o-uf" className={label}>UF *</label><select id="o-uf" name="uf" className={input} defaultValue=""><option value="">—</option>{UFS.map((u) => <option key={u}>{u}</option>)}</select>{msg("uf")}</div>
+                  <div><label htmlFor="o-uf" className={label}>UF *</label><select id="o-uf" name="uf" className={input} defaultValue=""><option value="">Selecione</option>{UFS.map((u) => <option key={u}>{u}</option>)}</select>{msg("uf")}</div>
                 </div>
               </fieldset>
               <fieldset className="space-y-4">
