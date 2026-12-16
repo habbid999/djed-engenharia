@@ -107,7 +107,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Rede de laboratórios</p>
               <Title light="Laboratórios de" bold="referência" />
-              <p className="mt-5 max-w-md text-lg text-muted-foreground">Ensaios e análises feitos em laboratórios de universidades, centros de pesquisa e empresas especializadas com quem trabalhamos.</p>
+              <p className="mt-5 max-w-md text-lg text-muted-foreground">Ensaios feitos em laboratórios parceiros de universidades, centros de pesquisa e empresas especializadas, <strong className="font-semibold text-navy">e analisados pelos nossos especialistas.</strong></p>
             </div>
             <ul className="grid grid-cols-2 gap-4">
               {LABS.map((l, i) => (
