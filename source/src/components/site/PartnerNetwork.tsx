@@ -41,7 +41,7 @@ function PartnerMap({ items }: { items: Partner[] }) {
     else if (pts.length === 1) map.current.setView(pts[0]!, 7);
   }, [L, items]);
 
-  return <div ref={el} className="h-[26rem] w-full overflow-hidden rounded-2xl border border-navy/10 bg-[#EDEBE6] md:h-full md:min-h-[32rem]" aria-label="Mapa da rede de parceiros" />;
+  return <div ref={el} className="isolate h-[26rem] w-full overflow-hidden rounded-2xl border border-navy/10 bg-[#EDEBE6] md:h-full md:min-h-[32rem]" aria-label="Mapa da rede de parceiros" />;
 }
 
 export function PartnerNetwork() {

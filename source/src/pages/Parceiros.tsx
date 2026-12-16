@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Building2, CheckCircle2, ClipboardList, FileCheck2, MapPin, Paperclip, Send, ShieldCheck, UserRound, Wrench } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Building2, CheckCircle2, ChevronDown, ClipboardList, FileCheck2, MapPin, Paperclip, Send, ShieldCheck, UserRound, Wrench } from "lucide-react";
 import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 import { FORM_ENDPOINT } from "./TrabalheConosco";
@@ -46,9 +46,17 @@ function Field({ id, l, req, err, className = "", ...p }: { id: string; l: strin
 }
 
 export function Parceiros() {
-  usePageHead("/parceiros", "Rede de parceiros | Ricap Engenharia",
+  usePageHead("/parceiros", "Nossos parceiros | Ricap Engenharia",
     "Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas: cadastre sua empresa na rede de parceiros da Ricap Engenharia.");
   const enviado = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("enviado");
+  const [aberto, setAberto] = useState(false);
+  useEffect(() => {
+    const on = () => { if (window.location.hash === "#cadastro") setAberto(true); };
+    const click = (e: MouseEvent) => { if ((e.target as HTMLElement).closest('a[href="#cadastro"]')) setAberto(true); };
+    on(); window.addEventListener("hashchange", on); document.addEventListener("click", click);
+    return () => { window.removeEventListener("hashchange", on); document.removeEventListener("click", click); };
+  }, []);
+  const abrir = () => { setAberto(true); setTimeout(() => document.getElementById("cadastro")?.scrollIntoView({ behavior: "smooth" }), 50); };
   const [tipos, setTipos] = useState<string[]>([]);
   const [ufs, setUfs] = useState<string[]>([]);
   const [certs, setCerts] = useState<string[]>([]);
@@ -97,19 +105,29 @@ export function Parceiros() {
 
   return (
     <>
-      <PageHero crumb="Rede de parceiros" light="Faça parte da" bold="rede de parceiros">
-        <p>Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas. Cadastre sua empresa para ser indicada aos nossos clientes ou subcontratada nos serviços que captamos na sua região.</p>
-        <a href="#cadastro" className="mt-6 inline-flex h-12 items-center rounded-full bg-navy px-7 font-semibold text-white transition hover:bg-steel">Cadastrar minha empresa</a>
+      <PageHero crumb="Nossos parceiros" light="Nossos" bold="parceiros">
+        <p>Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas que trabalham com a Ricap. Procure um parceiro na sua região no mapa abaixo.</p>
+        <button type="button" onClick={abrir} className="mt-6 inline-flex h-12 items-center rounded-full border-2 border-navy px-7 font-semibold text-navy transition hover:bg-navy hover:text-white">Quero cadastrar minha empresa</button>
       </PageHero>
 
       <PartnerNetwork />
 
       <section id="cadastro" className="scroll-mt-28 border-t border-navy/10 pb-20 pt-16 md:pt-20">
-        <div className="mx-auto mb-10 max-w-[90rem] px-5 md:px-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Cadastro</p>
-          <h2 className="mt-2 font-display text-4xl font-light text-navy md:text-5xl">Cadastre sua <span className="font-extrabold">empresa</span></h2>
+        <div className="mx-auto max-w-[90rem] px-5 md:px-10">
+          <button type="button" onClick={() => setAberto((a) => !a)} aria-expanded={aberto || enviado} aria-controls="cadastro-form"
+            className="group flex w-full max-w-3xl items-center justify-between gap-6 rounded-2xl border border-navy/10 bg-[#EDEBE6] p-6 text-left transition hover:bg-[#E4E1DA] md:p-8">
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-steel">Para empresas</span>
+              <span className="mt-1 block font-display text-2xl font-light text-navy md:text-3xl">Quer fazer parte da <span className="font-extrabold">rede?</span></span>
+              <span className="mt-1 block text-muted-foreground">Cadastre sua empresa para ser indicada aos nossos clientes ou subcontratada nos serviços que captamos na sua região.</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white">
+              <span className="hidden sm:inline">{aberto || enviado ? "Fechar" : "Cadastrar"}</span>
+              <ChevronDown className={`h-5 w-5 transition-transform ${aberto || enviado ? "rotate-180" : ""}`} />
+            </span>
+          </button>
         </div>
-        <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
+        <div id="cadastro-form" hidden={!(aberto || enviado)} className="mx-auto mt-10 max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
           {enviado ? (
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
