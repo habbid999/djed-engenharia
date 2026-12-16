@@ -44,7 +44,7 @@ function PartnerMap({ items }: { items: Partner[] }) {
   return <div ref={el} className="isolate h-[26rem] w-full overflow-hidden rounded-2xl border border-navy/10 bg-[#EDEBE6] md:h-full md:min-h-[32rem]" aria-label="Mapa da rede de parceiros" />;
 }
 
-export function PartnerNetwork() {
+export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
   const [svc, setSvc] = useState("");
   const [uf, setUf] = useState("");
   const services = useMemo(() => [...new Set(PARTNERS.flatMap((p) => p.servicos))].sort(), []);
@@ -53,13 +53,15 @@ export function PartnerNetwork() {
   const sel = "h-11 rounded-full border border-navy/15 bg-white px-4 text-sm font-semibold text-navy outline-none focus:border-steel";
 
   return (
-    <section className="py-16 md:py-20">
+    <section className={heading ? "py-16 md:py-20" : "pb-16 md:pb-20"}>
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Nossa rede</p>
-            <Title light="Parceiros pelo" bold="Brasil" />
-          </div>
+          {heading ? (
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Nossa rede</p>
+              <Title light="Parceiros pelo" bold="Brasil" />
+            </div>
+          ) : <span />}
           {PARTNERS.length > 0 && (
             <div className="flex flex-wrap gap-2">
               <select aria-label="Filtrar por serviço" value={svc} onChange={(e) => setSvc(e.target.value)} className={sel}><option value="">Todos os serviços</option>{services.map((s) => <option key={s}>{s}</option>)}</select>
@@ -68,7 +70,7 @@ export function PartnerNetwork() {
           )}
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-[1.5fr_1fr]">
+        <div className={`${heading || PARTNERS.length ? "mt-8" : ""} grid gap-5 md:grid-cols-[1.5fr_1fr]`}>
           <div className="relative">
             <PartnerMap items={items} />
             {PARTNERS.length === 0 && (
