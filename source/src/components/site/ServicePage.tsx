@@ -11,7 +11,7 @@ import { ServicePhoto } from "./Photo";
 import { Cities, Container, FinalCta, ServiceGrid, WaButton } from "./Sections";
 import { Title } from "./Title";
 
-const LABS = ["Unicamp", "CNPEM", "SENAI CIMATEC", "TECMETAL"];
+const LABS = ["Unicamp", "CNPEM", "SENAI CIMATEC", "SENAI RN", "TECMETAL"];
 import { Link } from "@tanstack/react-router";
 
 export interface ServicePageProps {
@@ -111,7 +111,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
             </div>
             <ul className="grid grid-cols-2 gap-4">
               {LABS.map((l, i) => (
-                <li key={l} className="group relative flex h-32 items-center justify-center overflow-hidden rounded-2xl border border-navy/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-amber/60 md:h-40">
+                <li key={l} className={`group relative flex h-32 ${LABS.length % 2 && i === LABS.length - 1 ? "col-span-2" : ""} items-center justify-center overflow-hidden rounded-2xl border border-navy/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-amber/60 md:h-36`}>
                   <span className="absolute left-4 top-3 font-mono text-[0.65rem] tracking-widest text-navy/30">0{i + 1}</span>
                   <span className="font-display text-2xl font-extrabold tracking-tight text-navy/70 transition group-hover:text-navy md:text-3xl">{l}</span>
                   <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-amber transition-transform duration-500 group-hover:scale-x-100" />
