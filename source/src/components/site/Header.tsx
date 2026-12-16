@@ -77,7 +77,7 @@ export function Header() {
               })}
             </ul>
             <div className={`mt-auto grid grid-cols-2 gap-2 pt-10 transition-all delay-300 duration-500 ${open ? "opacity-100" : "opacity-0"}`}>
-              {[["Orçamento", `${base}orcamento`], ["Guias", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`]].map(([t, h]) => (
+              {[["Orçamento", `${base}orcamento`], ["Guias", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`], ["Seja um parceiro", `${base}parceiros`]].map(([t, h]) => (
                 <a key={t} href={h} onClick={close} className="rounded-xl bg-[#EDEBE6] px-4 py-3 text-sm lg:px-3 lg:text-xs 2xl:text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">{t}</a>
               ))}
               <a href={waLink()} {...waAttrs} className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-sm font-semibold text-white transition hover:bg-steel">{HAS_WA ? <><MessageCircle className="h-4 w-4" /> Falar no WhatsApp</> : "Solicitar orçamento"}</a>

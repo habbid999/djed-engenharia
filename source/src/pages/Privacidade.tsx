@@ -12,6 +12,7 @@ export function Privacidade() {
         <ul>
           <li><strong>Pedidos de orçamento:</strong> nome, empresa, WhatsApp, e-mail, cidade, descrição da necessidade e anexos que você enviar.</li>
           <li><strong>Trabalhe com a gente:</strong> nome, e-mail, WhatsApp, cidades e áreas de atuação, resumo profissional e currículo.</li>
+          <li><strong>Rede de parceiros:</strong> dados da empresa e de seus representantes, serviços, qualificação, áreas atendidas e documentos enviados. São usados para avaliar, indicar ou subcontratar a empresa em serviços, podendo ser apresentados ao cliente final, e guardados por até 24 meses.</li>
           <li><strong>Contato pelo WhatsApp:</strong> as informações que você mesmo compartilhar na conversa.</li>
         </ul>
         <p>O site não usa cookies de publicidade nem ferramentas de rastreamento.</p>

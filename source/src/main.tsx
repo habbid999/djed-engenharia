@@ -6,6 +6,7 @@ import { Header } from "@/components/site/Header";
 import { Footer, WhatsAppFloat } from "@/components/site/Footer";
 import { Home } from "@/pages/Home";
 import { TrabalheConosco } from "@/pages/TrabalheConosco";
+import { Parceiros } from "@/pages/Parceiros";
 import { Orcamento } from "@/pages/Orcamento";
 import { Privacidade } from "@/pages/Privacidade";
 import { Guias, GuiaPmoc, GuiaNr13 } from "@/pages/guides";
@@ -31,7 +32,7 @@ const rootRoute = createRootRoute({
 const r = (path: string, component: () => JSX.Element) => createRoute({ getParentRoute: () => rootRoute, path, component });
 const routeTree = rootRoute.addChildren([
   r("/", Home), r("/pmoc", Pmoc), r("/laudo-nr-13", Nr13), r("/laudo-nr-12", Nr12),
-  r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos), r("/trabalhe-conosco", TrabalheConosco),
+  r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos), r("/trabalhe-conosco", TrabalheConosco), r("/parceiros", Parceiros),
   r("/orcamento", Orcamento),
   r("/projetos-mecanicos", ProjetosMecanicos), r("/qualidade-do-ar", QualidadeAr), r("/projeto-climatizacao-exaustao", ProjetoClimatizacao), r("/plh-nr-13", PlhNr13), r("/linha-de-vida-nr-35", LinhaDeVida), r("/pericias", Pericias), r("/analise-de-falhas", AnaliseFalhas), r("/ensaios-mecanicos", EnsaiosMecanicos), r("/caracterizacao-de-materiais", CaracterizacaoMateriais), r("/selecao-de-materiais", SelecaoMateriais), r("/projeto-maquinas-dispositivos", ProjetoMaquinas), r("/redes-ar-comprimido-utilidades", RedesUtilidades), r("/modelagem-3d-as-built", Modelagem3d), r("/privacidade", Privacidade), r("/guias", Guias), r("/guias/precisa-de-pmoc", GuiaPmoc), r("/guias/checklist-nr-13", GuiaNr13),
 ]);
