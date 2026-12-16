@@ -16,7 +16,7 @@ export function GuideLayout({ path, children }: { path: (typeof GUIDES)[number][
     <>
       <PageHero crumb="Guias" bold={g.title}>
         <p>{g.summary}</p>
-        <div className="mb-6 hidden items-center justify-between border-b border-border pb-4 print:flex"><Logo /><span className="text-sm">habbid999.github.io/djed-engenharia</span></div>
+        <div className="mb-6 hidden items-center justify-between border-b border-border pb-4 print:flex"><Logo /><span className="text-sm">WhatsApp +55 XX XXXXX-XXXX</span></div>
         <button type="button" onClick={() => window.print()} className={`no-print ${btn.outline}`}><Download className="h-5 w-5" /> Baixar em PDF</button>
       </PageHero>
       <article className="guide mx-auto max-w-[90rem] px-5 pb-20 text-lg text-navy md:px-10 [&>*]:max-w-3xl">

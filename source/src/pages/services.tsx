@@ -3,7 +3,7 @@ import { ServicePage } from "@/components/site/ServicePage";
 export function Pmoc() {
   return <ServicePage path="/pmoc"
     metaTitle="PMOC e RT em climatização com ART | Ricap Engenharia"
-    metaDescription="Elaboração de PMOC com ART conforme a Lei 13.589/2018 e responsabilidade técnica para empresas de climatização. Orçamento rápido."
+    metaDescription="Elaboração de PMOC com ART conforme a Lei 13.589/2018 e responsabilidade técnica para empresas de climatização. Orçamento pelo WhatsApp."
     intro={<>
       <p>O PMOC (Plano de Manutenção, Operação e Controle) é exigido pela Lei 13.589/2018 para ar-condicionado em ambientes de uso público e coletivo: lojas, escritórios, clínicas, escolas e condomínios.</p>
       <p>A Ricap elabora o PMOC com ART, atendendo a empresa de ar-condicionado que presta serviço ao cliente ou diretamente o edifício.</p>

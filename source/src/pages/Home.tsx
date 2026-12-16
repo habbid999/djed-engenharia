@@ -10,7 +10,7 @@ import { waLink, waAttrs, HAS_WA } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
 const steps = [
-  { t: "Contato", d: "Você conta a necessidade pelo formulário e recebe a proposta." },
+  { t: "Contato", d: "Você conta a necessidade pelo WhatsApp ou formulário e recebe a proposta." },
   { t: "Levantamento", d: "Visita técnica ou envio dos dados do equipamento, instalação ou edificação." },
   { t: "Entrega com ART", d: "Laudo, plano ou projeto assinado, com ART registrada no CREA." },
 ];
