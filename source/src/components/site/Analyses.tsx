@@ -14,7 +14,6 @@ const GROUPS: { t: string; rows: Row[] }[] = [
     ["Espectrometria de emissão óptica", "Composição de aços, inox, ferros fundidos e ligas"],
     ["EDS (MEV)", "Composição pontual: inclusões, depósitos e produtos de corrosão"],
     ["Fluorescência de raios X (FRX)", "Elementos presentes em metais, cerâmicas e resíduos"],
-    ["FT-IR", "Identificação de polímeros, borrachas e contaminantes"],
   ] },
   { t: "Ensaios mecânicos", rows: [
     ["Dureza Brinell, Rockwell e Vickers", "Resistência do material e efeito do tratamento térmico"],
@@ -23,12 +22,6 @@ const GROUPS: { t: string; rows: Row[] }[] = [
     ["Flexão e dobramento", "Ductilidade de materiais e juntas soldadas"],
     ["Impacto Charpy", "Tenacidade e comportamento frágil em baixa temperatura"],
     ["Ensaios dinâmicos e de fadiga", "Vida de componentes sob carga cíclica"],
-  ] },
-  { t: "Térmicas e polímeros", rows: [
-    ["DSC e DTA", "Transições térmicas, fusão e cura"],
-    ["TGA", "Perda de massa, cargas e degradação"],
-    ["DMA", "Rigidez e amortecimento em função da temperatura"],
-    ["Reometria", "Comportamento de fluxo de polímeros e pastas"],
   ] },
   { t: "Corrosão e campo", rows: [
     ["Ensaios de corrosão", "Resistência do material ao meio de trabalho"],
