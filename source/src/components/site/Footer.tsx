@@ -17,6 +17,7 @@ export function Footer() {
         <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="max-w-xs font-display text-2xl font-light leading-snug">Engenharia ágil e <span className="font-extrabold">sem complicação.</span></p>
+            <p className="mt-3 max-w-xs text-sm opacity-70">Hub de serviços de engenharia de projetos em mecânica, materiais e segurança do trabalho.</p>
           </div>
           <div>
             <h2 className="text-sm font-semibold">Serviços</h2>

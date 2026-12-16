@@ -162,6 +162,21 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
     steps: [{ t: "Histórico", d: "Condições de operação, manutenção e como a falha ocorreu." }, { t: "Inspeção", d: "Exame visual, fratura, desgaste e coleta de amostras." }, { t: "Ensaios", d: "Plano de ensaios executado em laboratório parceiro." }, { t: "Laudo", d: "Causa raiz, recomendações e ART." }],
     deliverables: ["Laudo de análise de falha", "Relatórios dos ensaios de laboratório", "Causa raiz e ações recomendadas", "ART"],
   },
+  "/ensaios-mecanicos": {
+    benefits: ["Laboratórios parceiros especializados", "Ensaio certo para a dúvida certa", "Resultados interpretados por engenheiro", "Comparação com norma, desenho ou contrato"],
+    steps: [{ t: "Objetivo", d: "O que precisa ser comprovado e qual a referência." }, { t: "Plano", d: "Ensaios, corpos de prova e quantidades." }, { t: "Execução", d: "Ensaios feitos em laboratório parceiro." }, { t: "Parecer", d: "Resultados comparados e conclusão técnica." }],
+    deliverables: ["Relatórios do laboratório", "Parecer técnico com conclusão", "Comparação com o requisito especificado", "ART, quando aplicável"],
+  },
+  "/caracterizacao-de-materiais": {
+    benefits: ["Confirma se o material é o especificado", "Revela tratamento térmico e defeitos internos", "Base para reclamação com fornecedor", "Apoio direto à análise de falhas"],
+    steps: [{ t: "Amostra", d: "Escolha e retirada do ponto a analisar." }, { t: "Preparação", d: "Corte, embutimento e polimento no laboratório." }, { t: "Análises", d: "Metalografia, composição e outras técnicas." }, { t: "Interpretação", d: "O que o resultado significa para a sua peça." }],
+    deliverables: ["Micrografias e relatório do laboratório", "Composição química do material", "Interpretação técnica dos resultados", "Recomendações"],
+  },
+  "/selecao-de-materiais": {
+    benefits: ["Peça que dura mais", "Custo menor sem perder desempenho", "Alternativas a materiais importados ou em falta", "Decisão documentada e justificada"],
+    steps: [{ t: "Requisitos", d: "Esforços, temperatura, ambiente e vida esperada." }, { t: "Alternativas", d: "Materiais, tratamentos e revestimentos possíveis." }, { t: "Comparação", d: "Desempenho, fabricação, prazo e custo." }, { t: "Recomendação", d: "Escolha justificada e especificação para compra." }],
+    deliverables: ["Matriz comparativa de materiais", "Especificação do material escolhido", "Recomendação de tratamento ou revestimento", "Relatório técnico"],
+  },
   "/projeto-maquinas-dispositivos": {
     benefits: ["Máquina feita para o seu processo", "Mais produtividade e menos retrabalho", "Segurança já prevista no projeto (NR-12)", "Documentação para fabricar e manter"],
     steps: [{ t: "Requisitos", d: "Processo, produção, espaço e restrições." }, { t: "Concepção", d: "Soluções e escolha da melhor alternativa." }, { t: "Detalhamento", d: "Modelo 3D, cálculos e desenhos de fabricação." }, { t: "ART e suporte", d: "Entrega com ART e apoio na fabricação." }],
@@ -202,6 +217,9 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/plh-nr-13": ["Empresa de inspeção, END ou manutenção de compressores sem engenheiro no quadro", "Cliente exigindo relatório assinado por PLH e ART", "Notificação do CREA por falta de responsável técnico"],
   "/linha-de-vida-nr-35": ["Trabalho em telhados, coberturas, fachadas ou plataformas", "Exigência de contratante, seguradora ou fiscalização", "Sistema instalado sem projeto ou com inspeção vencida"],
   "/analise-de-falhas": ["Eixo, engrenagem, solda ou estrutura que trincou ou quebrou", "Falha que se repete mesmo após trocar a peça", "Dúvida sobre o material ou o tratamento térmico do fornecedor"],
+  "/ensaios-mecanicos": ["Comprovar a especificação de um lote ou fornecedor", "Qualificar solda, peça ou processo", "Peça que falhou e precisa de evidências"],
+  "/caracterizacao-de-materiais": ["Suspeita de material diferente do comprado", "Dúvida sobre tratamento térmico ou solda", "Investigação de trinca, corrosão ou desgaste"],
+  "/selecao-de-materiais": ["Peça que desgasta ou quebra antes do esperado", "Material caro, importado ou difícil de encontrar", "Projeto novo em ambiente agressivo ou alta temperatura"],
   "/pericias": ["Quebra, acidente ou sinistro com equipamento", "Disputa sobre serviço, fornecimento ou garantia", "Processo judicial que precisa de assistente técnico"],
   "/projeto-maquinas-dispositivos": ["Processo manual que precisa ser automatizado", "Dispositivo de fixação, montagem ou teste", "Máquina que precisa de adequação ou melhoria"],
   "/redes-ar-comprimido-utilidades": ["Instalação nova ou ampliação da fábrica", "Queda de pressão ou consumo alto de energia", "Rede antiga sem projeto ou documentação"],
@@ -218,6 +236,7 @@ export const PHOTOS = {
   "/laudo-nr-12": { src: (w) => U("photo-1637296001304-4a098990b084", w), alt: "Máquina industrial em galpão", credit: "Jonathan Cooper" },
   "/icamento-nr-11": { src: (w) => U("photo-1751054554594-85de2fe63e6b", w), alt: "Guindaste içando painel de concreto em obra", credit: "John Kakuk" },
   "/responsavel-tecnico": { src: (w) => local("responsavel-tecnico", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions (editada)" },
+  "/pericias": { src: (w) => U("photo-1764835711461-117d67799a7d", w), alt: "Laboratório com equipamentos de ensaio", credit: "xing bowen" },
   "/projetos-mecanicos": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
 } as Partial<Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }>>;
 

@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from "lucide-react";
+import { ICONS } from "@/lib/icons";
 import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { areaOf, childrenOf, findService, SERVICES, type ServiceSlug } from "@/lib/site";
@@ -60,18 +61,20 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
         <section className="border-t border-navy/10 py-20 md:py-24">
           <Container>
             <Title light={isArea ? "Serviços" : "Também em"} bold={isArea ? "desta área" : areaSvc.short} />
-            <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
-              {[...(isArea ? [] : [areaSvc]), ...kids.filter((k) => k.path !== path)].map((k) => (
-                <li key={k.path} className="border-b border-navy/15">
-                  <Link to={k.path} className="group flex items-start justify-between gap-6 py-6">
-                    <span>
-                      <span className="block font-display text-2xl font-extrabold text-navy">{k.short}</span>
-                      <span className="mt-1 block text-muted-foreground">{k.summary}</span>
-                    </span>
-                    <ArrowRight className="mt-2 h-5 w-5 shrink-0 text-navy transition group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[...(isArea ? [] : [areaSvc]), ...kids.filter((k) => k.path !== path)].map((k) => {
+                const Icon = ICONS[k.path];
+                return (
+                  <li key={k.path}>
+                    <Link to={k.path} className="group flex h-full flex-col rounded-2xl border border-navy/10 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-amber/60 hover:shadow-[0_18px_40px_-20px_rgba(14,34,54,0.35)]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy/[0.06] text-navy transition group-hover:bg-navy group-hover:text-amber"><Icon className="h-6 w-6" strokeWidth={1.6} /></span>
+                      <span className="mt-6 block font-display text-2xl font-extrabold leading-tight text-navy">{k.short}</span>
+                      <span className="mt-2 block flex-1 text-muted-foreground">{k.summary}</span>
+                      <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy"><span className="border-b-2 border-amber pb-0.5">Ver o serviço</span><ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </Container>
         </section>

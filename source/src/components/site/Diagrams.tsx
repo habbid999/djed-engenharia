@@ -174,6 +174,28 @@ function Rt() {
   );
 }
 
+function Falhas() {
+  const lab = (y: number, t: string) => (<g><rect x="168" y={y} width="84" height="22" fill="none" stroke={LN} strokeWidth="1" /><text x="210" y={y + 14} textAnchor="middle" style={{ ...mono, fontSize: 7, fill: TX, fontWeight: 700 }}>{t}</text></g>);
+  return (
+    <Frame code="ESQ-07" title="Análise de falhas" legend={["Peça fraturada", "Origem da trinca", "Marcas de fadiga", "Amostra embutida", "Ensaios de laboratório", "Causa raiz"]}>
+      <path d="M18 60 H70 L76 52 L82 66 L88 54 L92 60 V100 L86 108 L80 94 L74 106 L70 100 H18 Z" {...s} />
+      <line x1="18" y1="80" x2="64" y2="80" stroke={DIM} strokeWidth="0.6" strokeDasharray="6 2 1 2" />
+      <ellipse cx="62" cy="160" rx="34" ry="34" {...s} />
+      {[9, 17, 25].map((r) => <path key={r} d={`M${62 - r} 194 A${r} ${r} 0 0 1 ${62 + r} 194`} {...thin} />)}
+      <circle cx="62" cy="193" r="2.5" fill={AC} />
+      <path d="M92 80 Q120 80 120 120 Q120 160 96 160" fill="none" stroke={DIM} strokeWidth="0.8" strokeDasharray="3 2" markerEnd="url(#a-ESQ-07)" />
+      <rect x="118" y="60" width="30" height="24" rx="3" {...s} /><rect x="126" y="64" width="14" height="6" fill={AC} opacity="0.7" />
+      <line x1="148" y1="72" x2="166" y2="72" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-07)" />
+      {lab(30, "METALOGRAFIA")}{lab(58, "COMPOSIÇÃO QUÍMICA")}{lab(86, "DUREZA / TRAÇÃO")}{lab(114, "FLEXÃO / OUTROS")}
+      <line x1="210" y1="136" x2="210" y2="168" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-07)" />
+      <rect x="168" y="170" width="84" height="26" fill="none" stroke={AC} strokeWidth="1.3" /><text x="210" y="186" textAnchor="middle" style={{ ...mono, fontSize: 8, fill: AC, fontWeight: 700 }}>CAUSA RAIZ</text>
+      <B n={1} x={40} y={60} tx={40} ty={38} /><B n={2} x={62} y={193} tx={22} ty={210} />
+      <B n={3} x={80} y={176} tx={112} ty={210} /><B n={4} x={133} y={84} tx={133} ty={106} />
+      <B n={5} x={252} y={70} tx={262} ty={20} /><B n={6} x={252} y={183} tx={262} ty={210} />
+    </Frame>
+  );
+}
+
 function Projetos() {
   return (
     <Frame code="ESQ-06" title="Projetos com ART" legend={["Treliça / cobertura", "Pilares metálicos", "Central de GLP", "Rede de gás", "Rede de incêndio", "Sprinklers"]}>
@@ -196,7 +218,7 @@ function Projetos() {
 
 const BY_AREA: Record<AreaSlug, () => React.JSX.Element> = {
   "/pmoc": Pmoc, "/laudo-nr-13": Nr13, "/laudo-nr-12": Nr12,
-  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/projetos-mecanicos": Projetos,
+  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/pericias": Falhas, "/projetos-mecanicos": Projetos,
 };
 /** Esquema do serviço (usa o da área quando o serviço não tem um próprio). */
 export const DIAGRAMS = new Proxy({} as Record<ServiceSlug, () => React.JSX.Element>, { get: (_t, k: string) => BY_AREA[areaOf(k as ServiceSlug)] });

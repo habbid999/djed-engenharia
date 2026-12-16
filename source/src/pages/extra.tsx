@@ -82,13 +82,13 @@ export function LinhaDeVida() {
 
 export function Pericias() {
   return <ServicePage path="/pericias"
-    metaTitle="Perícias e assistência técnica em engenharia | Ricap"
+    metaTitle="Perícias técnicas e análise de falhas | Ricap"
     metaDescription="Laudos periciais e pareceres técnicos para sinistros, seguradoras, garantias, disputas contratuais e processos judiciais."
     intro={<>
       <p>Quando um equipamento quebra, um serviço dá problema ou existe uma disputa, é preciso um parecer técnico claro e bem fundamentado.</p>
       <p>A Ricap faz vistorias, analisa causas e emite laudos periciais e pareceres para empresas e pessoas físicas, atuando também como assistente técnico em processos.</p>
     </>}
-    items={["Investigação de quebras e acidentes com equipamentos", "Vistorias para condomínios, comércios e residências", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
+    items={["Análise de falhas com ensaios em laboratórios parceiros", "Vistorias para condomínios, comércios e residências", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
     faq={[
       { q: "Vocês atuam como perito do juiz?", a: "Atuamos como assistente técnico de uma das partes e em perícias extrajudiciais. A nomeação de perito judicial depende do juízo." },
       { q: "Em quanto tempo sai o laudo?", a: "Depende da complexidade. Informamos o prazo depois da análise dos documentos." },
@@ -109,6 +109,49 @@ export function AnaliseFalhas() {
       { q: "Vocês fazem os ensaios?", a: "Os ensaios são feitos em laboratórios parceiros especializados. A Ricap define o plano de ensaios, acompanha e interpreta os resultados." },
       { q: "Preciso enviar a peça?", a: "Sim, na maioria dos casos. Orientamos como retirar, identificar e enviar a amostra sem perder evidências." },
       { q: "O laudo serve para garantia ou seguradora?", a: "Sim. O laudo traz evidências, causa raiz e ART, e pode apoiar pedidos de garantia, sinistros e perícias." },
+    ]} />;
+}
+
+export function EnsaiosMecanicos() {
+  return <ServicePage path="/ensaios-mecanicos"
+    metaTitle="Ensaios mecânicos de materiais | Ricap"
+    metaDescription="Ensaios de dureza, tração, flexão, impacto e dobramento em laboratórios parceiros, com parecer técnico comparando os resultados à especificação."
+    intro={<>
+      <p>Medimos as propriedades do material e dizemos se ele atende ao que foi especificado.</p>
+      <p>Os ensaios são feitos em laboratórios parceiros. A Ricap define o plano, acompanha e emite o parecer.</p>
+    </>}
+    items={["Dureza Brinell, Rockwell e Vickers", "Tração: resistência, escoamento e alongamento", "Flexão e dobramento", "Impacto Charpy", "Ensaios em juntas soldadas", "Perfil de dureza em peças tratadas"]}
+    faq={[
+      { q: "Vocês executam os ensaios?", a: "Não. Os ensaios são feitos em laboratórios parceiros especializados. A Ricap planeja, acompanha e interpreta." },
+      { q: "Preciso fazer os corpos de prova?", a: "Orientamos a retirada das amostras. A usinagem dos corpos de prova pode ser feita pelo laboratório." },
+    ]} />;
+}
+
+export function CaracterizacaoMateriais() {
+  return <ServicePage path="/caracterizacao-de-materiais"
+    metaTitle="Caracterização de materiais: metalografia e composição química | Ricap"
+    metaDescription="Metalografia, composição química e análise microestrutural em laboratórios parceiros, com interpretação técnica para a sua peça."
+    intro={<>
+      <p>Descobrimos do que a peça é feita e como o material foi processado.</p>
+      <p>As análises são feitas em laboratórios parceiros, e a Ricap traduz os resultados em conclusões práticas.</p>
+    </>}
+    items={["Metalografia: macro e microestrutura", "Composição química por espectrometria", "Tamanho de grão e inclusões", "Verificação de tratamento térmico e camadas", "Microscopia eletrônica (MEV/EDS), quando necessário", "Análise de soldas, corrosão e desgaste"]}
+    faq={[
+      { q: "Serve para provar que o fornecedor errou o material?", a: "Sim. A composição e a microestrutura mostram se o material e o tratamento batem com o especificado." },
+      { q: "Quanto material preciso enviar?", a: "Normalmente uma pequena amostra. Orientamos onde e como cortar." },
+    ]} />;
+}
+
+export function SelecaoMateriais() {
+  return <ServicePage path="/selecao-de-materiais"
+    metaTitle="Consultoria em seleção de materiais | Ricap"
+    metaDescription="Escolha do material, tratamento térmico ou revestimento ideal para a peça, comparando desempenho, fabricação, prazo e custo."
+    intro={<>
+      <p>Ajudamos a escolher o material certo antes de fabricar, ou a trocar o que não está funcionando.</p>
+    </>}
+    items={["Aços, inox, ferros fundidos, não ferrosos e polímeros", "Tratamentos térmicos e superficiais", "Revestimentos contra desgaste e corrosão", "Substituição de materiais importados ou em falta", "Redução de custo mantendo o desempenho", "Especificação técnica para compra"]}
+    faq={[
+      { q: "Vocês fornecem o material?", a: "Não. Indicamos e especificamos. A compra fica livre com o fornecedor que você preferir." },
     ]} />;
 }
 
