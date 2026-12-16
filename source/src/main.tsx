@@ -9,7 +9,7 @@ import { TrabalheConosco } from "@/pages/TrabalheConosco";
 import { Parceiros } from "@/pages/Parceiros";
 import { Orcamento } from "@/pages/Orcamento";
 import { Privacidade } from "@/pages/Privacidade";
-import { Guias, GuiaPmoc, GuiaNr13 } from "@/pages/guides";
+import { Guias, GuiaPmoc, GuiaNr13, GuiaQualidadeAr, GuiaVentilacao, GuiaArt, GuiaAvcb, Normas, Glossario } from "@/pages/guides";
 import { ProjetosMecanicos, QualidadeAr, ProjetoClimatizacao, PlhNr13, LinhaDeVida, Pericias, AnaliseFalhas, EnsaiosMecanicos, CaracterizacaoMateriais, SelecaoMateriais, ProjetoMaquinas, RedesUtilidades, Modelagem3d } from "@/pages/extra";
 import { Pmoc, Nr13, Nr12, Nr11, Rt, Projetos } from "@/pages/services";
 
@@ -34,7 +34,7 @@ const routeTree = rootRoute.addChildren([
   r("/", Home), r("/pmoc", Pmoc), r("/laudo-nr-13", Nr13), r("/laudo-nr-12", Nr12),
   r("/icamento-nr-11", Nr11), r("/responsavel-tecnico", Rt), r("/projetos-art", Projetos), r("/trabalhe-conosco", TrabalheConosco), r("/parceiros", Parceiros),
   r("/orcamento", Orcamento),
-  r("/projetos-mecanicos", ProjetosMecanicos), r("/qualidade-do-ar", QualidadeAr), r("/projeto-climatizacao-exaustao", ProjetoClimatizacao), r("/plh-nr-13", PlhNr13), r("/linha-de-vida-nr-35", LinhaDeVida), r("/pericias", Pericias), r("/analise-de-falhas", AnaliseFalhas), r("/ensaios-mecanicos", EnsaiosMecanicos), r("/caracterizacao-de-materiais", CaracterizacaoMateriais), r("/selecao-de-materiais", SelecaoMateriais), r("/projeto-maquinas-dispositivos", ProjetoMaquinas), r("/redes-ar-comprimido-utilidades", RedesUtilidades), r("/modelagem-3d-as-built", Modelagem3d), r("/privacidade", Privacidade), r("/guias", Guias), r("/guias/precisa-de-pmoc", GuiaPmoc), r("/guias/checklist-nr-13", GuiaNr13),
+  r("/projetos-mecanicos", ProjetosMecanicos), r("/qualidade-do-ar", QualidadeAr), r("/projeto-climatizacao-exaustao", ProjetoClimatizacao), r("/plh-nr-13", PlhNr13), r("/linha-de-vida-nr-35", LinhaDeVida), r("/pericias", Pericias), r("/analise-de-falhas", AnaliseFalhas), r("/ensaios-mecanicos", EnsaiosMecanicos), r("/caracterizacao-de-materiais", CaracterizacaoMateriais), r("/selecao-de-materiais", SelecaoMateriais), r("/projeto-maquinas-dispositivos", ProjetoMaquinas), r("/redes-ar-comprimido-utilidades", RedesUtilidades), r("/modelagem-3d-as-built", Modelagem3d), r("/privacidade", Privacidade), r("/guias", Guias), r("/guias/precisa-de-pmoc", GuiaPmoc), r("/guias/checklist-nr-13", GuiaNr13), r("/guias/qualidade-do-ar-interior", GuiaQualidadeAr), r("/guias/ventilacao-e-exaustao", GuiaVentilacao), r("/guias/o-que-e-art", GuiaArt), r("/guias/avcb-e-incendio", GuiaAvcb), r("/guias/normas-e-legislacao", Normas), r("/guias/glossario", Glossario),
 ]);
 const basepath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
 const router = createRouter({ routeTree, basepath, scrollRestoration: true, trailingSlash: "preserve" });

@@ -3,6 +3,7 @@ import { ArrowRight, ChevronRight, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LogoMark, Logo, Wordmark } from "./Logo";
 import { ServicePhoto } from "./Photo";
+import { SearchDialog } from "./Search";
 import { childrenOf, SERVICES, waLink, waAttrs, HAS_WA, type AreaSlug } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
@@ -32,7 +33,8 @@ export function Header() {
             <LogoMark className="h-11 w-11" />
           </Link>
           <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden h-px bg-navy/15 md:block" style={{ left: "8.5rem", right: "15rem" }} />
-          <div className="relative z-10 flex items-center gap-2 bg-white pl-4 sm:gap-4">
+          <div className="relative z-10 flex items-center gap-2 bg-white pl-4 sm:gap-2 md:gap-3">
+            <SearchDialog />
             <button onClick={() => setOpen(true)} className="flex h-10 items-center gap-2 rounded-full px-2 text-sm font-semibold text-navy hover:bg-card sm:px-3" aria-label="Abrir menu" aria-expanded={open}>
               <Menu className="h-6 w-6" strokeWidth={1.75} /> <span className="hidden sm:inline">Menu</span>
             </button>
@@ -77,7 +79,7 @@ export function Header() {
               })}
             </ul>
             <div className={`mt-auto grid grid-cols-2 gap-2 pt-10 transition-all delay-300 duration-500 ${open ? "opacity-100" : "opacity-0"}`}>
-              {[["Orçamento", `${base}orcamento`], ["Guias", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`], ["Seja um parceiro", `${base}parceiros`]].map(([t, h]) => (
+              {[["Orçamento", `${base}orcamento`], ["Guias técnicos", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`], ["Seja um parceiro", `${base}parceiros`]].map(([t, h]) => (
                 <a key={t} href={h} onClick={close} className="rounded-xl bg-[#EDEBE6] px-4 py-3 text-sm lg:px-3 lg:text-xs 2xl:text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">{t}</a>
               ))}
               <a href={waLink()} {...waAttrs} className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-sm font-semibold text-white transition hover:bg-steel">{HAS_WA ? <><MessageCircle className="h-4 w-4" /> Falar no WhatsApp</> : "Solicitar orçamento"}</a>
