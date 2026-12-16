@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowRight, Building2, CheckCircle2, Handshake, X, ClipboardList, FileCheck2, MapPin, Paperclip, Send, ShieldCheck, UserRound, Wrench } from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Building2, CheckCircle2, Handshake, ClipboardList, FileCheck2, MapPin, Paperclip, Send, ShieldCheck, UserRound, Wrench } from "lucide-react";
 import { usePageHead } from "@/lib/head";
 import { FORM_ENDPOINT } from "./TrabalheConosco";
 import { PartnerNetwork } from "@/components/site/PartnerNetwork";
@@ -44,18 +44,39 @@ function Field({ id, l, req, err, className = "", ...p }: { id: string; l: strin
   );
 }
 
+export const CADASTRO_URL = `${import.meta.env.BASE_URL}parceiros/cadastro/`;
+
 export function Parceiros() {
   usePageHead("/parceiros", "Nossos parceiros | Ricap Engenharia",
-    "Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas: cadastre sua empresa na rede de parceiros da Ricap Engenharia.");
+    "Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas parceiras da Ricap Engenharia, no mapa e em lista.");
+  return (
+    <>
+      <section className="pb-8 pt-28 md:pt-36">
+        <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-8 px-5 md:px-10">
+          <div className="max-w-2xl">
+            <nav aria-label="Trilha" className="text-sm text-muted-foreground"><a href={import.meta.env.BASE_URL} className="hover:text-navy">Início</a> <span className="mx-1.5">/</span> <span className="text-navy">Nossos parceiros</span></nav>
+            <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-tight text-navy md:text-6xl"><span className="font-light">Nossos </span><span className="font-extrabold">parceiros</span></h1>
+            <p className="mt-4 text-lg text-muted-foreground">Empresas técnicas que trabalham com a Ricap: caldeirarias, serralherias, inspeção, END e manutenção. Encontre um parceiro na sua região.</p>
+          </div>
+          <a href={CADASTRO_URL} className="group relative flex max-w-xs items-center gap-3 rounded-2xl rounded-br-sm bg-navy px-5 py-4 text-left text-white shadow-lg transition hover:bg-steel">
+            <Handshake className="h-8 w-8 shrink-0 text-amber" strokeWidth={1.5} />
+            <span>
+              <span className="block font-display text-lg font-extrabold leading-tight">Seja nosso parceiro</span>
+              <span className="block text-sm text-white/75">Cadastre sua empresa</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
+          </a>
+        </div>
+      </section>
+      <PartnerNetwork heading={false} />
+    </>
+  );
+}
+
+export function ParceirosCadastro() {
+  usePageHead("/parceiros/cadastro", "Seja nosso parceiro: cadastro | Ricap Engenharia",
+    "Cadastre sua empresa técnica na rede de parceiros da Ricap Engenharia para receber indicações e subcontratações na sua região.");
   const enviado = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("enviado");
-  const [aberto, setAberto] = useState(false);
-  useEffect(() => {
-    const on = () => { if (window.location.hash === "#cadastro") setAberto(true); };
-    const click = (e: MouseEvent) => { if ((e.target as HTMLElement).closest('a[href="#cadastro"]')) setAberto(true); };
-    on(); window.addEventListener("hashchange", on); document.addEventListener("click", click);
-    return () => { window.removeEventListener("hashchange", on); document.removeEventListener("click", click); };
-  }, []);
-  const abrir = () => { setAberto(true); setTimeout(() => document.getElementById("cadastro")?.scrollIntoView({ behavior: "smooth" }), 50); };
   const [tipos, setTipos] = useState<string[]>([]);
   const [ufs, setUfs] = useState<string[]>([]);
   const [certs, setCerts] = useState<string[]>([]);
@@ -88,7 +109,7 @@ export function Parceiros() {
     if (Object.values(er).some(Boolean)) { e.preventDefault(); setErros(er); document.querySelector("[aria-invalid=true], .text-red-700")?.scrollIntoView({ behavior: "smooth", block: "center" }); }
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
-  const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}parceiros/?enviado=1` : "";
+  const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}parceiros/cadastro/?enviado=1` : "";
 
   const Upload = ({ k, l, hint }: { k: string; l: string; hint: string }) => (
     <div>
@@ -104,34 +125,14 @@ export function Parceiros() {
 
   return (
     <>
-      <section className="pb-8 pt-28 md:pt-36">
-        <div className="mx-auto flex max-w-[90rem] flex-wrap items-end justify-between gap-8 px-5 md:px-10">
-          <div className="max-w-2xl">
-            <nav aria-label="Trilha" className="text-sm text-muted-foreground"><a href={import.meta.env.BASE_URL} className="hover:text-navy">Início</a> <span className="mx-1.5">/</span> <span className="text-navy">Nossos parceiros</span></nav>
-            <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-tight text-navy md:text-6xl"><span className="font-light">Nossos </span><span className="font-extrabold">parceiros</span></h1>
-            <p className="mt-4 text-lg text-muted-foreground">Empresas técnicas que trabalham com a Ricap: caldeirarias, serralherias, inspeção, END e manutenção. Encontre um parceiro na sua região.</p>
-          </div>
-          <button type="button" onClick={abrir} className="group relative flex max-w-xs items-center gap-3 rounded-2xl rounded-br-sm bg-navy px-5 py-4 text-left text-white shadow-lg transition hover:bg-steel">
-            <Handshake className="h-8 w-8 shrink-0 text-amber" strokeWidth={1.5} />
-            <span>
-              <span className="block font-display text-lg font-extrabold leading-tight">Seja nosso parceiro</span>
-              <span className="block text-sm text-white/75">Cadastre sua empresa</span>
-            </span>
-            <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
-          </button>
+      <section id="cadastro" className="pb-20 pt-28 md:pt-36">
+        <div className="mx-auto mb-10 max-w-[90rem] px-5 md:px-10">
+          <nav aria-label="Trilha" className="text-sm text-muted-foreground"><a href={import.meta.env.BASE_URL} className="hover:text-navy">Início</a> <span className="mx-1.5">/</span> <a href={`${import.meta.env.BASE_URL}parceiros/`} className="hover:text-navy">Nossos parceiros</a> <span className="mx-1.5">/</span> <span className="text-navy">Cadastro</span></nav>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-steel">Seja nosso parceiro</p>
+          <h1 className="mt-2 font-display text-4xl font-light leading-[1.08] tracking-tight text-navy md:text-6xl">Cadastre sua <span className="font-extrabold">empresa</span></h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">Cadastre sua empresa para ser indicada aos nossos clientes ou subcontratada nos serviços que captamos na sua região.</p>
+          <a href={`${import.meta.env.BASE_URL}parceiros/`} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-steel hover:text-navy">← Voltar para o mapa de parceiros</a>
         </div>
-      </section>
-
-      <PartnerNetwork heading={false} />
-
-      <section id="cadastro" hidden={!(aberto || enviado)} className="scroll-mt-28 border-t border-navy/10 pb-20 pt-16 md:pt-20">
-        <div className="mx-auto mb-10 max-w-[90rem] px-5 md:px-10"><div className="flex max-w-3xl items-end justify-between gap-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Seja nosso parceiro</p>
-            <h2 className="mt-2 font-display text-4xl font-light text-navy md:text-5xl">Cadastre sua <span className="font-extrabold">empresa</span></h2>
-          </div>
-          {!enviado && <button type="button" onClick={() => { setAberto(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Fechar cadastro" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-navy/15 text-navy hover:border-navy"><X className="h-5 w-5" /></button>}
-        </div></div>
         <div id="cadastro-form" className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
           {enviado ? (
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">

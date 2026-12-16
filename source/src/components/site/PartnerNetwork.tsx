@@ -79,7 +79,7 @@ export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
                   <Network className="mx-auto h-8 w-8 text-amber" strokeWidth={1.6} />
                   <p className="mt-3 font-display text-xl font-extrabold text-navy">Rede em formação</p>
                   <p className="mt-1 text-sm text-muted-foreground">Cadastre sua empresa e seja uma das primeiras parceiras na sua região.</p>
-                  <a href="#cadastro" className="mt-5 inline-flex h-11 items-center rounded-full bg-navy px-6 text-sm font-semibold text-white transition hover:bg-steel">Cadastrar minha empresa</a>
+                  <a href={`${import.meta.env.BASE_URL}parceiros/cadastro/`} className="mt-5 inline-flex h-11 items-center rounded-full bg-navy px-6 text-sm font-semibold text-white transition hover:bg-steel">Cadastrar minha empresa</a>
                 </div>
               </div>
             )}
