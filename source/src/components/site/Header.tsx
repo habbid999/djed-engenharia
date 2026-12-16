@@ -43,12 +43,12 @@ export function Header() {
 
       <div className={`fixed inset-0 z-[70] ${open ? "visible" : "invisible"}`} aria-hidden={!open}>
         <div className={`absolute inset-0 bg-navy/50 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} onClick={close} />
-        <nav aria-label="Menu" className={`absolute inset-y-0 right-0 flex w-full max-w-[60rem] bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <nav aria-label="Menu" className={`absolute inset-y-0 right-0 flex w-full bg-white md:w-[70%] lg:w-[60%] xl:w-[55%] 2xl:w-1/2 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] ${open ? "translate-x-0" : "translate-x-full"}`}>
           {/* coluna das áreas */}
-          <div className="flex w-full flex-col overflow-y-auto px-7 pb-8 pt-6 md:w-[42%] md:px-10">
+          <div className="flex w-full flex-col overflow-y-auto px-7 pb-8 pt-6 lg:w-1/2 md:px-10 lg:px-7 xl:px-10">
             <div className="flex items-center justify-between">
               <Logo />
-              <button onClick={close} aria-label="Fechar menu" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-navy/15 text-navy transition hover:rotate-90 hover:border-navy md:hidden"><X className="h-5 w-5" /></button>
+              <button onClick={close} aria-label="Fechar menu" className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-navy/15 text-navy transition hover:rotate-90 hover:border-navy lg:hidden"><X className="h-5 w-5" /></button>
             </div>
             <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-steel">Áreas</p>
             <ul className="mt-4" onMouseLeave={() => undefined}>
@@ -58,13 +58,13 @@ export function Header() {
                 return (
                   <li key={s.path} style={{ transitionDelay: open ? `${120 + i * 45}ms` : "0ms" }} className={`transition-all duration-500 ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}>
                     <button type="button" onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => { setActive(i); setMob(mob === i ? -1 : i); }}
-                      className="group relative flex w-full items-center justify-between py-3 text-left" aria-expanded={mob === i}>
-                      <span className={`absolute -left-4 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-full bg-amber transition-all duration-300 md:-left-5 ${on ? "md:h-8" : ""}`} />
-                      <span className={`font-display text-2xl leading-tight transition-all duration-300 md:text-[1.7rem] ${on ? "font-extrabold text-navy md:translate-x-1" : "font-light text-navy/70 group-hover:text-navy"}`}>{s.short}</span>
-                      <ChevronRight className={`h-5 w-5 shrink-0 text-navy transition-transform duration-300 md:hidden ${mob === i ? "rotate-90" : ""}`} />
+                      className="group relative flex w-full items-center justify-between py-3 text-left lg:py-2.5" aria-expanded={mob === i}>
+                      <span className={`absolute -left-4 top-1/2 h-0 w-[3px] -translate-y-1/2 rounded-full bg-amber transition-all duration-300 lg:-left-5 ${on ? "lg:h-8" : ""}`} />
+                      <span className={`font-display text-2xl leading-tight transition-all duration-300 lg:text-[1.1rem] 2xl:text-[1.3rem] ${on ? "font-extrabold text-navy lg:translate-x-1" : "font-light text-navy/70 group-hover:text-navy"}`}>{s.short}</span>
+                      <ChevronRight className={`h-5 w-5 shrink-0 text-navy transition-transform duration-300 lg:hidden ${mob === i ? "rotate-90" : ""}`} />
                     </button>
                     {/* sanfona no celular */}
-                    <div className={`grid transition-all duration-400 md:hidden ${mob === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                    <div className={`grid transition-all duration-400 lg:hidden ${mob === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                       <div className="overflow-hidden">
                         <div className="mb-3 space-y-1 border-l-2 border-amber/60 pl-4">
                           <Link to={s.path} onClick={close} className="block py-1.5 font-semibold text-navy">Visão geral</Link>
@@ -78,14 +78,14 @@ export function Header() {
             </ul>
             <div className={`mt-auto grid grid-cols-2 gap-2 pt-10 transition-all delay-300 duration-500 ${open ? "opacity-100" : "opacity-0"}`}>
               {[["Orçamento", `${base}orcamento`], ["Guias", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`]].map(([t, h]) => (
-                <a key={t} href={h} onClick={close} className="rounded-xl bg-[#EDEBE6] px-4 py-3 text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">{t}</a>
+                <a key={t} href={h} onClick={close} className="rounded-xl bg-[#EDEBE6] px-4 py-3 text-sm lg:px-3 lg:text-xs 2xl:text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">{t}</a>
               ))}
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-sm font-semibold text-white transition hover:bg-steel"><MessageCircle className="h-4 w-4" /> Falar no WhatsApp</a>
             </div>
           </div>
 
           {/* painel da área (computador) */}
-          <div className="relative hidden flex-1 overflow-hidden bg-navy md:block">
+          <div className="relative hidden flex-1 overflow-hidden bg-navy lg:block">
             <button onClick={close} aria-label="Fechar menu" className="absolute right-6 top-6 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition hover:rotate-90 hover:bg-white hover:text-navy"><X className="h-5 w-5" /></button>
             {SERVICES.map((s, i) => {
               const on = active === i;
@@ -96,13 +96,13 @@ export function Header() {
                     <ServicePhoto path={s.path} w={900} className={`h-full w-full transition-transform duration-[1200ms] ${on ? "scale-100" : "scale-110"}`} />
                     <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
                   </div>
-                  <div className={`flex flex-1 flex-col px-10 pb-10 transition-all duration-500 ${on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
-                    <p className="-mt-2 font-display text-3xl font-extrabold text-white">{s.short}</p>
+                  <div className={`flex flex-1 flex-col px-8 pb-8 transition-all duration-500 ${on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
+                    <p className="-mt-2 font-display text-xl font-extrabold text-white xl:text-2xl">{s.short}</p>
                     <p className="mt-2 max-w-md text-white/70">{s.summary}</p>
                     <ul className="mt-6 grid gap-2">
                       {[{ path: s.path, short: "Visão geral da área" }, ...kids].map((k, j) => (
                         <li key={k.path} style={{ transitionDelay: on ? `${150 + j * 60}ms` : "0ms" }} className={`transition-all duration-500 ${on ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"}`}>
-                          <Link to={k.path} onClick={close} className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3.5 text-white transition hover:border-amber hover:bg-white/10">
+                          <Link to={k.path} onClick={close} className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white transition hover:border-amber hover:bg-white/10">
                             <span className={j === 0 ? "font-semibold" : ""}>{k.short}</span>
                             <ArrowRight className="h-4 w-4 -translate-x-1 opacity-50 transition group-hover:translate-x-0 group-hover:text-amber group-hover:opacity-100" />
                           </Link>
