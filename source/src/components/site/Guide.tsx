@@ -24,7 +24,7 @@ export function GuideLayout({ path, children }: { path: (typeof GUIDES)[number][
         <p className="mt-10 border-t border-border pt-6 text-sm text-muted-foreground">
           Este guia é informativo e não substitui a avaliação de um profissional habilitado. Cada caso é confirmado na visita técnica. Ricap Engenharia.
         </p>
-        <div className="no-print mt-8"><WaButton message={g.wa}>Falar com um engenheiro</WaButton></div>
+        <div className="no-print mt-8"><WaButton message={g.wa}>Falar com um especialista</WaButton></div>
       </article>
       <div className="no-print"><FinalCta message={g.wa} /></div>
     </>
