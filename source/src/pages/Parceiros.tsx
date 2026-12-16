@@ -3,6 +3,7 @@ import { Building2, CheckCircle2, ClipboardList, FileCheck2, MapPin, Paperclip, 
 import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 import { FORM_ENDPOINT } from "./TrabalheConosco";
+import { PartnerNetwork } from "@/components/site/PartnerNetwork";
 
 const UFS = ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"];
 const TIPOS = [
@@ -98,9 +99,16 @@ export function Parceiros() {
     <>
       <PageHero crumb="Rede de parceiros" light="Faça parte da" bold="rede de parceiros">
         <p>Caldeirarias, serralherias, empresas de inspeção, END, manutenção e outras empresas técnicas. Cadastre sua empresa para ser indicada aos nossos clientes ou subcontratada nos serviços que captamos na sua região.</p>
+        <a href="#cadastro" className="mt-6 inline-flex h-12 items-center rounded-full bg-navy px-7 font-semibold text-white transition hover:bg-steel">Cadastrar minha empresa</a>
       </PageHero>
 
-      <section className="pb-20">
+      <PartnerNetwork />
+
+      <section id="cadastro" className="scroll-mt-28 border-t border-navy/10 pb-20 pt-16 md:pt-20">
+        <div className="mx-auto mb-10 max-w-[90rem] px-5 md:px-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-steel">Cadastro</p>
+          <h2 className="mt-2 font-display text-4xl font-light text-navy md:text-5xl">Cadastre sua <span className="font-extrabold">empresa</span></h2>
+        </div>
         <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
           {enviado ? (
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
@@ -242,7 +250,7 @@ export function Parceiros() {
                 <div className="space-y-5">
                   <div className="flex gap-3 rounded-2xl bg-[#EDEBE6] p-5 text-sm text-navy/80">
                     <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-steel" />
-                    <p><strong className="text-navy">Proteção de dados (LGPD).</strong> Usamos estes dados só para cadastrar, avaliar e contatar sua empresa sobre oportunidades de parceria. Quando sua empresa for indicada ou subcontratada para um trabalho, nome, contato e qualificação podem ser apresentados ao cliente. Os dados ficam guardados por até 24 meses ou até você pedir a exclusão, e não são vendidos nem cedidos para outros fins.</p>
+                    <p><strong className="text-navy">Proteção de dados (LGPD).</strong> Usamos estes dados só para cadastrar, avaliar e contatar sua empresa sobre oportunidades de parceria. Quando sua empresa for indicada ou subcontratada para um trabalho, nome, contato e qualificação podem ser apresentados ao cliente. Nome, cidade e serviços só aparecem no mapa público do site se você autorizar abaixo. Os dados ficam guardados por até 24 meses ou até você pedir a exclusão, e não são vendidos nem cedidos para outros fins.</p>
                   </div>
                   <label className="flex cursor-pointer items-start gap-2 text-sm text-muted-foreground">
                     <input type="checkbox" name="declaracao" value="sim" className="mt-1" />
@@ -254,6 +262,10 @@ export function Parceiros() {
                     <span>Autorizo a Ricap Engenharia a tratar os dados da empresa e de seus representantes conforme acima e a <a href={`${import.meta.env.BASE_URL}privacidade/`} className="underline">Política de Privacidade</a> (Lei 13.709/2018).</span>
                   </label>
                   {msg("aceite_lgpd")}
+                  <label className="flex cursor-pointer items-start gap-2 text-sm text-muted-foreground">
+                    <input type="checkbox" name="autoriza_divulgacao_publica" value="sim" className="mt-1" />
+                    <span>Autorizo exibir o nome da empresa, a cidade e os serviços no mapa público da rede de parceiros (opcional).</span>
+                  </label>
                   <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel">
                     <Send className="h-5 w-5" /> Enviar cadastro
                   </button>
