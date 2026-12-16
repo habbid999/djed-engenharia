@@ -16,7 +16,7 @@ export function Footer() {
         </div>
         <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="max-w-xs font-display text-xl font-light leading-snug">Engenharia com responsabilidade técnica para <span className="font-extrabold">empresas e pessoas de todo o Brasil.</span></p>
+            <p className="max-w-xs font-display text-2xl font-light leading-snug">Engenharia ágil e <span className="font-extrabold">sem complicação.</span></p>
           </div>
           <div>
             <h2 className="text-sm font-semibold">Serviços</h2>

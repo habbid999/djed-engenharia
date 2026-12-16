@@ -6,9 +6,9 @@ import { ServicePhoto } from "./Photo";
 
 const base = import.meta.env.BASE_URL;
 const SLIDES: { photo: ServiceSlug; light: string; bold: string; text: string; cta: { label: string; href: string } }[] = [
-  { photo: "/responsavel-tecnico", light: "Engenharia com", bold: "responsabilidade.", text: "Para empresas, comércios e residências: laudos, PMOC, projetos e ART, com atendimento direto de engenheiro.", cta: { label: "Ver serviços", href: "#servicos" } },
-  { photo: "/pmoc", light: "PMOC com", bold: "ART.", text: "Ar-condicionado em dia com a Lei 13.589/2018, para o seu edifício ou para os contratos da sua empresa de climatização.", cta: { label: "Conheça", href: `${base}pmoc` } },
-  { photo: "/icamento-nr-11", light: "Içamento", bold: "seguro.", text: "Laudos NR-11 de munck, guindastes e pontes rolantes, e planos de rigging com ART.", cta: { label: "Conheça", href: `${base}icamento-nr-11` } },
+  { photo: "/responsavel-tecnico", light: "Engenharia ágil e", bold: "sem complicação.", text: "Laudos, projetos e responsável técnico para empresas, comércios e residências.", cta: { label: "Ver serviços", href: "#servicos" } },
+  { photo: "/pmoc", light: "Climatização", bold: "em dia.", text: "PMOC, qualidade do ar e projetos de climatização.", cta: { label: "Conheça", href: `${base}pmoc` } },
+  { photo: "/icamento-nr-11", light: "Içamento", bold: "seguro.", text: "Laudos NR-11, plano de rigging e linha de vida.", cta: { label: "Conheça", href: `${base}icamento-nr-11` } },
 ];
 
 export function HeroSlider() {

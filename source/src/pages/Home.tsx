@@ -16,7 +16,7 @@ const steps = [
 ];
 
 export function Home() {
-  usePageHead("/", "Ricap Engenharia | Laudos, PMOC, ART e responsável técnico",
+  usePageHead("/", "Ricap Engenharia | Engenharia ágil e sem complicação",
     "Engenharia para empresas, comércios e residências: PMOC, laudos NR-13, NR-12 e NR-11, projetos mecânicos, perícias e responsável técnico, com ART.");
   const Rt = DIAGRAMS["/responsavel-tecnico"];
   return (
