@@ -31,7 +31,7 @@ export function Footer() {
               <li><a href={`${base}orcamento`} className="hover:text-navy">Solicitar orçamento</a></li>
               <li><a href={`${base}guias`} className="hover:text-navy">Guias técnicos</a></li>
               <li><a href={`${base}trabalhe-conosco`} className="hover:text-navy">Trabalhe com a gente</a></li>
-              <li><a href={`${base}parceiros`} className="hover:text-navy">Seja um parceiro</a></li>
+              <li><a href={`${base}parceiros`} className="hover:text-navy">Nossos parceiros</a></li>
               <li><a href={`${base}privacidade`} className="hover:text-navy">Política de Privacidade</a></li>
             </ul>
           </div>
