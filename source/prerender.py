@@ -1,7 +1,7 @@
 import os, sys, shutil, subprocess, time, tempfile
 from playwright.sync_api import sync_playwright
 base=sys.argv[1]  # e.g. /djed-engenharia/
-routes=["/","/pmoc","/laudo-nr-13","/laudo-nr-12","/icamento-nr-11","/responsavel-tecnico","/projetos-art","/trabalhe-conosco","/orcamento","/privacidade","/projetos-mecanicos","/qualidade-do-ar","/projeto-climatizacao-exaustao","/ensaios-nr-13","/linha-de-vida-nr-35","/pericias","/projeto-maquinas-dispositivos","/redes-ar-comprimido-utilidades","/modelagem-3d-as-built","/guias","/guias/precisa-de-pmoc","/guias/checklist-nr-13"]
+routes=["/","/pmoc","/laudo-nr-13","/laudo-nr-12","/icamento-nr-11","/responsavel-tecnico","/projetos-art","/trabalhe-conosco","/orcamento","/privacidade","/projetos-mecanicos","/qualidade-do-ar","/projeto-climatizacao-exaustao","/plh-nr-13","/linha-de-vida-nr-35","/pericias","/projeto-maquinas-dispositivos","/redes-ar-comprimido-utilidades","/modelagem-3d-as-built","/guias","/guias/precisa-de-pmoc","/guias/checklist-nr-13"]
 root=tempfile.mkdtemp(); target=os.path.join(root, base.strip("/")) if base.strip("/") else root
 if base.strip("/"): shutil.copytree("dist", target)
 else: shutil.rmtree(root); shutil.copytree("dist", root); target=root

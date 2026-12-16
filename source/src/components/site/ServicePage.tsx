@@ -22,7 +22,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
   const kids = childrenOf(area);
   const isArea = area === path;
   const areaSvc = findService(area)!;
-  const showDiagram = isArea || ["/qualidade-do-ar", "/projeto-climatizacao-exaustao", "/ensaios-nr-13", "/projetos-art"].includes(path);
+  const showDiagram = isArea || ["/qualidade-do-ar", "/projeto-climatizacao-exaustao", "/plh-nr-13", "/projetos-art"].includes(path);
   usePageHead(path, metaTitle ?? s.title, metaDescription ?? s.summary);
   const msg = `Olá! Quero um orçamento de ${s.waName}.`;
   const extra = SERVICE_EXTRA[path];

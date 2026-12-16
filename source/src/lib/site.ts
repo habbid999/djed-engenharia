@@ -7,7 +7,7 @@ export function waLink(message = "Olá! Quero um orçamento com a Ricap Engenhar
 
 export type AreaSlug = "/pmoc" | "/laudo-nr-13" | "/laudo-nr-12" | "/icamento-nr-11" | "/responsavel-tecnico" | "/projetos-mecanicos";
 export type SubSlug =
-  | "/qualidade-do-ar" | "/projeto-climatizacao-exaustao" | "/ensaios-nr-13" | "/linha-de-vida-nr-35"
+  | "/qualidade-do-ar" | "/projeto-climatizacao-exaustao" | "/plh-nr-13" | "/linha-de-vida-nr-35"
   | "/projetos-art" | "/projeto-maquinas-dispositivos" | "/redes-ar-comprimido-utilidades" | "/modelagem-3d-as-built" | "/pericias";
 export type ServiceSlug = AreaSlug | SubSlug;
 
@@ -16,7 +16,7 @@ export interface Service { path: ServiceSlug; short: string; title: string; summ
 /** As 6 áreas exibidas na página inicial. */
 export const SERVICES: Service[] = [
   { path: "/pmoc", short: "Climatização e PMOC", title: "PMOC e responsabilidade técnica em climatização", summary: "PMOC com ART, qualidade do ar e projetos de climatização e exaustão.", waName: "PMOC" },
-  { path: "/laudo-nr-13", short: "Vasos de pressão NR-13", title: "Laudo NR-13: vasos de pressão, caldeiras e compressores", summary: "Inspeção, prontuário, ensaios e testes com ART.", waName: "laudo NR-13" },
+  { path: "/laudo-nr-13", short: "Vasos de pressão NR-13", title: "Laudo NR-13: vasos de pressão, caldeiras e compressores", summary: "Inspeção, prontuário e PLH para empresas de inspeção.", waName: "laudo NR-13" },
   { path: "/laudo-nr-12", short: "Máquinas NR-12", title: "Laudo NR-12: segurança em máquinas", summary: "Inventário, análise de risco e laudo de conformidade ou adequação.", waName: "laudo NR-12" },
   { path: "/icamento-nr-11", short: "Içamento e altura", title: "Laudo de içamento NR-11 e plano de rigging", summary: "Munck, guindastes, pontes rolantes, rigging e linha de vida NR-35.", waName: "laudo de içamento NR-11" },
   { path: "/responsavel-tecnico", short: "RT, licitações e perícias", title: "Responsável técnico no CREA", summary: "RT da sua empresa, apoio em licitações e perícias técnicas.", waName: "responsável técnico no CREA" },
@@ -27,7 +27,7 @@ export const SERVICES: Service[] = [
 export const SUBSERVICES: Service[] = [
   { path: "/qualidade-do-ar", parent: "/pmoc", short: "Qualidade do ar interior", title: "Laudo de qualidade do ar interior", summary: "Avaliação do ar em ambientes climatizados, com laboratório parceiro e ART.", waName: "laudo de qualidade do ar" },
   { path: "/projeto-climatizacao-exaustao", parent: "/pmoc", short: "Projeto de climatização e exaustão", title: "Projeto de climatização, ventilação e exaustão", summary: "Carga térmica, dimensionamento, exaustão de cozinhas e renovação de ar.", waName: "projeto de climatização e exaustão" },
-  { path: "/ensaios-nr-13", parent: "/laudo-nr-13", short: "Ensaios e testes NR-13", title: "Ensaios e testes para NR-13", summary: "Teste hidrostático, medição de espessura, ensaios não destrutivos e válvulas.", waName: "ensaios e testes NR-13" },
+  { path: "/plh-nr-13", parent: "/laudo-nr-13", short: "PLH para empresas de inspeção", title: "PLH e responsável técnico para empresas de inspeção NR-13", summary: "Engenheiro PLH para empresas que já fazem inspeções, ensaios e testes com técnicos próprios.", waName: "PLH para inspeções NR-13" },
   { path: "/linha-de-vida-nr-35", parent: "/icamento-nr-11", short: "Linha de vida NR-35", title: "Linha de vida e pontos de ancoragem NR-35", summary: "Projeto, inspeção e laudo de sistemas de ancoragem para trabalho em altura.", waName: "linha de vida NR-35" },
   { path: "/pericias", parent: "/responsavel-tecnico", short: "Perícias e assistência técnica", title: "Perícias e assistência técnica em engenharia", summary: "Laudos para sinistros, seguradoras, disputas contratuais e processos.", waName: "perícia técnica" },
   { path: "/projeto-maquinas-dispositivos", parent: "/projetos-mecanicos", short: "Máquinas e dispositivos", title: "Projeto de máquinas e dispositivos", summary: "Máquinas especiais, dispositivos de fabricação e adequações, com memorial de cálculo.", waName: "projeto de máquina ou dispositivo" },

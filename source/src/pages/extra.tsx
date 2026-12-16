@@ -48,19 +48,19 @@ export function ProjetoClimatizacao() {
     ]} />;
 }
 
-export function EnsaiosNr13() {
-  return <ServicePage path="/ensaios-nr-13"
-    metaTitle="Ensaios e testes NR-13: hidrostático, espessura e END | Ricap"
-    metaDescription="Teste hidrostático, medição de espessura por ultrassom, ensaios não destrutivos e calibração de válvulas de segurança para inspeção NR-13."
+export function PlhNr13() {
+  return <ServicePage path="/plh-nr-13"
+    metaTitle="PLH e responsável técnico para empresas de inspeção NR-13 | Ricap"
+    metaDescription="Engenheiro PLH e RT no CREA para empresas que executam inspeções, ensaios não destrutivos, testes hidrostáticos e manutenção de compressores com técnicos próprios."
     intro={<>
-      <p>Uma inspeção NR-13 bem feita depende de dados. Conforme o equipamento e o tipo de inspeção, podem ser necessários ensaios e testes para avaliar a integridade e definir a pressão máxima de trabalho com segurança.</p>
-      <p>A Ricap planeja e acompanha os ensaios, com equipe própria ou parceira, e integra os resultados ao relatório e ao prontuário.</p>
+      <p>Pela NR-13, a inspeção de segurança é executada sob a responsabilidade técnica de um Profissional Legalmente Habilitado (PLH), que define os exames e testes necessários. Muitas empresas têm técnicos qualificados e equipamentos de ensaio, mas não têm engenheiro no quadro.</p>
+      <p>A Ricap atua como PLH e responsável técnico da sua empresa: sua equipe executa em campo e a Ricap define os critérios, analisa os resultados, assina relatórios e prontuários e emite a ART.</p>
     </>}
-    items={["Teste hidrostático", "Medição de espessura por ultrassom", "Ensaios não destrutivos (visual, líquido penetrante, partículas magnéticas)", "Calibração e teste de válvulas de segurança", "Reconstituição de prontuário a partir de medições"]}
+    items={["Responsabilidade técnica da sua empresa no CREA", "Plano de inspeção e definição dos exames por equipamento", "Análise dos resultados de ensaios, medição de espessura e testes", "Cálculo de PMTA e definição da próxima inspeção", "Revisão e assinatura de relatórios e prontuários", "Procedimentos e modelos de relatório padronizados"]}
     faq={[
-      { q: "Todo vaso precisa de teste hidrostático?", a: "Não necessariamente. A necessidade depende da norma, do histórico e da avaliação do profissional habilitado." },
-      { q: "Vocês calibram a válvula de segurança?", a: "Coordenamos a calibração com bancada certificada e registramos no prontuário." },
-      { q: "Precisa parar o equipamento?", a: "Para alguns ensaios, sim. Planejamos para coincidir com paradas programadas." },
+      { q: "A Ricap executa os ensaios?", a: "Não. Os ensaios e testes são executados pela equipe técnica da sua empresa, qualificada para cada método. A Ricap atua como engenheiro PLH e responsável técnico." },
+      { q: "O engenheiro precisa ir a todas as inspeções?", a: "A participação em campo é definida pelo PLH caso a caso, conforme o equipamento, o risco e o tipo de inspeção, e fica combinada em contrato." },
+      { q: "Para que tipo de empresa é?", a: "Empresas de inspeção e ensaios não destrutivos, manutenção de compressores e caldeiras, e assistências técnicas que atendem equipamentos da NR-13." },
     ]} />;
 }
 

@@ -142,10 +142,10 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
     steps: [{ t: "Levantamento", d: "Ambientes, ocupação, cargas internas e uso." }, { t: "Carga térmica", d: "Cálculo e definição do sistema mais adequado." }, { t: "Projeto", d: "Plantas, dutos, exaustão e especificações." }, { t: "ART", d: "Entrega com ART e apoio ao instalador." }],
     deliverables: ["Memorial de carga térmica", "Plantas de climatização e dutos", "Projeto de exaustão (quando houver)", "Especificação de equipamentos e ART"],
   },
-  "/ensaios-nr-13": {
-    benefits: ["Inspeção NR-13 completa, sem depender de vários fornecedores", "Dados de espessura e integridade para calcular a vida útil", "Válvulas de segurança calibradas e documentadas", "Prontuário reconstituído com base em medições"],
-    steps: [{ t: "Plano", d: "Definição dos ensaios conforme o equipamento e a inspeção." }, { t: "Execução", d: "Ensaios em campo com equipe própria ou parceira." }, { t: "Avaliação", d: "Resultados analisados pelo engenheiro responsável." }, { t: "Registro", d: "Relatório integrado ao prontuário, com ART." }],
-    deliverables: ["Relatório dos ensaios realizados", "Mapa de medição de espessura", "Certificados das válvulas, quando aplicável", "ART"],
+  "/plh-nr-13": {
+    benefits: ["Sua equipe técnica continua executando, com a assinatura que o cliente exige", "Relatórios e prontuários com ART e responsabilidade de engenheiro", "Empresa regular no CREA para atender indústrias e licitações", "Procedimentos e modelos padronizados, sem retrabalho"],
+    steps: [{ t: "Diagnóstico", d: "Serviços, métodos, equipe e equipamentos da sua empresa." }, { t: "Procedimentos", d: "Plano de inspeção, critérios e modelos de relatório." }, { t: "Análise", d: "Avaliação dos resultados enviados pela sua equipe de campo." }, { t: "Assinatura e ART", d: "Relatório, prontuário e ART emitidos pelo PLH." }],
+    deliverables: ["RT da sua empresa registrada no CREA", "Relatórios de inspeção revisados e assinados", "Prontuários e PMTA calculados", "ART de cada serviço"],
   },
   "/linha-de-vida-nr-35": {
     benefits: ["Trabalho em altura com sistema de proteção adequado", "Atende fiscalização, contratantes e seguradoras", "Projeto compatível com a estrutura existente", "Inspeções periódicas documentadas"],
@@ -193,7 +193,7 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/projetos-mecanicos": ["Máquina, dispositivo ou instalação nova", "Reforma, ampliação ou mudança de layout", "Exigência de ART em contrato, licitação ou aprovação"],
   "/qualidade-do-ar": ["Exigência da vigilância sanitária ou de contrato", "Queixas de ocupantes sobre o ar ou odores", "Clínicas, escolas, escritórios e ambientes com muita ocupação"],
   "/projeto-climatizacao-exaustao": ["Obra nova, reforma ou mudança de uso do ambiente", "Equipamentos que não dão conta do calor", "Cozinha profissional que precisa de exaustão"],
-  "/ensaios-nr-13": ["Inspeção periódica de vaso de pressão ou caldeira", "Equipamento sem prontuário ou com corrosão", "Válvulas de segurança sem calibração recente"],
+  "/plh-nr-13": ["Empresa de inspeção, END ou manutenção de compressores sem engenheiro no quadro", "Cliente exigindo relatório assinado por PLH e ART", "Notificação do CREA por falta de responsável técnico"],
   "/linha-de-vida-nr-35": ["Trabalho em telhados, coberturas, fachadas ou plataformas", "Exigência de contratante, seguradora ou fiscalização", "Sistema instalado sem projeto ou com inspeção vencida"],
   "/pericias": ["Quebra, acidente ou sinistro com equipamento", "Disputa sobre serviço, fornecimento ou garantia", "Processo judicial que precisa de assistente técnico"],
   "/projeto-maquinas-dispositivos": ["Processo manual que precisa ser automatizado", "Dispositivo de fixação, montagem ou teste", "Máquina que precisa de adequação ou melhoria"],
