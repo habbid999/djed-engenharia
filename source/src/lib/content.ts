@@ -1,4 +1,4 @@
-import type { ServiceSlug } from "./site";
+import { areaOf, type ServiceSlug } from "./site";
 
 export interface ServiceExtra {
   benefits: string[];
@@ -127,6 +127,51 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
       "Apoio nas exigências de aprovação",
     ],
   },
+  "/projetos-mecanicos": {
+    benefits: ["Um parceiro só para máquinas, utilidades, climatização e estruturas", "Memorial de cálculo e ART em todos os projetos", "Desenhos prontos para fabricação, montagem e aprovação", "Atendimento pontual ou contínuo para a sua engenharia"],
+    steps: [{ t: "Briefing", d: "Necessidade, normas, interfaces e prazos." }, { t: "Levantamento", d: "Visita, medições ou dados existentes." }, { t: "Projeto", d: "Cálculos, modelos e desenhos de detalhamento." }, { t: "ART e suporte", d: "Entrega com ART e apoio na fabricação e montagem." }],
+    deliverables: ["Desenhos em PDF e arquivos editáveis", "Memorial de cálculo e descritivo", "Lista de materiais", "ART registrada no CREA"],
+  },
+  "/qualidade-do-ar": {
+    benefits: ["Comprova a qualidade do ar para vigilância sanitária e clientes", "Complementa o PMOC com dados medidos", "Identifica problemas de renovação de ar e contaminação", "Documento valorizado em clínicas, escolas e escritórios"],
+    steps: [{ t: "Plano de amostragem", d: "Definição dos pontos internos e externos conforme a área." }, { t: "Coleta", d: "Medições e coleta de amostras com laboratório parceiro." }, { t: "Análise", d: "Resultados comparados com os parâmetros de referência." }, { t: "Laudo e ART", d: "Conclusões e recomendações de correção." }],
+    deliverables: ["Laudo de qualidade do ar interior", "Resultados por ponto de coleta", "Recomendações de correção", "ART do laudo"],
+  },
+  "/projeto-climatizacao-exaustao": {
+    benefits: ["Equipamentos bem dimensionados, sem sobra nem falta", "Menor consumo de energia", "Renovação de ar adequada à ocupação", "Projeto pronto para aprovação e execução"],
+    steps: [{ t: "Levantamento", d: "Ambientes, ocupação, cargas internas e uso." }, { t: "Carga térmica", d: "Cálculo e definição do sistema mais adequado." }, { t: "Projeto", d: "Plantas, dutos, exaustão e especificações." }, { t: "ART", d: "Entrega com ART e apoio ao instalador." }],
+    deliverables: ["Memorial de carga térmica", "Plantas de climatização e dutos", "Projeto de exaustão (quando houver)", "Especificação de equipamentos e ART"],
+  },
+  "/ensaios-nr-13": {
+    benefits: ["Inspeção NR-13 completa, sem depender de vários fornecedores", "Dados de espessura e integridade para calcular a vida útil", "Válvulas de segurança calibradas e documentadas", "Prontuário reconstituído com base em medições"],
+    steps: [{ t: "Plano", d: "Definição dos ensaios conforme o equipamento e a inspeção." }, { t: "Execução", d: "Ensaios em campo com equipe própria ou parceira." }, { t: "Avaliação", d: "Resultados analisados pelo engenheiro responsável." }, { t: "Registro", d: "Relatório integrado ao prontuário, com ART." }],
+    deliverables: ["Relatório dos ensaios realizados", "Mapa de medição de espessura", "Certificados das válvulas, quando aplicável", "ART"],
+  },
+  "/linha-de-vida-nr-35": {
+    benefits: ["Trabalho em altura com sistema de proteção adequado", "Atende fiscalização, contratantes e seguradoras", "Projeto compatível com a estrutura existente", "Inspeções periódicas documentadas"],
+    steps: [{ t: "Avaliação", d: "Estrutura, tarefas em altura e número de usuários." }, { t: "Projeto", d: "Traçado, pontos de ancoragem e cálculos." }, { t: "Acompanhamento", d: "Apoio na instalação e nos testes." }, { t: "Laudo e ART", d: "Liberação do sistema e prazo da próxima inspeção." }],
+    deliverables: ["Projeto da linha de vida e ancoragens", "Memorial de cálculo", "Laudo de inspeção", "ART"],
+  },
+  "/pericias": {
+    benefits: ["Parecer técnico independente e fundamentado", "Apoio em sinistros, garantias e disputas", "Linguagem clara para advogados, seguradoras e juízes", "Engenheiro com experiência em equipamentos e processos"],
+    steps: [{ t: "Entendimento", d: "Contexto, documentos e perguntas a responder." }, { t: "Vistoria", d: "Inspeção do equipamento, instalação ou local." }, { t: "Análise", d: "Causas prováveis, normas e evidências." }, { t: "Laudo", d: "Laudo pericial ou parecer técnico com ART." }],
+    deliverables: ["Laudo pericial ou parecer técnico", "Registro fotográfico e evidências", "Respostas aos quesitos, quando houver", "ART"],
+  },
+  "/projeto-maquinas-dispositivos": {
+    benefits: ["Máquina feita para o seu processo", "Mais produtividade e menos retrabalho", "Segurança já prevista no projeto (NR-12)", "Documentação para fabricar e manter"],
+    steps: [{ t: "Requisitos", d: "Processo, produção, espaço e restrições." }, { t: "Concepção", d: "Soluções e escolha da melhor alternativa." }, { t: "Detalhamento", d: "Modelo 3D, cálculos e desenhos de fabricação." }, { t: "ART e suporte", d: "Entrega com ART e apoio na fabricação." }],
+    deliverables: ["Modelo 3D e desenhos de fabricação", "Memorial de cálculo", "Lista de materiais e componentes", "ART"],
+  },
+  "/redes-ar-comprimido-utilidades": {
+    benefits: ["Menos perda de pressão e vazamentos", "Economia de energia no compressor", "Rede preparada para ampliações", "Documentação para manutenção e NR-13"],
+    steps: [{ t: "Levantamento", d: "Pontos de consumo, demanda e rede existente." }, { t: "Dimensionamento", d: "Diâmetros, materiais e equipamentos." }, { t: "Projeto", d: "Isométricos, plantas e especificações." }, { t: "ART", d: "Entrega com ART e apoio à montagem." }],
+    deliverables: ["Plantas e isométricos da rede", "Memorial de dimensionamento", "Lista de materiais", "ART"],
+  },
+  "/modelagem-3d-as-built": {
+    benefits: ["Desenhos fiéis ao que existe hoje", "Base confiável para reformas e ampliações", "Reposição de peças sem desenho original", "Arquivos prontos para fabricação"],
+    steps: [{ t: "Levantamento", d: "Medições em campo e registro fotográfico." }, { t: "Modelagem", d: "Modelo 3D da peça, equipamento ou instalação." }, { t: "Desenhos", d: "Detalhamento 2D para fabricação ou documentação." }, { t: "Entrega", d: "Arquivos nativos, PDF e ART quando aplicável." }],
+    deliverables: ["Modelo 3D (STEP e nativo)", "Desenhos 2D detalhados", "Relatório de levantamento", "ART, quando aplicável"],
+  },
 };
 
 export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
@@ -145,17 +190,29 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/icamento-nr-11": ["Munck, guindaste, ponte rolante, talha, plataforma ou empilhadeira", "Obra ou indústria exigindo laudo antes de liberar o equipamento", "Operação de içamento crítica que precisa de plano de rigging"],
   "/responsavel-tecnico": ["Empresa que executa serviços técnicos e precisa de registro no CREA", "Troca de RT ou notificação por falta de responsável", "Participação em licitações que exigem RT e atestados"],
   "/projetos-art": ["Aprovação no Corpo de Bombeiros ou na prefeitura", "Estrutura, cobertura, mezanino, gás ou GNV sem ART", "Máquina ou dispositivo sob medida que precisa de cálculo"],
+  "/projetos-mecanicos": ["Máquina, dispositivo ou instalação nova", "Reforma, ampliação ou mudança de layout", "Exigência de ART em contrato, licitação ou aprovação"],
+  "/qualidade-do-ar": ["Exigência da vigilância sanitária ou de contrato", "Queixas de ocupantes sobre o ar ou odores", "Clínicas, escolas, escritórios e ambientes com muita ocupação"],
+  "/projeto-climatizacao-exaustao": ["Obra nova, reforma ou mudança de uso do ambiente", "Equipamentos que não dão conta do calor", "Cozinha profissional que precisa de exaustão"],
+  "/ensaios-nr-13": ["Inspeção periódica de vaso de pressão ou caldeira", "Equipamento sem prontuário ou com corrosão", "Válvulas de segurança sem calibração recente"],
+  "/linha-de-vida-nr-35": ["Trabalho em telhados, coberturas, fachadas ou plataformas", "Exigência de contratante, seguradora ou fiscalização", "Sistema instalado sem projeto ou com inspeção vencida"],
+  "/pericias": ["Quebra, acidente ou sinistro com equipamento", "Disputa sobre serviço, fornecimento ou garantia", "Processo judicial que precisa de assistente técnico"],
+  "/projeto-maquinas-dispositivos": ["Processo manual que precisa ser automatizado", "Dispositivo de fixação, montagem ou teste", "Máquina que precisa de adequação ou melhoria"],
+  "/redes-ar-comprimido-utilidades": ["Instalação nova ou ampliação da fábrica", "Queda de pressão ou consumo alto de energia", "Rede antiga sem projeto ou documentação"],
+  "/modelagem-3d-as-built": ["Instalação sem desenhos atualizados", "Peça de reposição sem desenho original", "Reforma ou ampliação que precisa de base precisa"],
 };
 
 // Fotos do Unsplash (licença gratuita, uso comercial permitido), carregadas direto do CDN.
 const U = (id: string, w = 1400) => `https://images.unsplash.com/${id}?fm=jpg&q=70&w=${w}&auto=format&fit=crop`;
 // Fotos editadas e hospedadas no próprio site (public/img).
 const local = (name: string, w = 1600) => `${import.meta.env.BASE_URL}img/${name}-${w <= 800 ? 800 : w <= 1600 ? 1600 : 2400}.jpg`;
-export const PHOTOS: Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }> = {
+export const PHOTOS = {
   "/pmoc": { src: (w) => U("photo-1792799881226-e841c0f9c125", w), alt: "Técnico fazendo manutenção em unidade de ar-condicionado", credit: "Joel Muniz" },
   "/laudo-nr-13": { src: (w) => U("photo-1787939060968-2a385b670fa1", w), alt: "Compressor de ar industrial com manômetro", credit: "Bambang Prasetyo" },
   "/laudo-nr-12": { src: (w) => U("photo-1637296001304-4a098990b084", w), alt: "Máquina industrial em galpão", credit: "Jonathan Cooper" },
   "/icamento-nr-11": { src: (w) => U("photo-1751054554594-85de2fe63e6b", w), alt: "Guindaste içando painel de concreto em obra", credit: "John Kakuk" },
   "/responsavel-tecnico": { src: (w) => local("responsavel-tecnico", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions (editada)" },
-  "/projetos-art": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
-};
+  "/projetos-mecanicos": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
+} as Partial<Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }>>;
+
+/** Foto do serviço; serviços sem foto própria usam a da área. */
+export const photoFor = (p: ServiceSlug) => PHOTOS[p] ?? PHOTOS[areaOf(p)]!;

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { SERVICE_EXTRA, WHEN } from "@/lib/content";
-import type { Service } from "@/lib/site";
+import { childrenOf, type AreaSlug, type Service } from "@/lib/site";
 import { btn } from "@/lib/ui";
 import { DIAGRAMS } from "./Diagrams";
 import { ServicePhoto } from "./Photo";
@@ -12,6 +12,7 @@ export function ServiceModal({ service, onClose }: { service: Service; onClose: 
   const ref = useRef<HTMLDivElement>(null);
   const extra = SERVICE_EXTRA[service.path];
   const Diagram = DIAGRAMS[service.path];
+  const kids = childrenOf(service.path as AreaSlug);
   useEffect(() => {
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -33,6 +34,17 @@ export function ServiceModal({ service, onClose }: { service: Service; onClose: 
           </h2>
         </div>
         <div className="space-y-12 px-6 py-8 sm:px-10 sm:py-10">
+          {kids.length > 0 && (
+            <div>
+              <h3 className="font-display text-xl text-navy"><span className="font-light">Serviços</span> <span className="font-extrabold">desta área</span></h3>
+              <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
+                <li className="border-b border-navy/10"><Link to={service.path} onClick={onClose} className="group flex items-center justify-between gap-4 py-4"><span><span className="block font-semibold text-navy">{service.title.split(":")[0]}</span><span className="block text-sm text-muted-foreground">{service.summary}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-navy transition group-hover:translate-x-1" /></Link></li>
+                {kids.map((k) => (
+                  <li key={k.path} className="border-b border-navy/10"><Link to={k.path} onClick={onClose} className="group flex items-center justify-between gap-4 py-4"><span><span className="block font-semibold text-navy">{k.short}</span><span className="block text-sm text-muted-foreground">{k.summary}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-navy transition group-hover:translate-x-1" /></Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="grid gap-10 md:grid-cols-2">
             <div>
               <h3 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">exigido</span></h3>

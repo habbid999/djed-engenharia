@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, MessageCircle } from "lucide-react";
 import { useCallback, useRef, useState, type ReactNode } from "react";
-import { CITIES, SERVICES, waLink, type Service, type ServiceSlug } from "@/lib/site";
+import { CITIES, findService, SERVICES, waLink, type Service, type ServiceSlug } from "@/lib/site";
 import { SECTORS } from "@/lib/content";
 import { btn } from "@/lib/ui";
 import { ServicePhoto } from "./Photo";
@@ -28,7 +28,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
   return <div className={`mx-auto max-w-[90rem] px-5 md:px-10 ${className}`}>{children}</div>;
 }
 
-export function ServiceGrid({ exclude, light = "Serviços em", bold = "destaque" }: { exclude?: ServiceSlug; light?: string; bold?: string }) {
+export function ServiceGrid({ exclude, light = "Áreas de", bold = "atuação" }: { exclude?: ServiceSlug; light?: string; bold?: string }) {
   const list = SERVICES.filter((s) => s.path !== exclude);
   const [open, setOpen] = useState<Service | null>(null);
   const close = useCallback(() => setOpen(null), []);
@@ -54,7 +54,7 @@ export function ServiceGrid({ exclude, light = "Serviços em", bold = "destaque"
             <p className="mt-2 text-sm leading-relaxed text-navy/80">{s.summary}</p>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
               <button type="button" onClick={() => setOpen(s)} className="text-sm font-semibold text-navy underline-offset-4 hover:underline">Ver como funciona</button>
-              <Link to={s.path} className="text-sm text-steel underline-offset-4 hover:underline">Página do serviço</Link>
+              <Link to={s.path} className="text-sm text-steel underline-offset-4 hover:underline">Ver página</Link>
             </div>
           </article>
         ))}
@@ -84,7 +84,7 @@ export function Sectors() {
             <a href={`${base}orcamento`} className={`${btn.primary} mt-8`}>Solicitar orçamento</a>
           </div>
           <ul className="divide-y divide-navy/15 border-y border-navy/15">
-            {sec.services.map((p) => { const s = SERVICES.find((x) => x.path === p)!; return (
+            {sec.services.map((p) => { const s = findService(p)!; return (
               <li key={p}>
                 <Link to={p} className="group flex items-center justify-between gap-4 py-5">
                   <span><span className="block font-display text-xl font-extrabold text-navy">{s.short}</span><span className="mt-1 block text-muted-foreground">{s.summary}</span></span>

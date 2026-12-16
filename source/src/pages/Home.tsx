@@ -26,7 +26,7 @@ export function Home() {
       <section id="servicos" className="scroll-mt-20 py-20 md:py-28">
         <Container>
           <ServiceGrid />
-          <p className="mt-8 max-w-2xl text-muted-foreground">Toque em um serviço para ver quando ele é exigido, o que você recebe e o esquema técnico.</p>
+          <p className="mt-8 max-w-2xl text-muted-foreground">Toque em uma área para ver todos os serviços, quando são exigidos e o que você recebe.</p>
         </Container>
       </section>
 

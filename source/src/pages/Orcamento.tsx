@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, ClipboardList, MessageCircle, Paperclip, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Sections";
-import { SERVICES, waLink } from "@/lib/site";
+import { childrenOf, SERVICES, waLink, type AreaSlug } from "@/lib/site";
 import { usePageHead } from "@/lib/head";
 
 const FORM_ENDPOINT = "https://formsubmit.co/eng.guilhermedelucena@outlook.com";
@@ -78,7 +78,7 @@ export function Orcamento() {
                   <label htmlFor="o-svc" className={label}>Serviço *</label>
                   <select id="o-svc" name="servico" value={servico} onChange={(e) => setServico(e.target.value)} className={input}>
                     <option value="">Selecione</option>
-                    {SERVICES.map((s) => <option key={s.path}>{s.short}</option>)}
+                    {SERVICES.map((a) => (<optgroup key={a.path} label={a.short}><option>{a.short}</option>{childrenOf(a.path as AreaSlug).map((k) => <option key={k.path}>{k.short}</option>)}</optgroup>))}
                     <option>Outro / não sei</option>
                   </select>{msg("servico")}
                 </div>

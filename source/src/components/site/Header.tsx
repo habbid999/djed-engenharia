@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LogoMark, Logo, Wordmark } from "./Logo";
-import { SERVICES, waLink } from "@/lib/site";
+import { childrenOf, SERVICES, waLink, type AreaSlug } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
 
@@ -46,12 +46,17 @@ export function Header() {
             <button onClick={close} aria-label="Fechar menu" className="rounded-full p-2 text-navy hover:bg-card"><X className="h-6 w-6" /></button>
           </div>
           <p className="mt-10 text-sm text-muted-foreground">Serviços</p>
-          <ul className="mt-3">
+          <ul className="mt-2">
             {SERVICES.map((s) => (
-              <li key={s.path}>
-                <Link to={s.path} onClick={close} className="group flex items-center justify-between border-b border-border py-3.5 font-display text-xl font-light text-navy hover:font-semibold">
+              <li key={s.path} className="border-b border-border py-3">
+                <Link to={s.path} onClick={close} className="group flex items-center justify-between font-display text-xl font-semibold text-navy">
                   {s.short}<ArrowRight className="h-5 w-5 opacity-0 transition group-hover:opacity-100" />
                 </Link>
+                {childrenOf(s.path as AreaSlug).length > 0 && (
+                  <ul className="mt-1.5 space-y-1 pl-0.5">
+                    {childrenOf(s.path as AreaSlug).map((k) => <li key={k.path}><Link to={k.path} onClick={close} className="text-sm text-muted-foreground hover:text-navy">{k.short}</Link></li>)}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>

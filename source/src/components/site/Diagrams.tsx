@@ -1,6 +1,6 @@
 import type React from "react";
 import type { ReactNode } from "react";
-import type { ServiceSlug } from "@/lib/site";
+import { areaOf, type AreaSlug, type ServiceSlug } from "@/lib/site";
 
 // Esquemas em estilo de prancha técnica: linhas finas, cotas, balões numerados e legenda.
 const BG = "#0E2236", LN = "#9DC1DD", DIM = "#4F7597", AC = "#E08A1E", TX = "#C9DCEB";
@@ -194,7 +194,9 @@ function Projetos() {
   );
 }
 
-export const DIAGRAMS: Record<ServiceSlug, () => React.JSX.Element> = {
+const BY_AREA: Record<AreaSlug, () => React.JSX.Element> = {
   "/pmoc": Pmoc, "/laudo-nr-13": Nr13, "/laudo-nr-12": Nr12,
-  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/projetos-art": Projetos,
+  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/projetos-mecanicos": Projetos,
 };
+/** Esquema do serviço (usa o da área quando o serviço não tem um próprio). */
+export const DIAGRAMS = new Proxy({} as Record<ServiceSlug, () => React.JSX.Element>, { get: (_t, k: string) => BY_AREA[areaOf(k as ServiceSlug)] });

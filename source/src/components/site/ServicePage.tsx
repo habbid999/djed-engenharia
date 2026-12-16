@@ -1,7 +1,7 @@
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { SERVICES, type ServiceSlug } from "@/lib/site";
+import { areaOf, childrenOf, findService, SERVICES, type ServiceSlug } from "@/lib/site";
 import { SERVICE_EXTRA, WHEN } from "@/lib/content";
 import { usePageHead } from "@/lib/head";
 import { btn } from "@/lib/ui";
@@ -17,7 +17,12 @@ export interface ServicePageProps {
 }
 
 export function ServicePage({ path, metaTitle, metaDescription, intro, items, faq }: ServicePageProps) {
-  const s = SERVICES.find((x) => x.path === path)!;
+  const s = findService(path)!;
+  const area = areaOf(path);
+  const kids = childrenOf(area);
+  const isArea = area === path;
+  const areaSvc = findService(area)!;
+  const showDiagram = isArea || ["/qualidade-do-ar", "/projeto-climatizacao-exaustao", "/ensaios-nr-13", "/projetos-art"].includes(path);
   usePageHead(path, metaTitle ?? s.title, metaDescription ?? s.summary);
   const msg = `Olá! Quero um orçamento de ${s.waName}.`;
   const extra = SERVICE_EXTRA[path];
@@ -30,7 +35,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
         <ServicePhoto path={path} w={2000} eager className="h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/50 to-transparent" />
         <Container className="absolute inset-x-0 bottom-12 md:bottom-16">
-          <nav aria-label="Trilha" className="text-sm text-white/70"><Link to="/" className="hover:text-white">Início</Link> <span className="mx-1.5">/</span> Serviços</nav>
+          <nav aria-label="Trilha" className="text-sm text-white/70"><Link to="/" className="hover:text-white">Início</Link> <span className="mx-1.5">/</span> {isArea ? "Serviços" : <Link to={area} className="hover:text-white">{areaSvc.short}</Link>}</nav>
           <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-white md:text-6xl">
             <span className="font-extrabold">{head}</span>{rest.length > 0 && <span className="font-light">:{rest.join(":")}</span>}
           </h1>
@@ -50,6 +55,27 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
           </div>
         </Container>
       </section>
+
+      {kids.length > 0 && (
+        <section className="border-t border-navy/10 py-20 md:py-24">
+          <Container>
+            <Title light={isArea ? "Serviços" : "Também em"} bold={isArea ? "desta área" : areaSvc.short} />
+            <ul className="mt-10 grid gap-x-12 md:grid-cols-2">
+              {[...(isArea ? [] : [areaSvc]), ...kids.filter((k) => k.path !== path)].map((k) => (
+                <li key={k.path} className="border-b border-navy/15">
+                  <Link to={k.path} className="group flex items-start justify-between gap-6 py-6">
+                    <span>
+                      <span className="block font-display text-2xl font-extrabold text-navy">{k.short}</span>
+                      <span className="mt-1 block text-muted-foreground">{k.summary}</span>
+                    </span>
+                    <ArrowRight className="mt-2 h-5 w-5 shrink-0 text-navy transition group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
 
       <section className="bg-[#EDEBE6] py-20 md:py-24">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -71,14 +97,14 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
       </section>
 
       <section className="py-20 md:py-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-          <figure>
+        <Container className={showDiagram ? "grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20" : ""}>
+          {showDiagram && <figure>
             <div className="overflow-hidden rounded-md"><D /></div>
             <figcaption className="mt-2 text-xs text-muted-foreground">Esquema técnico ilustrativo, sem escala.</figcaption>
-          </figure>
+          </figure>}
           <div>
             <Title light="Como é" bold="feito" />
-            <ol className="mt-8 space-y-6">
+            <ol className={showDiagram ? "mt-8 space-y-6" : "mt-10 grid gap-8 md:grid-cols-4"}>
               {extra.steps.map((st, i) => (
                 <li key={st.t} className="grid grid-cols-[56px_1fr] gap-2 border-t border-navy/10 pt-5">
                   <span className="font-display text-3xl font-extralight text-steel">{String(i + 1).padStart(2, "0")}</span>
@@ -104,7 +130,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
         </Container>
       </section>
 
-      <section className="py-20 md:py-24"><Container><ServiceGrid exclude={path} light="Outros" bold="serviços" /></Container></section>
+      <section className="py-20 md:py-24"><Container><ServiceGrid exclude={area} light="Outras" bold="áreas" /></Container></section>
       <div className="bg-[#EDEBE6]"><Cities /></div>
       <FinalCta message={msg} />
     </>
