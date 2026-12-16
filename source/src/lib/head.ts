@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-export const SITE_URL = "";
+export const SITE_URL = "https://habbid999.github.io/djed-engenharia";
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
   if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }

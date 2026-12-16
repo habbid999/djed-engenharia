@@ -6,11 +6,11 @@ import { DIAGRAMS } from "@/components/site/Diagrams";
 import { GUIDES } from "@/components/site/Guide";
 import { usePageHead } from "@/lib/head";
 import { btn } from "@/lib/ui";
-import { waLink } from "@/lib/site";
+import { waLink, waAttrs, HAS_WA } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
 const steps = [
-  { t: "Contato", d: "Você conta a necessidade pelo WhatsApp ou formulário e recebe a proposta." },
+  { t: "Contato", d: "Você conta a necessidade pelo formulário e recebe a proposta." },
   { t: "Levantamento", d: "Visita técnica ou envio dos dados do equipamento, instalação ou edificação." },
   { t: "Entrega com ART", d: "Laudo, plano ou projeto assinado, com ART registrada no CREA." },
 ];
@@ -44,7 +44,7 @@ export function Home() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href={waLink("Olá! Tenho uma empresa de climatização/manutenção e quero a Ricap como engenharia parceira.")} target="_blank" rel="noopener noreferrer" className={btn.primary}>Quero uma engenharia parceira</a>
+              <a href={waLink("Olá! Tenho uma empresa de climatização/manutenção e quero a Ricap como engenharia parceira.")} {...waAttrs} className={btn.primary}>Quero uma engenharia parceira</a>
               <a href={`${base}responsavel-tecnico`} className={btn.outline}>Sobre RT</a>
             </div>
           </div>

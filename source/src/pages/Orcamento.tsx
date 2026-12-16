@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, ClipboardList, MessageCircle, Paperclip, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Sections";
-import { childrenOf, SERVICES, waLink, type AreaSlug } from "@/lib/site";
+import { childrenOf, SERVICES, waLink, waAttrs, HAS_WA, type AreaSlug } from "@/lib/site";
 import { usePageHead } from "@/lib/head";
 
 const FORM_ENDPOINT = "https://formsubmit.co/eng.guilhermedelucena@outlook.com";
@@ -40,7 +40,7 @@ export function Orcamento() {
   return (
     <>
       <PageHero crumb="Orçamento" light="Solicite um" bold="orçamento">
-        <p>Conte o que você precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
+        <p>Conte o que você precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui.{HAS_WA && <> Prefere conversar? <a href={waLink()} {...waAttrs} className="font-semibold text-amber underline">Chame no WhatsApp</a>.</>}</p>
       </PageHero>
       <section className="pb-20">
         <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">
@@ -48,8 +48,8 @@ export function Orcamento() {
             <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
               <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Pedido recebido!</h2>
-              <p className="mt-2 text-muted-foreground">Respondemos pelo WhatsApp ou e-mail informado. Se for urgente, chame direto no WhatsApp.</p>
-              <a href={waLink("Olá! Acabei de enviar um pedido de orçamento pelo site.")} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 font-semibold text-white"><MessageCircle className="h-5 w-5" /> Falar no WhatsApp</a>
+              <p className="mt-2 text-muted-foreground">{HAS_WA ? "Respondemos pelo WhatsApp ou e-mail informado. Se for urgente, chame direto no WhatsApp." : "Respondemos em breve pelo contato informado."}</p>
+              {HAS_WA && <a href={waLink("Olá! Acabei de enviar um pedido de orçamento pelo site.")} {...waAttrs} className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 font-semibold text-white"><MessageCircle className="h-5 w-5" /> Falar no WhatsApp</a>}
             </div>
           ) : (
             <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-8">
@@ -64,7 +64,7 @@ export function Orcamento() {
                   <div><label htmlFor="o-emp" className={label}>Empresa</label><input id="o-emp" name="empresa" autoComplete="organization" className={input} /></div>
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div><label htmlFor="o-wa" className={label}>WhatsApp *</label><input id="o-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(84) 99999-9999" className={input} />{msg("whatsapp")}</div>
+                  <div><label htmlFor="o-wa" className={label}>WhatsApp *</label><input id="o-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(11) 99999-9999" className={input} />{msg("whatsapp")}</div>
                   <div><label htmlFor="o-em" className={label}>E-mail *</label><input id="o-em" name="email" type="email" autoComplete="email" className={input} />{msg("email")}</div>
                 </div>
                 <div className="grid grid-cols-[1fr_96px] gap-4">

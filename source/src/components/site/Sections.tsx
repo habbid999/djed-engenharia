@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, MessageCircle } from "lucide-react";
 import { useCallback, useRef, useState, type ReactNode } from "react";
-import { CITIES, findService, SERVICES, waLink, type Service, type ServiceSlug } from "@/lib/site";
+import { CITIES, findService, SERVICES, waLink, waAttrs, HAS_WA, type Service, type ServiceSlug } from "@/lib/site";
 import { SECTORS } from "@/lib/content";
 import { btn } from "@/lib/ui";
 import { ServicePhoto } from "./Photo";
@@ -12,8 +12,8 @@ const base = import.meta.env.BASE_URL;
 
 export function WaButton({ message, children = "Falar no WhatsApp", variant = "primary" }: { message?: string | undefined; children?: ReactNode; variant?: keyof typeof btn }) {
   return (
-    <a href={waLink(message)} target="_blank" rel="noopener noreferrer" className={btn[variant]}>
-      <MessageCircle className="h-5 w-5" /> {children}
+    <a href={waLink(message)} {...waAttrs} className={btn[variant]}>
+      {HAS_WA ? <><MessageCircle className="h-5 w-5" /> {children}</> : children === "Falar no WhatsApp" ? "Solicitar orçamento" : children}
     </a>
   );
 }
@@ -105,7 +105,7 @@ export function Cities() {
         <div>
           <Title light="Atendemos" bold="10 estados" />
           <p className="mt-5 max-w-sm text-lg text-muted-foreground">Da capital ao interior. Fale com a gente para confirmar prazo e visita técnica na sua cidade.</p>
-          <a href={waLink("Olá! Vocês atendem na minha cidade?")} target="_blank" rel="noopener noreferrer" className={`${btn.outline} mt-8`}>Consultar minha cidade</a>
+          <a href={waLink("Olá! Vocês atendem na minha cidade?")} {...waAttrs} className={`${btn.outline} mt-8`}>Consultar minha cidade</a>
         </div>
         <dl className="grid gap-x-10 sm:grid-cols-2">
           {CITIES.map((c) => (
@@ -125,7 +125,7 @@ export function FinalCta({ message }: { message?: string | undefined }) {
     <section className="border-t border-navy/10 py-20 md:py-28">
       <Container className="text-center">
         <Title light="Fale com um" bold="especialista." className="mx-auto max-w-2xl" />
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">Conte o que você precisa e receba uma proposta. Resposta rápida pelo WhatsApp.</p>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">Conte o que você precisa e receba uma proposta. Resposta rápida.</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <WaButton message={message} />
           <a href={`${base}orcamento`} className={btn.outline}>Orçamento por formulário</a>

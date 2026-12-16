@@ -10,6 +10,7 @@ import { DIAGRAMS } from "./Diagrams";
 import { ServicePhoto } from "./Photo";
 import { Cities, Container, FinalCta, ServiceGrid, WaButton } from "./Sections";
 import { Title } from "./Title";
+import { Analyses } from "./Analyses";
 
 const LABS = ["Unicamp", "CNPEM", "SENAI CIMATEC", "SENAI RN", "TECMETAL"];
 import { Link } from "@tanstack/react-router";
@@ -81,6 +82,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
           </Container>
         </section>
       )}
+      {area === "/pericias" && <Analyses />}
 
       <section className="bg-[#EDEBE6] py-20 md:py-24">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">

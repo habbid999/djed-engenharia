@@ -1,9 +1,13 @@
-export const WHATSAPP_NUMBER = "5584994747898";
-export const WHATSAPP_DISPLAY = "+55 84 99474-7898";
+/** Número do WhatsApp com DDI e DDD, só dígitos (ex.: "5511999999999"). Vazio = botões de WhatsApp ocultos. */
+export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_DISPLAY = "";
+export const HAS_WA = WHATSAPP_NUMBER !== "";
 
+/** Link do WhatsApp; sem número, leva para a página de orçamento. */
 export function waLink(message = "Olá! Quero um orçamento com a Ricap Engenharia.") {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return HAS_WA ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : `${import.meta.env.BASE_URL}orcamento`;
 }
+export const waAttrs = HAS_WA ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 export type AreaSlug = "/pmoc" | "/laudo-nr-13" | "/laudo-nr-12" | "/icamento-nr-11" | "/responsavel-tecnico" | "/pericias" | "/projetos-mecanicos";
 export type SubSlug =

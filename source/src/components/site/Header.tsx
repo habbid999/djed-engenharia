@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, Menu, MessageCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LogoMark, Logo, Wordmark } from "./Logo";
 import { ServicePhoto } from "./Photo";
-import { childrenOf, SERVICES, waLink, type AreaSlug } from "@/lib/site";
+import { childrenOf, SERVICES, waLink, waAttrs, HAS_WA, type AreaSlug } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
 
@@ -80,7 +80,7 @@ export function Header() {
               {[["Orçamento", `${base}orcamento`], ["Guias", `${base}guias`], ["Onde atendemos", `${base}#cobertura`], ["Trabalhe conosco", `${base}trabalhe-conosco`]].map(([t, h]) => (
                 <a key={t} href={h} onClick={close} className="rounded-xl bg-[#EDEBE6] px-4 py-3 text-sm lg:px-3 lg:text-xs 2xl:text-sm font-semibold text-navy transition hover:bg-navy hover:text-white">{t}</a>
               ))}
-              <a href={waLink()} target="_blank" rel="noopener noreferrer" className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-sm font-semibold text-white transition hover:bg-steel"><MessageCircle className="h-4 w-4" /> Falar no WhatsApp</a>
+              <a href={waLink()} {...waAttrs} className="col-span-2 flex items-center justify-center gap-2 rounded-full bg-navy py-3.5 text-sm font-semibold text-white transition hover:bg-steel">{HAS_WA ? <><MessageCircle className="h-4 w-4" /> Falar no WhatsApp</> : "Solicitar orçamento"}</a>
             </div>
           </div>
 

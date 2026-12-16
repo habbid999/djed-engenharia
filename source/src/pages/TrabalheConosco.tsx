@@ -108,7 +108,7 @@ export function TrabalheConosco() {
                   </div>
                   <div>
                     <label htmlFor="t-wa" className={label}>Celular / WhatsApp *</label>
-                    <input id="t-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(84) 99999-9999" autoComplete="tel" className={input} aria-invalid={!!erros["whatsapp"]} />{msg("whatsapp")}
+                    <input id="t-wa" name="whatsapp" type="tel" inputMode="tel" placeholder="(11) 99999-9999" autoComplete="tel" className={input} aria-invalid={!!erros["whatsapp"]} />{msg("whatsapp")}
                   </div>
                 </div>
               </fieldset>

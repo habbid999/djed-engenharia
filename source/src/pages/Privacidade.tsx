@@ -29,7 +29,7 @@ export function Privacidade() {
           <li>Currículos: por até 12 meses, salvo pedido de exclusão antes disso.</li>
         </ul>
         <h2>Seus direitos</h2>
-        <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, ou revogar a autorização dada. Basta enviar o pedido pelo nosso WhatsApp.</p>
+        <p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, ou revogar a autorização dada. Basta enviar o pedido pelos nossos canais de contato.</p>
         <h2>Atualizações</h2>
         <p>Esta política pode ser atualizada. A versão vigente está sempre nesta página. Última atualização: dezembro de 2026.</p>
       </article>
