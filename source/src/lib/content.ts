@@ -180,6 +180,7 @@ export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
   { t: "Comércio e escritórios", d: "Lojas, supermercados, shoppings, escritórios e condomínios com climatização e projetos aprovados.", services: ["/pmoc", "/projetos-art"] },
   { t: "Food service", d: "Restaurantes, padarias e cozinhas industriais: exaustão, gás, máquinas e climatização.", services: ["/laudo-nr-12", "/projetos-art", "/pmoc"] },
   { t: "Construção e locação", d: "Munck, guindastes, plataformas e estruturas metálicas liberados para operar.", services: ["/icamento-nr-11", "/projetos-art"] },
+  { t: "Residências e pequenos negócios", d: "Para a sua casa, loja, restaurante ou consultório: climatização bem dimensionada, gás, coberturas metálicas, food trucks e vistorias, com ART.", services: ["/projeto-climatizacao-exaustao", "/projetos-art", "/pericias", "/icamento-nr-11"] },
   { t: "Empresas de climatização", d: "RT no CREA, PMOC e ARTs dos seus contratos, inclusive licitações, para a sua equipe focar na execução.", services: ["/responsavel-tecnico", "/pmoc"] },
 ];
 

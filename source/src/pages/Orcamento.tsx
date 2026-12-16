@@ -40,7 +40,7 @@ export function Orcamento() {
   return (
     <>
       <PageHero crumb="Orçamento" light="Solicite um" bold="orçamento">
-        <p>Conte o que a sua empresa precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
+        <p>Conte o que você precisa. Se tiver uma lista de equipamentos, fotos ou o edital, anexe aqui. Prefere conversar? <a href={waLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber underline">Chame no WhatsApp</a>.</p>
       </PageHero>
       <section className="pb-20">
         <div className="mx-auto max-w-[90rem] px-5 md:px-10 [&>*]:max-w-3xl">

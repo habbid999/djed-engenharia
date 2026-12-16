@@ -16,7 +16,7 @@ export interface Service { path: ServiceSlug; short: string; title: string; summ
 /** As 6 áreas exibidas na página inicial. */
 export const SERVICES: Service[] = [
   { path: "/pmoc", short: "Climatização e PMOC", title: "PMOC e responsabilidade técnica em climatização", summary: "PMOC com ART, qualidade do ar e projetos de climatização e exaustão.", waName: "PMOC" },
-  { path: "/laudo-nr-13", short: "Vasos de pressão NR-13", title: "Laudo NR-13: vasos de pressão, caldeiras e compressores", summary: "Inspeção, prontuário e PLH para empresas de inspeção.", waName: "laudo NR-13" },
+  { path: "/laudo-nr-13", short: "Vasos de pressão NR-13", title: "Laudo NR-13: vasos de pressão, caldeiras e compressores", summary: "Inspeção, prontuário e laudo com ART.", waName: "laudo NR-13" },
   { path: "/laudo-nr-12", short: "Máquinas NR-12", title: "Laudo NR-12: segurança em máquinas", summary: "Inventário, análise de risco e laudo de conformidade ou adequação.", waName: "laudo NR-12" },
   { path: "/icamento-nr-11", short: "Içamento e altura", title: "Laudo de içamento NR-11 e plano de rigging", summary: "Munck, guindastes, pontes rolantes, rigging e linha de vida NR-35.", waName: "laudo de içamento NR-11" },
   { path: "/responsavel-tecnico", short: "RT, licitações e perícias", title: "Responsável técnico no CREA", summary: "RT da sua empresa, apoio em licitações e perícias técnicas.", waName: "responsável técnico no CREA" },

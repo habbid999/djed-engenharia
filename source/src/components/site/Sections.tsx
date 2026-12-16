@@ -125,7 +125,7 @@ export function FinalCta({ message }: { message?: string | undefined }) {
     <section className="border-t border-navy/10 py-20 md:py-28">
       <Container className="text-center">
         <Title light="Fale com um" bold="especialista." className="mx-auto max-w-2xl" />
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">Conte o que a sua empresa precisa e receba uma proposta. Resposta rápida pelo WhatsApp.</p>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">Conte o que você precisa e receba uma proposta. Resposta rápida pelo WhatsApp.</p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <WaButton message={message} />
           <a href={`${base}orcamento`} className={btn.outline}>Orçamento por formulário</a>

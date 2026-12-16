@@ -4,11 +4,11 @@ import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 
 export function Guias() {
-  usePageHead("/guias", "Guias gratuitos de PMOC e NR-13 | Ricap Engenharia", "Guias e checklists gratuitos para empresas: PMOC do ar-condicionado e NR-13 para compressores e vasos de pressão.");
+  usePageHead("/guias", "Guias gratuitos de PMOC e NR-13 | Ricap Engenharia", "Guias e checklists gratuitos: PMOC do ar-condicionado e NR-13 para compressores e vasos de pressão.");
   return (
     <>
       <PageHero crumb="Guias" light="Guias" bold="gratuitos">
-        <p>Checklists práticos para você conferir a situação da sua empresa antes da fiscalização. Leia online ou baixe em PDF.</p>
+        <p>Checklists práticos para você conferir a situação do seu negócio ou edifício antes da fiscalização. Leia online ou baixe em PDF.</p>
       </PageHero>
       <section className="pb-20"><div className="mx-auto max-w-6xl px-5"><GuideCards /></div></section>
     </>

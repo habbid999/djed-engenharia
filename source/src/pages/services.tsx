@@ -78,7 +78,8 @@ export function Projetos() {
   return <ServicePage path="/projetos-art"
     metaTitle="Projetos e ART: estruturas, gás e incêndio | Ricap Engenharia"
     metaDescription="ART de estruturas metálicas, projetos de GLP, GNV, combate a incêndio para o Corpo de Bombeiros e máquinas sob medida com memorial de cálculo."
-    intro={<p>Projetos e ARTs de obras, instalações e equipamentos, com memorial de cálculo e documentação pronta para cliente, fiscalização, Corpo de Bombeiros e licitações.</p>}
+    intro={<><p>Projetos e ARTs de obras, instalações e equipamentos, com memorial de cálculo e documentação pronta para cliente, fiscalização, Corpo de Bombeiros e licitações.</p>
+      <p>Atendemos também residências e pequenos negócios: cobertura metálica, central de gás, food truck e outras instalações que precisam de ART.</p></>}
     items={["ART e laudo de estruturas metálicas, coberturas e mezaninos", "Projeto e ART de central de GLP e redes de gás", "ART de instalações de GNV", "Projetos de combate a incêndio (hidrantes e sprinklers) para aprovação no Corpo de Bombeiros", "Projeto de máquinas e dispositivos sob medida com memorial de cálculo"]}
     faq={[
       { q: "Quando preciso de ART de cobertura metálica?", a: "Quando o cliente, a fiscalização ou a licitação exigir." },

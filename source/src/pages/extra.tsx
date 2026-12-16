@@ -38,7 +38,7 @@ export function ProjetoClimatizacao() {
     metaDescription="Cálculo de carga térmica, projeto de climatização, dutos, renovação de ar e exaustão de cozinhas profissionais, com ART."
     intro={<>
       <p>Um bom projeto evita aparelho subdimensionado, conta de energia alta e ambientes abafados. Calculamos a carga térmica, definimos o sistema e detalhamos dutos, renovação de ar e exaustão.</p>
-      <p>Atendemos lojas, escritórios, clínicas, restaurantes e indústrias, e também empresas de climatização que precisam de projeto e ART para os seus clientes.</p>
+      <p>Atendemos residências, lojas, escritórios, clínicas, restaurantes e indústrias, e também empresas de climatização que precisam de projeto e ART para os seus clientes.</p>
     </>}
     items={["Cálculo de carga térmica", "Escolha e dimensionamento do sistema (split, VRF, self, chiller)", "Projeto de dutos, difusores e renovação de ar", "Exaustão de cozinhas profissionais e coifas", "Ventilação de áreas técnicas e garagens", "Especificação de equipamentos e ART"]}
     faq={[
@@ -86,9 +86,9 @@ export function Pericias() {
     metaDescription="Laudos periciais e pareceres técnicos para sinistros, seguradoras, garantias, disputas contratuais e processos judiciais."
     intro={<>
       <p>Quando um equipamento quebra, um serviço dá problema ou existe uma disputa, é preciso um parecer técnico claro e bem fundamentado.</p>
-      <p>A Ricap faz vistorias, analisa causas e emite laudos periciais e pareceres, atuando também como assistente técnico em processos.</p>
+      <p>A Ricap faz vistorias, analisa causas e emite laudos periciais e pareceres para empresas e pessoas físicas, atuando também como assistente técnico em processos.</p>
     </>}
-    items={["Análise de falhas e quebras de equipamentos", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
+    items={["Análise de falhas e quebras de equipamentos", "Vistorias para condomínios, comércios e residências", "Laudos para seguradoras e sinistros", "Pareceres sobre serviços, fornecimentos e garantias", "Assistência técnica em processos judiciais", "Vistorias cautelares antes de obras e reformas"]}
     faq={[
       { q: "Vocês atuam como perito do juiz?", a: "Atuamos como assistente técnico de uma das partes e em perícias extrajudiciais. A nomeação de perito judicial depende do juízo." },
       { q: "Em quanto tempo sai o laudo?", a: "Depende da complexidade. Informamos o prazo depois da análise dos documentos." },
