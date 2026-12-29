@@ -40,7 +40,7 @@ export function Footer() {
             <a href={waLink()} {...waAttrs} className="mt-4 inline-flex h-11 items-center rounded-full border-2 border-navy px-5 text-sm font-semibold hover:bg-navy hover:text-white">{HAS_WA ? `WhatsApp ${WHATSAPP_DISPLAY}` : "Solicitar orçamento"}</a>
           </div>
         </div>
-        <div className="border-t border-navy/10 py-6 text-xs text-muted-foreground">© Ricap Engenharia. Esquemas ilustrativos, sem escala.</div>
+        <div className="border-t border-navy/10 py-6 text-xs text-muted-foreground">© {new Date().getFullYear()} Ricap Engenharia. Todos os direitos reservados.</div>
       </div>
     </footer>
   );
