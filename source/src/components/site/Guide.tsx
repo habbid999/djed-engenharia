@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { FinalCta, PageHero, WaButton } from "./Sections";
 import { btn } from "@/lib/ui";
 import { Logo } from "./Logo";
-import { WHATSAPP_DISPLAY } from "@/lib/site";
+import { WHATSAPP_DISPLAY, HAS_WA } from "@/lib/site";
 
 export interface GuideInfo { path: string; title: string; summary: string; wa: string; icon: LucideIcon; tag: string; service?: string }
 
@@ -29,7 +29,7 @@ export function GuideLayout({ path, children }: { path: string; children: ReactN
     <>
       <PageHero crumb="Guias técnicos" bold={g.title}>
         <p>{g.summary}</p>
-        <div className="mb-6 hidden items-center justify-between border-b border-border pb-4 print:flex"><Logo /><span className="text-sm">WhatsApp {WHATSAPP_DISPLAY}</span></div>
+        <div className="mb-6 hidden items-center justify-between border-b border-border pb-4 print:flex"><Logo /><span className="text-sm">{HAS_WA ? `WhatsApp ${WHATSAPP_DISPLAY}` : "ricap.com.br"}</span></div>
         <button type="button" onClick={() => window.print()} className={`no-print ${btn.outline}`}><Download className="h-5 w-5" /> Baixar em PDF</button>
       </PageHero>
       <article className="guide mx-auto max-w-[90rem] px-5 pb-20 text-lg text-navy md:px-10 [&>*]:max-w-3xl">

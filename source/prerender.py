@@ -1,13 +1,13 @@
 """Pré-renderiza as rotas, gera o índice da busca interna (search-index.json), o sitemap e o robots.
 
-Uso: BASE=/djed-engenharia/ npm run build && python3 prerender.py /djed-engenharia/
+Uso: npm run build && python3 prerender.py /   (site na raiz de ricap.com.br)
 Opcional: CHROME=/caminho/do/chrome (senão usa o Chromium do Playwright).
 """
 import json, os, shutil, subprocess, sys, tempfile, time
 from playwright.sync_api import sync_playwright
 
-base = sys.argv[1]  # ex.: /djed-engenharia/
-U = "https://habbid999.github.io/djed-engenharia"
+base = sys.argv[1]  # base do site: /
+U = "https://ricap.com.br"
 ROUTES = ["/", "/pmoc", "/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/responsavel-tecnico", "/projetos-art", "/orcamento",
           "/guias", "/guias/precisa-de-pmoc", "/guias/qualidade-do-ar-interior", "/guias/ventilacao-e-exaustao", "/guias/checklist-nr-13",
           "/guias/o-que-e-art", "/guias/avcb-e-incendio", "/guias/normas-e-legislacao", "/guias/glossario",
@@ -37,7 +37,7 @@ EXTRACT = r"""(route) => {
 
 root = tempfile.mkdtemp()
 target = os.path.join(root, base.strip("/"))
-shutil.copytree("dist", target)
+shutil.copytree("dist", target, dirs_exist_ok=True)
 shell = open("dist/index.html").read()
 for r in ROUTES:
     if r != "/":

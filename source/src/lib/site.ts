@@ -1,7 +1,8 @@
 /** Número do WhatsApp com DDI e DDD, só dígitos (ex.: "5511999999999"). Vazio = botões de WhatsApp ocultos. */
 export const WHATSAPP_NUMBER = "55XXXXXXXXXXX"; // TODO: trocar pelo número novo
 export const WHATSAPP_DISPLAY = "+55 XX XXXXX-XXXX";
-export const HAS_WA = true;
+/** Vira true sozinho quando o número real (só dígitos) for preenchido acima. */
+export const HAS_WA = /^\d{12,13}$/.test(WHATSAPP_NUMBER);
 
 /** Link do WhatsApp; sem número, leva para a página de orçamento. */
 export function waLink(message = "Olá! Quero um orçamento com a Ricap Engenharia.") {

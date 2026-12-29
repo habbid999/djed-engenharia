@@ -58,7 +58,7 @@ export function SearchPanel({ autoFocus, onNavigate, initial = "" }: { autoFocus
       )}
       {err && <p className="mt-4 text-sm text-muted-foreground">Não foi possível carregar a busca. Tente de novo em instantes.</p>}
       {q.trim() && !busy && !err && hits.length === 0 && (
-        <p className="mt-4 text-muted-foreground">Nada encontrado para “{q}”. Tente outra palavra ou fale com a gente no WhatsApp.</p>
+        <p className="mt-4 text-muted-foreground">Nada encontrado para “{q}”. Tente outra palavra ou fale com a gente pela página de orçamento.</p>
       )}
       {hits.length > 0 && (
         <ul id="busca-resultados" role="listbox" className="mt-4 divide-y divide-border overflow-hidden rounded-2xl bg-white">

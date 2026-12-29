@@ -10,14 +10,14 @@ import { waLink, waAttrs, HAS_WA } from "@/lib/site";
 
 const base = import.meta.env.BASE_URL;
 const steps = [
-  { t: "Contato", d: "Você conta a necessidade pelo WhatsApp ou formulário e recebe a proposta." },
+  { t: "Contato", d: "Você conta a necessidade pelo site e recebe a proposta." },
   { t: "Levantamento", d: "Visita técnica ou envio dos dados do equipamento, instalação ou edificação." },
   { t: "Entrega com ART", d: "Laudo, plano ou projeto assinado, com ART registrada no CREA." },
 ];
 
 export function Home() {
   usePageHead("/", "Ricap Engenharia | Engenharia ágil e sem complicação",
-    "Laudos, projetos e consultoria em engenharia mecânica, materiais e segurança do trabalho: PMOC, NR-13, NR-12, NR-11, projetos mecânicos, análise de falhas, ensaios e perícias.");
+    "Laudos, projetos e consultoria em engenharia, materiais e segurança do trabalho: PMOC, NR-13, NR-12, NR-11, projetos mecânicos, análise de falhas, ensaios e perícias.");
   const Rt = DIAGRAMS["/responsavel-tecnico"];
   return (
     <>
