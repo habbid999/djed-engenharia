@@ -113,7 +113,8 @@ export function ParceirosCadastro() {
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
   const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}parceiros/cadastro/?enviado=1` : "";
 
-  const Upload = ({ k, l, hint }: { k: string; l: string; hint: string }) => (
+  // Chamado como função, não como <Upload />: definido aqui dentro, como componente ele seria remontado e perderia o arquivo.
+  const upload = ({ k, l, hint }: { k: string; l: string; hint: string }) => (
     <div>
       <span className={label}>{l}</span>
       <label htmlFor={`c-${k}`} className={`flex cursor-pointer items-center justify-between gap-3 rounded-md border px-3 py-4 text-sm ${files[k] ? "border-steel bg-white text-navy" : "border-dashed border-navy/20 bg-white text-muted-foreground hover:border-navy"}`}>
@@ -267,10 +268,10 @@ export function ParceirosCadastro() {
                   <Legend icon={ClipboardList} n={6}>Documentos (opcional)</Legend>
                   <p className="text-sm text-muted-foreground">PDF, imagem ou Word, até {MAX_MB} MB cada. Podemos pedir outros documentos na análise.</p>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <Upload k="cartao_cnpj" l="Cartão CNPJ" hint="Anexar cartão CNPJ" />
-                    <Upload k="apresentacao" l="Apresentação ou portfólio" hint="Anexar apresentação" />
-                    <Upload k="certificados" l="Certificados e registros" hint="Anexar em um único PDF" />
-                    <Upload k="documentos_sst" l="Documentos de SST" hint="PGR, PCMSO ou ASOs (opcional)" />
+                    {upload({ k: "cartao_cnpj", l: "Cartão CNPJ", hint: "Anexar cartão CNPJ" })}
+                    {upload({ k: "apresentacao", l: "Apresentação ou portfólio", hint: "Anexar apresentação" })}
+                    {upload({ k: "certificados", l: "Certificados e registros", hint: "Anexar em um único PDF" })}
+                    {upload({ k: "documentos_sst", l: "Documentos de SST", hint: "PGR, PCMSO ou ASOs (opcional)" })}
                   </div>
                 </fieldset>
 
