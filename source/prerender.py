@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 base = sys.argv[1]  # base do site: /
 U = "https://ricap.com.br"
-ROUTES = ["/", "/pmoc", "/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/responsavel-tecnico", "/projetos-art", "/orcamento",
+ROUTES = ["/", "/pmoc", "/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/responsavel-tecnico", "/projetos-art", "/orcamento", "/pmoc-gratis",
           "/guias", "/guias/precisa-de-pmoc", "/guias/qualidade-do-ar-interior", "/guias/ventilacao-e-exaustao", "/guias/checklist-nr-13",
           "/guias/o-que-e-art", "/guias/avcb-e-incendio", "/guias/normas-e-legislacao", "/guias/glossario",
           "/trabalhe-conosco", "/parceiros", "/parceiros/cadastro", "/privacidade", "/projetos-mecanicos", "/qualidade-do-ar", "/projeto-climatizacao-exaustao",
@@ -23,7 +23,7 @@ EXTRACT = r"""(route) => {
   const main = document.querySelector('main');
   const h1 = clean(main.querySelector('h1')?.innerText);
   const desc = document.querySelector('meta[name=description]')?.content || '';
-  const kind = route === '/' ? 'Página' : route.startsWith('/guias') ? 'Guia' : ['/orcamento','/trabalhe-conosco','/parceiros'].includes(route) ? 'Página' : 'Serviço';
+  const kind = route === '/' ? 'Página' : route.startsWith('/guias') ? 'Guia' : ['/orcamento','/pmoc-gratis','/trabalhe-conosco','/parceiros'].includes(route) ? 'Página' : 'Serviço';
   const docs = [];
   const skip = main.cloneNode(true);
   skip.querySelectorAll('[data-sx], nav, button, script, style, .sr-only, h1').forEach((e) => e.remove());
