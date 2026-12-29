@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 
 // Formulário enviado por FormSubmit (formsubmit.co): chega por e-mail com o currículo em anexo.
-export const FORM_ENDPOINT = "https://formsubmit.co/eng.guilhermedelucena@outlook.com";
+export const FORM_ENDPOINT = "https://formsubmit.co/0d845f5026b8be221938839254b7579b";
 
 const CIDADES: { uf: string; lista: string[] }[] = [
   { uf: "PB", lista: ["João Pessoa", "Campina Grande", "Patos"] },
