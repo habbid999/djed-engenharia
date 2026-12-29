@@ -15,9 +15,9 @@ const input = "h-12 w-full rounded-md border border-navy/20 bg-white px-3.5 text
 export function PmocGratis() {
   usePageHead("/pmoc-gratis", "Calculadora simples de contrato PMOC, grátis | Ricap Engenharia",
     "Planilha simples e gratuita para calcular o preço de contratos de PMOC, para empresas e técnicos de ar-condicionado.");
-  const enviado = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("enviado");
   const [erros, setErros] = useState<Record<string, string>>({});
-  const [enviando, setEnviando] = useState(false);
+  // O pedido segue num iframe oculto: o FormSubmit leva cerca de um minuto e o download não espera por ele.
+  const [enviado, setEnviado] = useState(false);
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const fd = new FormData(e.currentTarget);
     const v = (k: string) => String(fd.get(k) || "").trim();
@@ -28,10 +28,10 @@ export function PmocGratis() {
     if (v("cidade").length < 2) er["cidade"] = "Informe a cidade e o estado";
     if (!fd.get("aceite")) er["aceite"] = "É preciso autorizar para enviar";
     if (Object.keys(er).length) { e.preventDefault(); setErros(er); }
-    else setEnviando(true);
+    else setEnviado(true);
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
-  const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}pmoc-gratis/?enviado=1` : "";
+  const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}favicon.svg` : "";
 
   return (
     <>
@@ -61,15 +61,17 @@ export function PmocGratis() {
               <Link to="/pmoc" className="mt-4 inline-block font-semibold underline">Ver o serviço de PMOC</Link>
             </div>
           </div>
-          {enviado ? (
-            <div className="self-start rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
+          <div>
+          {enviado && (
+            <div className="rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
               <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Sua planilha está pronta</h2>
               <p className="mt-2 text-muted-foreground">Baixe a versão simples no botão abaixo.</p>
               <a href={PLANILHA} download className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 font-semibold text-white transition hover:bg-steel"><Download className="h-5 w-5" /> Baixar a planilha</a>
             </div>
-          ) : (
-            <form action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit} noValidate className="space-y-4">
+          )}
+            <iframe name="envio-pmoc" title="Envio do formulário" className="hidden" tabIndex={-1} aria-hidden="true" />
+            <form action={FORM_ENDPOINT} method="POST" target="envio-pmoc" onSubmit={onSubmit} noValidate className={enviado ? "hidden" : "space-y-4"}>
               <h2 className="font-display text-xl font-extrabold text-navy">Baixe a versão grátis</h2>
               <input type="hidden" name="_subject" value="Ricap · Download da calculadora simples de PMOC" />
               <input type="hidden" name="_template" value="table" />
@@ -84,9 +86,9 @@ export function PmocGratis() {
                 <input type="checkbox" name="aceite" value="sim" className="mt-1" />
                 <span>Autorizo o uso destes dados para baixar a planilha e, se eu quiser, conversar sobre PMOC, conforme a <Link to="/privacidade" className="underline">Política de Privacidade</Link>.</span>
               </label>{msg("aceite")}
-              <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Continuar para o download"}</button>
+              <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> Continuar para o download</button>
             </form>
-          )}
+          </div>
         </div>
       </section>
     </>
