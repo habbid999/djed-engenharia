@@ -1,17 +1,20 @@
 import { useState } from "react";
-import { CheckCircle2, FileSpreadsheet, Send } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, FileSpreadsheet, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/Sections";
 import { usePageHead } from "@/lib/head";
 
 const FORM_ENDPOINT = "https://formsubmit.co/0d845f5026b8be221938839254b7579b";
+/** Só a versão simples é grátis. A planilha completa é paga, na Hotmart. */
+const PLANILHA = `${import.meta.env.BASE_URL}downloads/Calculadora-simples-PMOC-Ricap.xlsx`;
+const HOTMART = "https://pay.hotmart.com/V108552482X";
 const label = "mb-2 block text-xs font-semibold uppercase tracking-wider text-steel";
 const input = "h-12 w-full rounded-md border border-navy/20 bg-white px-3.5 text-navy outline-none focus:border-steel";
 
 /** Página usada nos e-mails de prospecção. O endereço antigo (pmoc-gratis.html) redireciona para cá: ver public/pmoc-gratis.html. */
 export function PmocGratis() {
-  usePageHead("/pmoc-gratis", "Precificador de contrato PMOC grátis | Ricap Engenharia",
-    "Planilha gratuita para calcular o preço de contratos de PMOC, para empresas e técnicos de ar-condicionado. Receba por e-mail.");
+  usePageHead("/pmoc-gratis", "Calculadora simples de contrato PMOC, grátis | Ricap Engenharia",
+    "Planilha simples e gratuita para calcular o preço de contratos de PMOC, para empresas e técnicos de ar-condicionado.");
   const enviado = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("enviado");
   const [erros, setErros] = useState<Record<string, string>>({});
   const [enviando, setEnviando] = useState(false);
@@ -32,21 +35,25 @@ export function PmocGratis() {
 
   return (
     <>
-      <PageHero crumb="Precificador de PMOC" light="Precificador de contrato" bold="PMOC grátis">
-        <p>Planilha que calcula o valor mensal de um contrato de PMOC a partir do número de equipamentos, das horas de visita e dos seus custos. Para empresas e técnicos de ar-condicionado.</p>
+      <PageHero crumb="Calculadora de PMOC" light="Calculadora simples de" bold="contrato PMOC">
+        <p>Planilha gratuita, de uma página só, que estima o valor mensal de um contrato de PMOC a partir do número de equipamentos, do tempo de visita e dos seus custos. Para empresas e técnicos de ar-condicionado.</p>
       </PageHero>
       <section className="pb-20">
         <div className="mx-auto grid max-w-[90rem] gap-12 px-5 md:px-10 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-8 text-navy">
             <div>
-              <h2 className="flex items-center gap-2 font-display text-xl font-extrabold"><FileSpreadsheet className="h-5 w-5 text-amber" /> O que vem na planilha</h2>
+              <h2 className="flex items-center gap-2 font-display text-xl font-extrabold"><FileSpreadsheet className="h-5 w-5 text-amber" /> O que vem na versão grátis</h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-muted-foreground">
-                <li>Preço mensal recomendado, preço mínimo e lucro do contrato</li>
-                <li>Lista dos equipamentos do cliente, com tempos de visita e de limpeza</li>
-                <li>Proposta comercial montada a partir dos dados</li>
-                <li>Instruções de uso e um exemplo preenchido</li>
+                <li>Nove campos para preencher com os seus números</li>
+                <li>Custo total, preço mínimo e preço mensal sugerido</li>
+                <li>Lucro estimado por mês</li>
               </ul>
               <p className="mt-4 text-sm text-muted-foreground">A planilha ajuda a formar o preço. Ela não substitui o PMOC nem a responsabilidade do profissional habilitado.</p>
+            </div>
+            <div className="rounded-2xl border-2 border-navy/15 p-6">
+              <h2 className="font-display text-xl font-extrabold">Versão completa</h2>
+              <p className="mt-2 text-muted-foreground">O Precificador de Contrato PMOC traz tempos por tipo de equipamento, inventário do cliente, cálculo detalhado e proposta comercial pronta. É pago e vendido pela Hotmart.</p>
+              <a href={HOTMART} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold underline">Ver a versão completa na Hotmart <ExternalLink className="h-4 w-4" /></a>
             </div>
             <div className="rounded-2xl bg-[#EDEBE6] p-6">
               <h2 className="font-display text-xl font-extrabold">Precisa de quem assine o PMOC?</h2>
@@ -57,13 +64,14 @@ export function PmocGratis() {
           {enviado ? (
             <div className="self-start rounded-md bg-[#EDEBE6] p-10 text-center" role="status">
               <CheckCircle2 className="mx-auto h-12 w-12 text-steel" strokeWidth={1.5} />
-              <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Pedido recebido!</h2>
-              <p className="mt-2 text-muted-foreground">Vamos enviar a planilha para o e-mail informado.</p>
+              <h2 className="mt-4 font-display text-2xl font-extrabold text-navy">Sua planilha está pronta</h2>
+              <p className="mt-2 text-muted-foreground">Baixe a versão simples no botão abaixo.</p>
+              <a href={PLANILHA} download className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-navy px-7 font-semibold text-white transition hover:bg-steel"><Download className="h-5 w-5" /> Baixar a planilha</a>
             </div>
           ) : (
             <form action={FORM_ENDPOINT} method="POST" onSubmit={onSubmit} noValidate className="space-y-4">
-              <h2 className="font-display text-xl font-extrabold text-navy">Receba por e-mail</h2>
-              <input type="hidden" name="_subject" value="Ricap · Pedido do Precificador de PMOC" />
+              <h2 className="font-display text-xl font-extrabold text-navy">Baixe a versão grátis</h2>
+              <input type="hidden" name="_subject" value="Ricap · Download da calculadora simples de PMOC" />
               <input type="hidden" name="_template" value="table" />
               <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_next" value={next} />
@@ -74,9 +82,9 @@ export function PmocGratis() {
               <div><label htmlFor="g-cid" className={label}>Cidade e estado *</label><input id="g-cid" name="cidade" placeholder="Ex.: Campinas/SP" className={input} />{msg("cidade")}</div>
               <label className="flex cursor-pointer items-start gap-2 text-sm text-muted-foreground">
                 <input type="checkbox" name="aceite" value="sim" className="mt-1" />
-                <span>Autorizo o uso destes dados para receber a planilha e, se eu quiser, conversar sobre PMOC, conforme a <Link to="/privacidade" className="underline">Política de Privacidade</Link>.</span>
+                <span>Autorizo o uso destes dados para baixar a planilha e, se eu quiser, conversar sobre PMOC, conforme a <Link to="/privacidade" className="underline">Política de Privacidade</Link>.</span>
               </label>{msg("aceite")}
-              <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Quero receber a planilha"}</button>
+              <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Continuar para o download"}</button>
             </form>
           )}
         </div>
