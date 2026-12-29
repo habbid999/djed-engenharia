@@ -82,6 +82,7 @@ export function ParceirosCadastro() {
   const [certs, setCerts] = useState<string[]>([]);
   const [files, setFiles] = useState<Record<string, File | null>>({});
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [enviando, setEnviando] = useState(false);
   const toggle = (arr: string[], set: (v: string[]) => void, v: string) => set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   const onFile = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -107,6 +108,7 @@ export function ParceirosCadastro() {
     if (!fd.get("declaracao")) er["declaracao"] = "Confirme a declaração";
     if (!fd.get("aceite_lgpd")) er["aceite_lgpd"] = "É preciso autorizar para enviar";
     if (Object.values(er).some(Boolean)) { e.preventDefault(); setErros(er); document.querySelector("[aria-invalid=true], .text-red-700")?.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else setEnviando(true);
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
   const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}parceiros/cadastro/?enviado=1` : "";
@@ -155,6 +157,7 @@ export function ParceirosCadastro() {
               <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-12">
                 <input type="hidden" name="_subject" value="Ricap · Novo cadastro na rede de parceiros" />
                 <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
                 <input type="hidden" name="_next" value={next} />
                 <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
                 <input type="hidden" name="tipos_de_servico" value={tipos.join(", ")} />
@@ -291,8 +294,7 @@ export function ParceirosCadastro() {
                     <span>Autorizo exibir o nome da empresa, a cidade e os serviços no mapa público da rede de parceiros (opcional).</span>
                   </label>
                   <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel">
-                    <Send className="h-5 w-5" /> Enviar cadastro
-                  </button>
+                    <Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Enviar cadastro"}</button>
                 </div>
               </form>
             </>

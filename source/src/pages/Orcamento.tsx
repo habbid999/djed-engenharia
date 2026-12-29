@@ -17,6 +17,7 @@ export function Orcamento() {
   const [servico, setServico] = useState("");
   const [arquivo, setArquivo] = useState<string>("");
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [enviando, setEnviando] = useState(false);
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     setEnviado(q.has("enviado"));
@@ -34,6 +35,7 @@ export function Orcamento() {
     if (String(fd.get("descricao") || "").trim().length < 10) er["descricao"] = "Descreva rapidamente a necessidade";
     if (!fd.get("aceite")) er["aceite"] = "É preciso autorizar para enviar";
     if (Object.keys(er).length) { e.preventDefault(); setErros(er); }
+    else setEnviando(true);
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
 
@@ -55,6 +57,7 @@ export function Orcamento() {
             <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-8">
               <input type="hidden" name="_subject" value="Ricap · Novo pedido de orçamento" />
               <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_next" value={next} />
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <fieldset className="space-y-4">
@@ -99,7 +102,7 @@ export function Orcamento() {
                   <input type="checkbox" name="aceite" value="sim" className="mt-1" />
                   <span>Autorizo o uso destes dados para responder ao meu pedido, conforme a <Link to="/privacidade" className="underline">Política de Privacidade</Link>.</span>
                 </label>{msg("aceite")}
-                <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> Enviar pedido</button>
+                <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel"><Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Enviar pedido"}</button>
               </div>
             </form>
           )}

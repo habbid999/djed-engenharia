@@ -45,6 +45,7 @@ export function TrabalheConosco() {
   const [areas, setAreas] = useState<string[]>([]);
   const [cv, setCv] = useState<File | null>(null);
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [enviando, setEnviando] = useState(false);
   const toggle = (arr: string[], set: (v: string[]) => void, v: string) => set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   const onCv = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -66,6 +67,7 @@ export function TrabalheConosco() {
     if (String(fd.get("resumo") || "").trim().length < 20) er["resumo"] = "Conte um pouco mais (mínimo 20 caracteres)";
     if (!fd.get("aceite")) er["aceite"] = "É preciso autorizar para enviar";
     if (Object.values(er).some(Boolean)) { e.preventDefault(); setErros(er); }
+    else setEnviando(true);
   };
   const msg = (k: string) => (erros[k] ? <p className="mt-1.5 text-sm text-red-700">{erros[k]}</p> : null);
   const next = typeof window !== "undefined" ? `${window.location.origin}${import.meta.env.BASE_URL}trabalhe-conosco/?enviado=1` : "";
@@ -90,6 +92,7 @@ export function TrabalheConosco() {
             <form action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit} noValidate className="space-y-10">
               <input type="hidden" name="_subject" value="Ricap · Novo currículo (Trabalhe conosco)" />
               <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" value="false" />
               <input type="hidden" name="_next" value={next} />
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <input type="hidden" name="cidades_presencial" value={cidades.join(", ")} />
@@ -166,8 +169,7 @@ export function TrabalheConosco() {
                 </label>
                 {msg("aceite")}
                 <button type="submit" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-navy px-6 font-semibold text-white transition hover:bg-steel">
-                  <Send className="h-5 w-5" /> Enviar currículo
-                </button>
+                  <Send className="h-5 w-5" /> {enviando ? "Enviando, aguarde…" : "Enviar currículo"}</button>
               </div>
             </form>
           )}
