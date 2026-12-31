@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MapPin, Network } from "lucide-react";
-import { PARTNERS, UF_CENTER, type Partner } from "@/lib/partners";
+import { loadPartners, UF_CENTER, type Partner } from "@/lib/partners";
 import { Container } from "./Sections";
 import { Title } from "./Title";
 
 const pos = (p: Partner): [number, number] => (p.lat != null && p.lng != null ? [p.lat, p.lng] : UF_CENTER[p.uf] ?? [-14.2, -51.9]);
 
-function PartnerMap({ items }: { items: Partner[] }) {
+const esc = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const BRASIL: [[number, number], [number, number]] = [[-33.8, -74], [5.3, -34.7]];
+
+function PartnerMap({ items, zoom }: { items: Partner[]; zoom: boolean }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<import("leaflet").Map | null>(null);
   const layer = useRef<import("leaflet").LayerGroup | null>(null);
@@ -17,11 +20,12 @@ function PartnerMap({ items }: { items: Partner[] }) {
     Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")]).then(([mod]) => {
       if (!alive || !el.current) return;
       const Lf = (mod as unknown as { default?: typeof import("leaflet") }).default ?? (mod as typeof import("leaflet"));
-      const m = Lf.map(el.current, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([-14.5, -52], 4);
+      const m = Lf.map(el.current, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomSnap: 0.25, minZoom: 3, maxZoom: 8, maxBounds: [[-45, -90], [16, -20]] }).fitBounds(BRASIL);
       m.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
-      Lf.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>', maxZoom: 18,
-      }).addTo(m);
+      // Mapa próprio (contornos dos estados, Natural Earth): não depende de serviço externo nem de chave de API.
+      fetch(`${import.meta.env.BASE_URL}brasil-estados.json`).then((r) => r.json()).then((g) => {
+        if (alive) Lf.geoJSON(g, { interactive: false, style: { color: "#F4F2EE", weight: 1.2, fillColor: "#CFD3D3", fillOpacity: 1 } }).addTo(m).bringToBack();
+      }).catch(() => {});
       map.current = m; layer.current = Lf.layerGroup().addTo(m); setL(Lf);
     });
     return () => { alive = false; map.current?.remove(); map.current = null; };
@@ -30,26 +34,31 @@ function PartnerMap({ items }: { items: Partner[] }) {
   useEffect(() => {
     if (!L || !layer.current || !map.current) return;
     layer.current.clearLayers();
+    const usados: Record<string, number> = {};
     const pts = items.map((p) => {
-      const ll = pos(p);
+      const [la, ln] = pos(p);
+      const k = `${la},${ln}`, n = (usados[k] = (usados[k] ?? 0) + 1) - 1; // empresas na mesma cidade não ficam sobrepostas
+      const ll: [number, number] = [la + 0.25 * Math.sqrt(n) * Math.sin(n * 2.4), ln + 0.25 * Math.sqrt(n) * Math.cos(n * 2.4)];
       L.circleMarker(ll, { radius: 8, color: "#ffffff", weight: 2, fillColor: "#E08A1E", fillOpacity: 1 })
-        .bindPopup(`<strong>${p.nome}</strong><br>${p.cidade}/${p.uf}<br><span style="color:#5b6b7b">${p.servicos.join(", ")}</span>`)
+        .bindPopup(`<strong>${esc(p.nome)}</strong><br>${esc(p.cidade)}/${esc(p.uf)}<br><span style="color:#5b6b7b">${esc(p.servicos.join(", "))}</span>`)
         .addTo(layer.current!);
       return ll;
     });
-    if (pts.length > 1) map.current.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 7 });
-    else if (pts.length === 1) map.current.setView(pts[0]!, 7);
-  }, [L, items]);
+    if (zoom && pts.length) map.current.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 6 });
+    else map.current.fitBounds(BRASIL);
+  }, [L, items, zoom]);
 
-  return <div ref={el} className="isolate h-[26rem] w-full overflow-hidden rounded-2xl border border-navy/10 bg-[#EDEBE6] md:h-full md:min-h-[32rem]" aria-label="Mapa da rede de parceiros" />;
+  return <div ref={el} className="isolate h-[26rem] w-full overflow-hidden rounded-2xl border border-navy/10 !bg-[#EDEBE6] md:h-full md:min-h-[32rem]" aria-label="Mapa da rede de parceiros" />;
 }
 
 export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
+  const [partners, setPartners] = useState<Partner[]>([]);
+  useEffect(() => { let on = true; void loadPartners().then((p) => { if (on) setPartners(p); }); return () => { on = false; }; }, []);
   const [svc, setSvc] = useState("");
   const [uf, setUf] = useState("");
-  const services = useMemo(() => [...new Set(PARTNERS.flatMap((p) => p.servicos))].sort(), []);
-  const ufs = useMemo(() => [...new Set(PARTNERS.map((p) => p.uf))].sort(), []);
-  const items = PARTNERS.filter((p) => (!svc || p.servicos.includes(svc)) && (!uf || p.uf === uf));
+  const services = useMemo(() => [...new Set(partners.flatMap((p) => p.servicos))].sort(), [partners]);
+  const ufs = useMemo(() => [...new Set(partners.map((p) => p.uf))].sort(), [partners]);
+  const items = useMemo(() => partners.filter((p) => (!svc || p.servicos.includes(svc)) && (!uf || p.uf === uf)), [partners, svc, uf]);
   const sel = "h-11 rounded-full border border-navy/15 bg-white px-4 text-sm font-semibold text-navy outline-none focus:border-steel";
 
   return (
@@ -62,7 +71,7 @@ export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
               <Title light="Parceiros pelo" bold="Brasil" />
             </div>
           ) : <span />}
-          {PARTNERS.length > 0 && (
+          {partners.length > 0 && (
             <div className="flex flex-wrap gap-2">
               <select aria-label="Filtrar por serviço" value={svc} onChange={(e) => setSvc(e.target.value)} className={sel}><option value="">Todos os serviços</option>{services.map((s) => <option key={s}>{s}</option>)}</select>
               <select aria-label="Filtrar por estado" value={uf} onChange={(e) => setUf(e.target.value)} className={sel}><option value="">Todos os estados</option>{ufs.map((u) => <option key={u}>{u}</option>)}</select>
@@ -70,10 +79,10 @@ export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
           )}
         </div>
 
-        <div className={`${heading || PARTNERS.length ? "mt-8" : ""} grid gap-5 md:grid-cols-[1.5fr_1fr]`}>
+        <div className={`${heading || partners.length ? "mt-8" : ""} grid gap-5 md:grid-cols-[1.5fr_1fr]`}>
           <div className="relative">
-            <PartnerMap items={items} />
-            {PARTNERS.length === 0 && (
+            <PartnerMap items={items} zoom={!!(svc || uf)} />
+            {partners.length === 0 && (
               <div className="pointer-events-none absolute inset-0 z-[500] flex items-center justify-center p-6">
                 <div className="pointer-events-auto max-w-sm rounded-2xl bg-white/95 p-7 text-center shadow-xl backdrop-blur">
                   <Network className="mx-auto h-8 w-8 text-amber" strokeWidth={1.6} />
@@ -100,7 +109,7 @@ export function PartnerNetwork({ heading = true }: { heading?: boolean }) {
               </ul>
             ) : (
               <div className="flex flex-1 items-center justify-center p-8 text-center text-sm text-muted-foreground">
-                {PARTNERS.length ? "Nenhum parceiro com esses filtros." : "As empresas aprovadas aparecem aqui, com cidade e serviços."}
+                {partners.length ? "Nenhum parceiro com esses filtros." : "As empresas aprovadas aparecem aqui, com cidade e serviços."}
               </div>
             )}
           </div>

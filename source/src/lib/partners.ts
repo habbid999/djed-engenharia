@@ -1,11 +1,19 @@
 /**
- * Parceiros exibidos publicamente em /parceiros.
+ * Os parceiros exibidos em /parceiros ficam em public/parceiros.json, lido pelo site ao abrir a página.
+ * Para aprovar ou remover um parceiro use `python3 parceiro.py` (veja o topo do arquivo): não precisa refazer o build.
  * Só inclua empresas que marcaram a autorização de divulgação no cadastro.
- * lat/lng são opcionais: sem eles, o ponto vai para a capital do estado.
  */
 export type Partner = { nome: string; cidade: string; uf: string; servicos: string[]; site?: string; lat?: number; lng?: number };
 
-export const PARTNERS: Partner[] = [];
+export async function loadPartners(): Promise<Partner[]> {
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}parceiros.json`, { cache: "no-cache" });
+    const d: unknown = r.ok ? await r.json() : [];
+    if (!Array.isArray(d)) return [];
+    return (d as Partner[]).filter((p) => p && p.nome && p.cidade && p.uf && Array.isArray(p.servicos))
+      .map(({ site, ...p }) => (site && /^https?:\/\//i.test(site) ? { ...p, site } : p));
+  } catch { return []; }
+}
 
 /** Capitais (lat, lng) usadas quando o parceiro não tem coordenada própria. */
 export const UF_CENTER: Record<string, [number, number]> = {
