@@ -11,7 +11,7 @@ U = "https://ricap.com.br"
 ROUTES = ["/", "/pmoc", "/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/responsavel-tecnico", "/projetos-art", "/orcamento", "/pmoc-gratis",
           "/guias", "/guias/precisa-de-pmoc", "/guias/qualidade-do-ar-interior", "/guias/ventilacao-e-exaustao", "/guias/checklist-nr-13",
           "/guias/o-que-e-art", "/guias/avcb-e-incendio", "/guias/normas-e-legislacao", "/guias/glossario",
-          "/trabalhe-conosco", "/parceiros", "/parceiros/cadastro", "/privacidade", "/projetos-mecanicos", "/qualidade-do-ar", "/projeto-climatizacao-exaustao",
+          "/trabalhe-conosco", "/parceiros", "/parceiros/cadastro", "/privacidade", "/engenharia-industrial", "/consultoria-gestao-manutencao", "/qualidade-do-ar", "/projeto-climatizacao-exaustao",
           "/plh-nr-13", "/linha-de-vida-nr-35", "/pericias", "/analise-de-falhas", "/ensaios-mecanicos", "/caracterizacao-de-materiais",
           "/selecao-de-materiais", "/projeto-maquinas-dispositivos", "/redes-ar-comprimido-utilidades", "/modelagem-3d-as-built"]
 NO_INDEX = {"/privacidade", "/guias"}

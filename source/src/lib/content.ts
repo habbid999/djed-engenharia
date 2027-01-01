@@ -127,10 +127,15 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
       "Apoio nas exigências de aprovação",
     ],
   },
-  "/projetos-mecanicos": {
-    benefits: ["Um parceiro só para máquinas, utilidades, climatização e estruturas", "Memorial de cálculo e ART em todos os projetos", "Desenhos prontos para fabricação, montagem e aprovação", "Atendimento pontual ou contínuo para a sua engenharia"],
-    steps: [{ t: "Briefing", d: "Necessidade, normas, interfaces e prazos." }, { t: "Levantamento", d: "Visita, medições ou dados existentes." }, { t: "Projeto", d: "Cálculos, modelos e desenhos de detalhamento." }, { t: "ART e suporte", d: "Entrega com ART e apoio na fabricação e montagem." }],
-    deliverables: ["Desenhos em PDF e arquivos editáveis", "Memorial de cálculo e descritivo", "Lista de materiais", "ART registrada no CREA"],
+  "/engenharia-industrial": {
+    benefits: ["Menos paradas, perdas e retrabalho na produção", "Equipamentos existentes mais seguros e produtivos", "Prioridades claras antes de investir", "Um parceiro só, do diagnóstico ao acompanhamento da execução"],
+    steps: [{ t: "Diagnóstico", d: "Visita, dados de produção e conversa com a equipe." }, { t: "Plano de melhoria", d: "Alternativas, prioridades e estimativa de investimento." }, { t: "Solução técnica", d: "Especificações, cálculos e documentação do que será feito." }, { t: "Execução e ART", d: "Acompanhamento de fornecedores, testes e entrega com ART." }],
+    deliverables: ["Relatório de diagnóstico com registro fotográfico", "Plano de melhorias com prioridades", "Especificação técnica para cotação e execução", "ART registrada no CREA"],
+  },
+  "/consultoria-gestao-manutencao": {
+    benefits: ["Menos paradas não planejadas e menos corretiva", "Custos e prioridades de manutenção visíveis", "Peças e serviços planejados com antecedência", "Decisões baseadas em indicadores, e não em urgências"],
+    steps: [{ t: "Diagnóstico", d: "Situação atual da manutenção, dos ativos e dos registros." }, { t: "Estruturação", d: "Cadastro e criticidade dos ativos, planos e fluxo de ordens de serviço." }, { t: "Implantação", d: "Programação em uso e orientação da equipe." }, { t: "Acompanhamento", d: "Reunião mensal de indicadores e ajuste dos planos." }],
+    deliverables: ["Relatório de diagnóstico da manutenção", "Cadastro de ativos com matriz de criticidade", "Plano de manutenção preventiva e cronograma", "Painel de indicadores e relatório mensal, no acompanhamento"],
   },
   "/qualidade-do-ar": {
     benefits: ["Comprova a qualidade do ar para vigilância sanitária e clientes", "Complementa o PMOC com dados medidos", "Identifica problemas de renovação de ar e contaminação", "Documento valorizado em clínicas, escolas e escritórios"],
@@ -195,7 +200,7 @@ export const SERVICE_EXTRA: Record<ServiceSlug, ServiceExtra> = {
 };
 
 export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
-  { t: "Indústria", d: "Compressores, caldeiras, máquinas, pontes rolantes e estruturas. Documentação para fiscalização, seguradora e auditorias de clientes.", services: ["/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/projetos-art", "/analise-de-falhas"] },
+  { t: "Indústria", d: "Compressores, caldeiras, máquinas, pontes rolantes e estruturas. Documentação para fiscalização, seguradora e auditorias de clientes.", services: ["/engenharia-industrial", "/consultoria-gestao-manutencao", "/laudo-nr-13", "/laudo-nr-12", "/icamento-nr-11", "/projetos-art", "/analise-de-falhas"] },
   { t: "Saúde", d: "Clínicas, hospitais e laboratórios: ar-condicionado com PMOC em dia e autoclaves dentro da NR-13.", services: ["/pmoc", "/laudo-nr-13"] },
   { t: "Comércio e escritórios", d: "Lojas, supermercados, shoppings, escritórios e condomínios com climatização e projetos aprovados.", services: ["/pmoc", "/projetos-art"] },
   { t: "Food service", d: "Restaurantes, padarias e cozinhas industriais: exaustão, gás, máquinas e climatização.", services: ["/laudo-nr-12", "/projetos-art", "/pmoc"] },
@@ -204,6 +209,9 @@ export const SECTORS: { t: string; d: string; services: ServiceSlug[] }[] = [
   { t: "Empresas de climatização", d: "RT no CREA, PMOC e ARTs dos seus contratos, inclusive licitações, para a sua equipe focar na execução.", services: ["/responsavel-tecnico", "/pmoc"] },
 ];
 
+/** Serviços de consultoria: não há exigência legal, então o título da lista muda. */
+export const whenLabel = (p: ServiceSlug) => p === "/engenharia-industrial" || p === "/consultoria-gestao-manutencao" ? "indicado" : "exigido";
+
 export const WHEN: Record<ServiceSlug, string[]> = {
   "/pmoc": ["Edifício de uso público ou coletivo com ar-condicionado", "Exigência da vigilância sanitária ou de contrato", "Empresa de climatização que precisa oferecer PMOC ao cliente"],
   "/laudo-nr-13": ["Empresa com compressor, autoclave, caldeira ou vaso de pressão", "Inspeção periódica vencendo ou equipamento sem prontuário", "Notificação da fiscalização do trabalho ou exigência da seguradora"],
@@ -211,7 +219,8 @@ export const WHEN: Record<ServiceSlug, string[]> = {
   "/icamento-nr-11": ["Munck, guindaste, ponte rolante, talha, plataforma ou empilhadeira", "Obra ou indústria exigindo laudo antes de liberar o equipamento", "Operação de içamento crítica que precisa de plano de rigging"],
   "/responsavel-tecnico": ["Empresa que executa serviços técnicos e precisa de registro no CREA", "Troca de RT ou notificação por falta de responsável", "Participação em licitações que exigem RT e atestados"],
   "/projetos-art": ["Aprovação no Corpo de Bombeiros ou na prefeitura", "Estrutura, cobertura, mezanino, gás ou GNV sem ART", "Máquina ou dispositivo sob medida que precisa de cálculo"],
-  "/projetos-mecanicos": ["Máquina, dispositivo ou instalação nova", "Reforma, ampliação ou mudança de layout", "Exigência de ART em contrato, licitação ou aprovação"],
+  "/engenharia-industrial": ["Gargalo, parada frequente ou perda na produção", "Máquina antiga que precisa de adequação ou modernização", "Ampliação da fábrica ou mudança de layout"],
+  "/consultoria-gestao-manutencao": ["Equipe que vive apagando incêndio, com muita corretiva", "Falta de plano preventivo, histórico ou indicadores", "Empresa em crescimento sem um setor de PCM estruturado"],
   "/qualidade-do-ar": ["Exigência da vigilância sanitária ou de contrato", "Queixas de ocupantes sobre o ar ou odores", "Clínicas, escolas, escritórios e ambientes com muita ocupação"],
   "/projeto-climatizacao-exaustao": ["Obra nova, reforma ou mudança de uso do ambiente", "Equipamentos que não dão conta do calor", "Cozinha profissional que precisa de exaustão"],
   "/plh-nr-13": ["Empresa de inspeção, END ou manutenção de compressores sem engenheiro no quadro", "Cliente exigindo relatório assinado por PLH e ART", "Notificação do CREA por falta de responsável técnico"],
@@ -237,7 +246,8 @@ export const PHOTOS = {
   "/icamento-nr-11": { src: (w) => U("photo-1751054554594-85de2fe63e6b", w), alt: "Guindaste içando painel de concreto em obra", credit: "John Kakuk" },
   "/responsavel-tecnico": { src: (w) => local("responsavel-tecnico", w), alt: "Engenheiro inspecionando equipamento industrial", credit: "TECNIC Bioprocess Solutions (editada)" },
   "/pericias": { src: (w) => U("photo-1764835711461-117d67799a7d", w), alt: "Laboratório com equipamentos de ensaio", credit: "xing bowen" },
-  "/projetos-mecanicos": { src: (w) => U("photo-1581092160562-40aa08e78837", w), alt: "Engenheiro medindo desenho técnico com paquímetro", credit: "ThisisEngineering" },
+  "/engenharia-industrial": { src: (w) => U("photo-1610891015188-5369212db097", w), alt: "Linha de produção com máquinas e tubulações industriais", credit: "Lalit Kumar" },
+  "/consultoria-gestao-manutencao": { src: (w) => U("photo-1595856898575-9d187bd32fd6", w), alt: "Técnico de manutenção preparando ferramentas ao lado do equipamento", credit: "Антон Дмитриев" },
 } as Partial<Record<ServiceSlug, { src: (w?: number) => string; alt: string; credit: string }>>;
 
 /** Foto do serviço; serviços sem foto própria usam a da área. */

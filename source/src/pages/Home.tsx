@@ -17,7 +17,7 @@ const steps = [
 
 export function Home() {
   usePageHead("/", "Ricap Engenharia | Engenharia ágil e sem complicação",
-    "Laudos, projetos e consultoria em engenharia, materiais e segurança do trabalho: PMOC, NR-13, NR-12, NR-11, projetos mecânicos, análise de falhas, ensaios e perícias.");
+    "Laudos, projetos e consultoria em engenharia, materiais e segurança do trabalho: PMOC, NR-13, NR-12, NR-11, engenharia industrial, gestão de manutenção, análise de falhas e perícias.");
   const Rt = DIAGRAMS["/responsavel-tecnico"];
   return (
     <>

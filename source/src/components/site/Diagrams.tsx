@@ -148,14 +148,15 @@ function Nr11() {
   );
 }
 
+const box = (x: number, y: number, w: number, h: number, t1: string, t2?: string, hl?: boolean) => (
+  <g>
+    <rect x={x} y={y} width={w} height={h} fill="none" stroke={hl ? AC : LN} strokeWidth={hl ? 1.3 : 1.1} />
+    <text x={x + w / 2} y={y + h / 2 - (t2 ? 2 : -3)} textAnchor="middle" style={{ ...mono, fontSize: 8, fill: hl ? AC : TX, fontWeight: 700 }}>{t1}</text>
+    {t2 && <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" style={{ ...mono, fontSize: 7, fill: DIM }}>{t2}</text>}
+  </g>
+);
+
 function Rt() {
-  const box = (x: number, y: number, w: number, h: number, t1: string, t2?: string, hl?: boolean) => (
-    <g>
-      <rect x={x} y={y} width={w} height={h} fill="none" stroke={hl ? AC : LN} strokeWidth={hl ? 1.3 : 1.1} />
-      <text x={x + w / 2} y={y + h / 2 - (t2 ? 2 : -3)} textAnchor="middle" style={{ ...mono, fontSize: 8, fill: hl ? AC : TX, fontWeight: 700 }}>{t1}</text>
-      {t2 && <text x={x + w / 2} y={y + h / 2 + 10} textAnchor="middle" style={{ ...mono, fontSize: 7, fill: DIM }}>{t2}</text>}
-    </g>
-  );
   return (
     <Frame code="ESQ-05" title="Resp. técnica (RT)" legend={["Empresa", "Engenheiro RT", "Registro no CREA", "Serviços executados", "ARTs emitidas", "Acompanhamento"]}>
       {box(20, 30, 80, 38, "EMPRESA", "CNPJ")}
@@ -216,9 +217,61 @@ function Projetos() {
   );
 }
 
+function Industrial() {
+  return (
+    <Frame code="ESQ-08" title="Melhoria industrial" legend={["Dados e visita", "Gargalos e perdas", "Prioridades", "Especificação", "Execução e testes", "Resultado medido"]}>
+      {box(16, 46, 66, 38, "PROCESSO", "LEVANTAR")}
+      {box(98, 46, 66, 38, "CAUSAS", "ANALISAR")}
+      {box(180, 46, 66, 38, "PLANO", "PRIORIZAR")}
+      {box(180, 126, 66, 38, "SOLUÇÃO", "ESPECIFICAR")}
+      {box(98, 126, 66, 38, "EXECUÇÃO", "ACOMPANHAR")}
+      {box(16, 126, 66, 38, "GANHO", "MEDIR", true)}
+      <path d="M82 65 H97" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-08)" />
+      <path d="M164 65 H179" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-08)" />
+      <path d="M213 84 V125" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-08)" />
+      <path d="M180 145 H165" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-08)" />
+      <path d="M98 145 H83" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-08)" />
+      <path d="M49 126 V85" fill="none" stroke={AC} strokeWidth="0.9" strokeDasharray="4 3" markerEnd="url(#a-ESQ-08)" />
+      <B n={1} x={49} y={46} tx={49} ty={30} />
+      <B n={2} x={131} y={46} tx={131} ty={30} />
+      <B n={3} x={213} y={46} tx={213} ty={30} />
+      <B n={4} x={213} y={164} tx={213} ty={180} />
+      <B n={5} x={131} y={164} tx={131} ty={180} />
+      <B n={6} x={49} y={164} tx={49} ty={180} />
+      <text x="131" y="212" textAnchor="middle" style={{ ...mono, fontSize: 7, fill: DIM }}>MELHORIA CONTÍNUA</text>
+    </Frame>
+  );
+}
+
+function Manutencao() {
+  return (
+    <Frame code="ESQ-09" title="Ciclo do PCM" legend={["Cadastro", "Criticidade", "Plano preventivo", "Programação", "Ordem de serviço", "MTBF / MTTR"]}>
+      {box(16, 46, 66, 38, "ATIVOS", "CADASTRAR")}
+      {box(98, 46, 66, 38, "RISCO", "CLASSIFICAR")}
+      {box(180, 46, 66, 38, "PLANO", "PLANEJAR")}
+      {box(180, 126, 66, 38, "AGENDA", "PROGRAMAR")}
+      {box(98, 126, 66, 38, "SERVIÇO", "EXECUTAR")}
+      {box(16, 126, 66, 38, "DADOS", "ANALISAR", true)}
+      <path d="M82 65 H97" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-09)" />
+      <path d="M164 65 H179" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-09)" />
+      <path d="M213 84 V125" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-09)" />
+      <path d="M180 145 H165" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-09)" />
+      <path d="M98 145 H83" fill="none" stroke={DIM} strokeWidth="0.9" markerEnd="url(#a-ESQ-09)" />
+      <path d="M49 126 V85" fill="none" stroke={AC} strokeWidth="0.9" strokeDasharray="4 3" markerEnd="url(#a-ESQ-09)" />
+      <B n={1} x={49} y={46} tx={49} ty={30} />
+      <B n={2} x={131} y={46} tx={131} ty={30} />
+      <B n={3} x={213} y={46} tx={213} ty={30} />
+      <B n={4} x={213} y={164} tx={213} ty={180} />
+      <B n={5} x={131} y={164} tx={131} ty={180} />
+      <B n={6} x={49} y={164} tx={49} ty={180} />
+      <text x="131" y="212" textAnchor="middle" style={{ ...mono, fontSize: 7, fill: DIM }}>MELHORIA CONTÍNUA</text>
+    </Frame>
+  );
+}
+
 const BY_AREA: Record<AreaSlug, () => React.JSX.Element> = {
   "/pmoc": Pmoc, "/laudo-nr-13": Nr13, "/laudo-nr-12": Nr12,
-  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/pericias": Falhas, "/projetos-mecanicos": Projetos,
+  "/icamento-nr-11": Nr11, "/responsavel-tecnico": Rt, "/pericias": Falhas, "/engenharia-industrial": Industrial, "/consultoria-gestao-manutencao": Manutencao,
 };
 /** Esquema do serviço (usa o da área quando o serviço não tem um próprio). */
-export const DIAGRAMS = new Proxy({} as Record<ServiceSlug, () => React.JSX.Element>, { get: (_t, k: string) => BY_AREA[areaOf(k as ServiceSlug)] });
+export const DIAGRAMS = new Proxy({} as Record<ServiceSlug, () => React.JSX.Element>, { get: (_t, k: string) => k === "/projetos-art" ? Projetos : BY_AREA[areaOf(k as ServiceSlug)] });

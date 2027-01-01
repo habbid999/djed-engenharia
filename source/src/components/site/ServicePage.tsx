@@ -3,7 +3,7 @@ import { ICONS } from "@/lib/icons";
 import type { ReactNode } from "react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { areaOf, childrenOf, findService, SERVICES, type ServiceSlug } from "@/lib/site";
-import { SERVICE_EXTRA, WHEN } from "@/lib/content";
+import { SERVICE_EXTRA, WHEN, whenLabel } from "@/lib/content";
 import { usePageHead } from "@/lib/head";
 import { btn } from "@/lib/ui";
 import { DIAGRAMS } from "./Diagrams";
@@ -54,7 +54,7 @@ export function ServicePage({ path, metaTitle, metaDescription, intro, items, fa
         <Container className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
           <div className="space-y-5 text-xl font-light leading-relaxed text-navy">{intro}</div>
           <div>
-            <h2 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">exigido</span></h2>
+            <h2 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">{whenLabel(path)}</span></h2>
             <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">{WHEN[path].map((w) => <li key={w} className="py-3.5 text-navy/85">{w}</li>)}</ul>
           </div>
         </Container>

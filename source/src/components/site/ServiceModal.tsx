@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { SERVICE_EXTRA, WHEN } from "@/lib/content";
+import { SERVICE_EXTRA, WHEN, whenLabel } from "@/lib/content";
 import { childrenOf, type AreaSlug, type Service } from "@/lib/site";
 import { btn } from "@/lib/ui";
 import { DIAGRAMS } from "./Diagrams";
@@ -47,7 +47,7 @@ export function ServiceModal({ service, onClose }: { service: Service; onClose: 
           )}
           <div className="grid gap-10 md:grid-cols-2">
             <div>
-              <h3 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">exigido</span></h3>
+              <h3 className="font-display text-xl text-navy"><span className="font-light">Quando é</span> <span className="font-extrabold">{whenLabel(service.path)}</span></h3>
               <ul className="mt-4 divide-y divide-navy/10 border-y border-navy/10">{WHEN[service.path].map((w) => <li key={w} className="py-3 text-navy/85">{w}</li>)}</ul>
             </div>
             <div>

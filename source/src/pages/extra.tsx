@@ -1,18 +1,36 @@
 import { ServicePage } from "@/components/site/ServicePage";
 
-export function ProjetosMecanicos() {
-  return <ServicePage path="/projetos-mecanicos"
-    metaTitle="Projetos mecânicos com ART | Ricap Engenharia"
-    metaDescription="Projetos de máquinas e dispositivos, redes de ar comprimido e utilidades, climatização e exaustão, estruturas, gás, incêndio e modelagem 3D, com ART."
+export function EngenhariaIndustrial() {
+  return <ServicePage path="/engenharia-industrial"
+    metaTitle="Engenharia Industrial: processos e equipamentos | Ricap"
+    metaDescription="Diagnóstico de gargalos, paradas e perdas, modernização de máquinas, adequação à NR-12, utilidades e acompanhamento da execução, com ART."
     intro={<>
-      <p>Da máquina especial à rede de ar comprimido, a Ricap desenvolve projetos mecânicos completos, com memorial de cálculo, desenhos de detalhamento e ART.</p>
-      <p>Atendemos indústrias, construtoras, fabricantes e empresas de manutenção que precisam de engenharia pontual ou contínua, sem montar um setor de projetos interno.</p>
+      <p>Gargalos, paradas e perdas custam caro todos os dias. A Ricap analisa o processo e os equipamentos, mostra onde está o problema e define o que vale a pena melhorar primeiro.</p>
+      <p>Depois do diagnóstico, especificamos a solução, apoiamos a contratação dos fornecedores e acompanhamos a execução até o resultado, com ART.</p>
     </>}
-    items={["Projeto de máquinas especiais e dispositivos", "Redes de ar comprimido, vapor e utilidades", "Climatização, ventilação e exaustão", "Estruturas metálicas, coberturas e mezaninos", "Centrais de GLP, GNV e sistemas de combate a incêndio", "Modelagem 3D, as built e engenharia reversa"]}
+    items={["Diagnóstico de gargalos, paradas e perdas", "Adequação e modernização de máquinas, incluindo NR-12", "Melhoria de layout, fluxo e dispositivos de produção", "Eficiência de redes de ar comprimido, vapor e utilidades", "Especificação técnica e apoio na contratação", "Acompanhamento da execução, testes e ART"]}
     faq={[
-      { q: "Vocês fazem só o projeto ou também acompanham a fabricação?", a: "Os dois. Entregamos o projeto com ART e podemos acompanhar fabricação, montagem e testes." },
-      { q: "Em que formato recebo os arquivos?", a: "PDF para aprovação e arquivos editáveis (DWG, STEP ou nativos), conforme combinado." },
-      { q: "Atendem projetos pequenos?", a: "Sim. De um dispositivo simples a uma instalação completa." },
+      { q: "Preciso saber qual é o problema antes de chamar?", a: "Não. O diagnóstico serve para isso: levantamos os dados, visitamos a operação e indicamos as causas e prioridades." },
+      { q: "Vocês também acompanham a execução?", a: "Sim. Especificamos o serviço, apoiamos a escolha dos fornecedores e acompanhamos montagem e testes." },
+      { q: "Dá para melhorar sem trocar a máquina?", a: "Muitas vezes sim. Avaliamos adequação, modernização e ajustes de processo antes de indicar um equipamento novo." },
+      { q: "Atendem empresas pequenas?", a: "Sim. O trabalho pode começar por uma única máquina ou etapa do processo." },
+    ]} />;
+}
+
+export function GestaoManutencao() {
+  return <ServicePage path="/consultoria-gestao-manutencao"
+    metaTitle="Consultoria em Gestão de Manutenção e PCM | Ricap"
+    metaDescription="Diagnóstico da manutenção, plano preventivo, estruturação do PCM, criticidade de ativos e indicadores como MTBF, MTTR e disponibilidade."
+    intro={<>
+      <p>Quando a manutenção só reage a quebras, a produção para, o custo sobe e a equipe vive na urgência. A Ricap organiza a gestão da manutenção para que as paradas sejam planejadas.</p>
+      <p>Estruturamos o PCM (Planejamento e Controle da Manutenção) conforme o tamanho da sua operação e podemos acompanhar os resultados todo mês com a sua equipe.</p>
+    </>}
+    items={["Diagnóstico da manutenção atual", "Cadastro e análise de criticidade dos ativos", "Plano de manutenção preventiva e preditiva", "Estruturação do PCM e do fluxo de ordens de serviço", "Indicadores: MTBF, MTTR, disponibilidade e backlog", "Acompanhamento mensal com a sua equipe"]}
+    faq={[
+      { q: "O que é PCM?", a: "É o Planejamento e Controle da Manutenção: a rotina que define o que fazer, quando, com quem e com quais peças, e mede o resultado." },
+      { q: "O que são MTBF e MTTR?", a: "MTBF é o tempo médio entre falhas. MTTR é o tempo médio de reparo. Juntos, mostram a confiabilidade dos equipamentos e a agilidade da manutenção." },
+      { q: "Preciso comprar um software?", a: "Não necessariamente. Dá para começar com planilhas bem organizadas e migrar para um sistema quando fizer sentido." },
+      { q: "A consultoria é pontual ou mensal?", a: "As duas opções. Podemos entregar o diagnóstico e o plano, ou seguir com acompanhamento mensal dos indicadores." },
     ]} />;
 }
 
